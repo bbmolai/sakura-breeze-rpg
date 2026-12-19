@@ -6,6 +6,8 @@
   <title>樱风海滨物语 · 二次元3D开放世界</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fflate@0.7.4/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
   <style>
     :root {
       --sakura: #ff7eb3;
@@ -609,10 +611,10 @@
           当前模型：<b id="model-status-text" style="color:#c084fc;">内置「杰米妮 · 星穹紫耀」程序化模型</b>
         </div>
         <div class="action-row" style="flex-wrap:wrap;gap:8px;">
-          <button id="btn-import-glb" class="btn-action" style="background:linear-gradient(135deg,#8b5cf6,#38bdf8);">📁 导入本地 .glb 模型</button>
+          <button id="btn-import-glb" class="btn-action" style="background:linear-gradient(135deg,#8b5cf6,#38bdf8);">📁 导入模型/动作 (.glb/.fbx 可多选)</button>
           <button id="btn-flip-model" class="btn-action blue">🔄 朝向翻转 180°</button>
           <button id="btn-reset-model" class="btn-action" style="background:rgba(255,255,255,0.12);color:#e2e8f0;">↩️ 恢复内置模型</button>
-          <input id="input-glb-file" type="file" accept=".glb,.gltf" style="display:none;" />
+          <input id="input-glb-file" type="file" accept=".glb,.gltf,.fbx" multiple style="display:none;" />
         </div>
         <div style="display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:#cbd5e1;">
           <span>身高比例：</span>
@@ -625,7 +627,7 @@
         <div id="model-clips-box" style="font-size:12px;color:#94a3b8;line-height:1.6;">尚未导入外部 .glb 模型。可直接把 Tripo / VRoid 导出的 .glb 文件拖进游戏画面，或点击上方按钮选择文件。</div>
       </div>
       <div style="font-size:11px;color:#94a3b8;line-height:1.6;">
-        💡 <b>GitHub 网页版自动加载</b>：把导出的模型重命名为 <code>gemini.glb</code>，放进仓库的 <code>models/gemini.glb</code> 目录并上传，每次打开网页版就会自动换上你的 3D 骨骼模型！
+        💡 <b>支持 Mixamo 多文件拼装</b>：可一次性多选（或分批拖入）主模型 <code>.fbx</code>（With Skin）和多个纯动作 <code>.fbx</code>（Without Skin），自动融合待机/走/跑/跳/攻击/滑翔/闪避！上传到 GitHub 时，放在 <code>models/gemini.glb</code> 或 <code>models/idle.fbx</code>（配 <code>walk.fbx / run.fbx / jump.fbx / attack.fbx</code>）即可自动加载。
       </div>
     </div>
   </div>
@@ -2903,7 +2905,7 @@
         mixer: null,
         clips: [],
         actions: {},
-        mapped: { idle: null, walk: null, run: null, jump: null, attack: null },
+        mapped: { idle: null, walk: null, run: null, jump: null, glide: null, dash: null, attack: null, skill: null },
         currentAction: null,
         baseScale: 1.0,
         userScale: 1.0,
@@ -2924,7 +2926,7 @@
         if (customModelState.clips.length === 0) {
           clipsEl.innerHTML = '<span style="color:#fde047;">检测到 0 段骨骼动画</span>（已自动启用程序化位移/前倾与攻击动作；如需真人级骨骼动作，请在 Tripo Studio 中点击「绑定骨骼」并添加动画后再导出 .glb）。';
         } else {
-          const mapSummary = ['idle', 'walk', 'run', 'jump', 'attack']
+          const mapSummary = ['idle', 'walk', 'run', 'jump', 'glide', 'dash', 'attack', 'skill']
             .filter(k => customModelState.mapped[k])
             .map(k => `<span style="color:#86efac;">${k}→${customModelState.mapped[k]}</span>`)
             .join(' · ');
@@ -2967,18 +2969,52 @@
         return null;
       }
 
-      function applyLoadedGLTF(gltf, displayName) {
-        if (!playerModel.customGroup) return;
-        while (playerModel.customGroup.children.length > 0) {
-          playerModel.customGroup.remove(playerModel.customGroup.children[0]);
+      function remapCustomClips() {
+        if (!customModelState.clips.length) {
+          customModelState.mapped = { idle: null, walk: null, run: null, jump: null, glide: null, dash: null, attack: null, skill: null };
+          return;
         }
-        const model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
-        if (!model) {
+        const clips = customModelState.clips;
+        customModelState.mapped = {
+          idle: matchClipName(clips, ['idle', 'stand', 'breath', 'wait', 'happy', '待机']) || clips[0].name,
+          walk: matchClipName(clips, ['walk', 'catwalk', 'stride', 'slow', '走']),
+          run: matchClipName(clips, ['run', 'sprint', 'jog', '跑', '冲刺']),
+          jump: matchClipName(clips, ['jump', 'leap', '跳']),
+          glide: matchClipName(clips, ['float', 'fall', 'glide', 'fly', 'air', '滑翔', '飘']),
+          dash: matchClipName(clips, ['roll', 'dash', 'dodge', 'evade', '翻滚', '闪避']),
+          attack: matchClipName(clips, ['slash', 'attack', 'punch', 'kick', 'swing', 'fight', '普攻', '攻击']),
+          skill: matchClipName(clips, ['magic', 'spell', 'cast', 'skill', 'area', 'burst', '技能', '大招'])
+        };
+        if (!customModelState.mapped.walk) customModelState.mapped.walk = customModelState.mapped.run || customModelState.mapped.idle;
+        if (!customModelState.mapped.run) customModelState.mapped.run = customModelState.mapped.walk || customModelState.mapped.idle;
+        if (!customModelState.mapped.glide) customModelState.mapped.glide = customModelState.mapped.jump || customModelState.mapped.idle;
+        if (!customModelState.mapped.attack && customModelState.mapped.skill) customModelState.mapped.attack = customModelState.mapped.skill;
+      }
+
+      function registerExtraClip(clip, fallbackName) {
+        if (!clip || !customModelState.mixer) return false;
+        const cleanName = (fallbackName || clip.name || 'Anim').replace(/\.(fbx|glb|gltf)$/i, '').trim() || ('Anim_' + (customModelState.clips.length + 1));
+        const cloned = clip.clone();
+        cloned.name = cleanName;
+        // Remove existing clip with same name if re-imported
+        const existIdx = customModelState.clips.findIndex(c => c.name === cleanName);
+        if (existIdx >= 0) customModelState.clips.splice(existIdx, 1);
+        customModelState.clips.push(cloned);
+        customModelState.actions[cleanName] = customModelState.mixer.clipAction(cloned);
+        remapCustomClips();
+        updateModelUI();
+        return true;
+      }
+
+      function applyLoadedModelRoot(model, clips, displayName) {
+        if (!playerModel.customGroup || !model) {
           showToast('模型文件中未找到 3D 场景数据');
           return;
         }
+        while (playerModel.customGroup.children.length > 0) {
+          playerModel.customGroup.remove(playerModel.customGroup.children[0]);
+        }
 
-        // Normalize model height to ~2.05m and stand feet on y=0
         const wrapper = new THREE.Group();
         wrapper.add(model);
         model.updateMatrixWorld(true);
@@ -3002,6 +3038,7 @@
               mats.forEach(m => {
                 if ('metalness' in m && m.metalness > 0.75) m.metalness = 0.35;
                 if ('roughness' in m && m.roughness < 0.25) m.roughness = 0.55;
+                if (m.shininess !== undefined && m.shininess > 60) m.shininess = 28;
               });
             }
           }
@@ -3014,69 +3051,123 @@
         if (playerModel.root) playerModel.root.visible = false;
 
         customModelState.active = true;
-        customModelState.name = displayName || 'custom.glb';
+        customModelState.name = displayName || 'custom_model';
         customModelState.model = wrapper;
         customModelState.baseScale = baseScale;
-        customModelState.clips = gltf.animations || [];
+        customModelState.clips = [];
         customModelState.actions = {};
         customModelState.currentAction = null;
         customModelState.manualPreviewTimer = 0;
+        customModelState.mixer = new THREE.AnimationMixer(model);
 
-        if (customModelState.clips.length > 0) {
-          customModelState.mixer = new THREE.AnimationMixer(model);
-          customModelState.clips.forEach((c, idx) => {
-            if (!c.name) c.name = 'Animation_' + (idx + 1);
-            customModelState.actions[c.name] = customModelState.mixer.clipAction(c);
-          });
-          customModelState.mapped = {
-            idle: matchClipName(customModelState.clips, ['idle', 'stand', 'breath', 'wait', '待机']) || customModelState.clips[0].name,
-            walk: matchClipName(customModelState.clips, ['walk', 'slow', '走']),
-            run: matchClipName(customModelState.clips, ['run', 'sprint', 'jog', 'dash', '跑', '冲刺']),
-            jump: matchClipName(customModelState.clips, ['jump', 'fall', 'air', 'glide', '跳']),
-            attack: matchClipName(customModelState.clips, ['attack', 'slash', 'punch', 'kick', 'swing', 'cast', 'skill', 'fight', '攻击'])
-          };
-          if (!customModelState.mapped.walk) customModelState.mapped.walk = customModelState.mapped.run || customModelState.mapped.idle;
-          if (!customModelState.mapped.run) customModelState.mapped.run = customModelState.mapped.walk || customModelState.mapped.idle;
+        const baseLabel = (displayName || '').replace(/\.(fbx|glb|gltf)$/i, '');
+        (clips || []).forEach((c, idx) => {
+          const nm = (c.name && c.name !== 'mixamo.com' && c.name !== 'Take 001') ? c.name : (clips.length === 1 && baseLabel ? baseLabel : ('Animation_' + (idx + 1)));
+          const cloned = c.clone();
+          cloned.name = nm;
+          customModelState.clips.push(cloned);
+          customModelState.actions[nm] = customModelState.mixer.clipAction(cloned);
+        });
+
+        remapCustomClips();
+        if (customModelState.mapped.idle && customModelState.actions[customModelState.mapped.idle]) {
           crossfadeCustomAction(customModelState.actions[customModelState.mapped.idle], 0.1);
-        } else {
-          customModelState.mixer = null;
-          customModelState.mapped = { idle: null, walk: null, run: null, jump: null, attack: null };
         }
 
         updateModelUI();
         showToast(`🧊 已加载 3D 骨骼模型：${customModelState.name}`);
       }
 
-      function loadCustomGLBFile(file) {
-        if (!file) return;
-        if (typeof THREE.GLTFLoader !== 'function') {
-          showToast('GLTFLoader 尚未加载完成，请稍后重试');
-          return;
+      function applyLoadedGLTF(gltf, displayName) {
+        const model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+        applyLoadedModelRoot(model, gltf.animations || [], displayName);
+      }
+
+      function hasRenderableMesh(obj) {
+        let found = false;
+        if (obj && obj.traverse) {
+          obj.traverse(c => { if (c.isMesh || c.isSkinnedMesh) found = true; });
         }
-        const reader = new FileReader();
-        reader.onload = ev => {
-          try {
-            const loader = new THREE.GLTFLoader();
-            loader.parse(ev.target.result, '', gltf => {
-              applyLoadedGLTF(gltf, file.name);
-            }, err => {
-              console.error(err);
-              showToast('解析 .glb 模型失败，请确认导出格式为标准 GLB');
-            });
-          } catch (e) {
-            console.error(e);
-            showToast('加载 .glb 模型时发生异常');
-          }
-        };
-        reader.readAsArrayBuffer(file);
+        return found;
+      }
+
+      function loadCustomModelFiles(fileList) {
+        const files = Array.from(fileList || []).filter(f => /\.(glb|gltf|fbx)$/i.test(f.name));
+        if (!files.length) return;
+
+        const pendingAnimClips = [];
+        let loadedCount = 0;
+
+        files.forEach(file => {
+          const isFBX = /\.fbx$/i.test(file.name);
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              if (isFBX) {
+                if (typeof THREE.FBXLoader !== 'function') {
+                  showToast('FBXLoader 尚未加载完成，请稍后重试');
+                  return;
+                }
+                const fbxLoader = new THREE.FBXLoader();
+                const fbxObj = fbxLoader.parse(ev.target.result, '');
+                const hasMesh = hasRenderableMesh(fbxObj);
+                const clips = fbxObj.animations || [];
+                if (hasMesh && (!customModelState.active || files.length === 1 || !customModelState.model)) {
+                  applyLoadedModelRoot(fbxObj, clips, file.name);
+                  // Attach any animations that finished parsing before the main mesh
+                  while (pendingAnimClips.length > 0) {
+                    const item = pendingAnimClips.shift();
+                    registerExtraClip(item.clip, item.name);
+                  }
+                } else if (clips.length > 0) {
+                  if (customModelState.active && customModelState.mixer) {
+                    clips.forEach((c, idx) => registerExtraClip(c, clips.length === 1 ? file.name : `${file.name}_${idx + 1}`));
+                    showToast(`🎬 已追加骨骼动作：${file.name}`);
+                  } else {
+                    clips.forEach((c, idx) => pendingAnimClips.push({ clip: c, name: clips.length === 1 ? file.name : `${file.name}_${idx + 1}` }));
+                  }
+                } else {
+                  showToast(`${file.name} 中未检测到网格或骨骼动画`);
+                }
+              } else {
+                if (typeof THREE.GLTFLoader !== 'function') {
+                  showToast('GLTFLoader 尚未加载完成，请稍后重试');
+                  return;
+                }
+                const loader = new THREE.GLTFLoader();
+                loader.parse(ev.target.result, '', gltf => {
+                  const model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+                  if (hasRenderableMesh(model)) {
+                    applyLoadedGLTF(gltf, file.name);
+                    while (pendingAnimClips.length > 0) {
+                      const item = pendingAnimClips.shift();
+                      registerExtraClip(item.clip, item.name);
+                    }
+                  } else if (gltf.animations && gltf.animations.length && customModelState.mixer) {
+                    gltf.animations.forEach((c, idx) => registerExtraClip(c, gltf.animations.length === 1 ? file.name : `${file.name}_${idx + 1}`));
+                    showToast(`🎬 已追加骨骼动作：${file.name}`);
+                  }
+                }, err => {
+                  console.error(err);
+                  showToast(`解析 ${file.name} 失败`);
+                });
+              }
+            } catch (e) {
+              console.error(e);
+              showToast(`加载 ${file.name} 时发生异常`);
+            } finally {
+              loadedCount++;
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        });
       }
 
       document.getElementById('btn-import-glb').addEventListener('click', () => {
         document.getElementById('input-glb-file').click();
       });
       document.getElementById('input-glb-file').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (f) loadCustomGLBFile(f);
+        if (e.target.files && e.target.files.length) loadCustomModelFiles(e.target.files);
         e.target.value = '';
       });
       document.getElementById('btn-flip-model').addEventListener('click', () => {
@@ -3099,24 +3190,41 @@
         showToast('已恢复内置「杰米妮 · 星穹紫耀」模型');
       });
 
-      // Drag-and-drop .glb directly onto the game window
+      // Drag-and-drop .glb / .fbx (single or multiple!) directly onto the game window
       window.addEventListener('dragover', e => { e.preventDefault(); });
       window.addEventListener('drop', e => {
         e.preventDefault();
-        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (f && /\.(glb|gltf)$/i.test(f.name)) {
-          loadCustomGLBFile(f);
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          loadCustomModelFiles(e.dataTransfer.files);
         }
       });
 
-      // Auto-load ./models/gemini.glb when hosted on HTTP(S) (e.g., GitHub Pages)
-      if ((location.protocol === 'https:' || location.protocol === 'http:') && typeof THREE.GLTFLoader === 'function') {
-        try {
-          const autoLoader = new THREE.GLTFLoader();
-          autoLoader.load('./models/gemini.glb', gltf => {
-            applyLoadedGLTF(gltf, 'models/gemini.glb');
-          }, undefined, () => { /* Silent fallback to built-in Gemini model */ });
-        } catch (e) {}
+      // Auto-load ./models/gemini.glb or ./models/idle.fbx (+ optional Mixamo clips) on HTTP(S)
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        const tryAutoMixamoFBX = () => {
+          if (typeof THREE.FBXLoader !== 'function') return;
+          const fbxLoader = new THREE.FBXLoader();
+          fbxLoader.load('./models/idle.fbx', fbxObj => {
+            applyLoadedModelRoot(fbxObj, fbxObj.animations || [], 'idle.fbx');
+            ['walk', 'run', 'jump', 'glide', 'dash', 'attack', 'skill'].forEach(key => {
+              fbxLoader.load(`./models/${key}.fbx`, animObj => {
+                if (animObj && animObj.animations && animObj.animations[0]) {
+                  registerExtraClip(animObj.animations[0], key);
+                }
+              }, undefined, () => {});
+            });
+          }, undefined, () => {});
+        };
+        if (typeof THREE.GLTFLoader === 'function') {
+          try {
+            const autoLoader = new THREE.GLTFLoader();
+            autoLoader.load('./models/gemini.glb', gltf => {
+              applyLoadedGLTF(gltf, 'models/gemini.glb');
+            }, undefined, () => { tryAutoMixamoFBX(); });
+          } catch (e) { tryAutoMixamoFBX(); }
+        } else {
+          tryAutoMixamoFBX();
+        }
       }
 
       function syncWorldFromState() {
@@ -3565,6 +3673,8 @@
             } else {
               let desiredKey = 'idle';
               if (player.attackTimer > 0 && customModelState.mapped.attack) desiredKey = 'attack';
+              else if (player.dashTimer > 0 && customModelState.mapped.dash) desiredKey = 'dash';
+              else if (player.gliding && customModelState.mapped.glide) desiredKey = 'glide';
               else if (!player.onGround && customModelState.mapped.jump) desiredKey = 'jump';
               else if (moving && player.dashTimer > 0 && customModelState.mapped.run) desiredKey = 'run';
               else if (moving && customModelState.mapped.run && (keys['ShiftLeft'] || keys['ShiftRight'])) desiredKey = 'run';
