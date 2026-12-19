@@ -335,6 +335,31 @@
     .gacha-item.r3 { background: rgba(56, 189, 248, 0.22); border-color: #7dd3fc; color: #e0f2fe; }
     @keyframes popCard { from{opacity:0;transform:scale(0.75) translateY(10px)} to{opacity:1;transform:scale(1) translateY(0)} }
 
+    /* Account & Save Center */
+    .title-account-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 14px; margin-bottom: 18px;
+      background: rgba(15, 23, 42, 0.52); border: 1px solid rgba(168, 85, 247, 0.35);
+      font-size: 12px; color: #e2e8f0;
+    }
+    .acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .acc-box {
+      padding: 14px; border-radius: 16px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .acc-input {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 23, 42, 0.72); color: #fff; font-size: 13px; margin-bottom: 8px; outline: none;
+    }
+    .acc-input:focus { border-color: #c084fc; }
+    .acc-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 11px; background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255,255,255,0.1); margin-bottom: 6px; font-size: 12px;
+    }
+    .acc-item.current { border-color: #c084fc; background: rgba(168, 85, 247, 0.22); }
+    @media (max-width: 720px) { .acc-grid { grid-template-columns: 1fr; } }
+
     /* Responsive */
     @media (max-width: 720px) {
       .controls-hint { display: none; }
@@ -360,6 +385,14 @@
         <div class="title-feat">🪽 冲刺闪避 · 空中滑翔 · 锚点传送</div>
         <div class="title-feat">⚔️ 普攻连招 · 元素战技 · 爆发大招</div>
         <div class="title-feat">✨ 紫色杰米妮主角 · 五角色切换 · 抽卡</div>
+      </div>
+      <div class="title-account-bar">
+        <div>
+          <span style="color:#c084fc;font-weight:700;">👤 当前账号：</span>
+          <b id="title-acc-name">游客存档</b>
+          <span id="title-acc-meta" style="opacity:0.75;margin-left:6px;"></span>
+        </div>
+        <button id="btn-title-account" class="icon-btn" style="padding:5px 11px;">🔑 登录 / 注册账号</button>
       </div>
       <button id="btn-start-game" class="btn-primary">踏入世界</button>
     </div>
@@ -407,6 +440,7 @@
         <button id="btn-open-map" class="menu-btn">🗺️ 传送 <span class="kbd">M</span></button>
         <button id="btn-open-char" class="menu-btn">🎀 角色 <span class="kbd">C</span></button>
         <button id="btn-open-gacha" class="menu-btn">🌠 祈愿 <span class="kbd">G</span></button>
+        <button id="btn-open-account" class="menu-btn" style="border-color:rgba(192,132,252,0.55);">👤 <span id="hud-acc-name">账号</span> <span class="kbd">U</span></button>
         <button id="btn-open-help" class="menu-btn">❓ 操作 <span class="kbd">H</span></button>
       </div>
     </div>
@@ -514,6 +548,50 @@
         </div>
       </div>
       <div id="gacha-results" class="gacha-results"></div>
+    </div>
+  </div>
+
+  <!-- Account & Save Center Modal -->
+  <div id="modal-account" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">👤 星穹账号与云端/本地存档中心</div>
+        <button class="close-btn" data-close="modal-account">✕</button>
+      </div>
+      <div style="font-size:12px;color:#cbd5e1;margin-bottom:14px;line-height:1.6;">
+        当前登录：<b id="acc-current-label" style="color:#e9d5ff;">游客存档</b> · <span id="acc-save-status" style="color:#86efac;">每 5 秒自动保存（含角色位置/血量/进度）</span>
+      </div>
+      <div class="acc-grid">
+        <div class="acc-box">
+          <div style="font-size:14px;font-weight:800;color:#ffe4f0;margin-bottom:10px;">🔑 登录 / 注册专属账号</div>
+          <input id="acc-username" class="acc-input" type="text" maxlength="20" placeholder="输入账号名（如：纸飞机）" />
+          <input id="acc-passcode" class="acc-input" type="password" maxlength="24" placeholder="设置或输入密码（4位以上）" />
+          <div class="action-row" style="margin-top:6px;">
+            <button id="btn-acc-login" class="btn-action" style="flex:1;">登录 / 自动注册</button>
+            <button id="btn-acc-save-now" class="btn-action blue">💾 立即存档</button>
+          </div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:8px;">
+            新账号名会自动注册并继承当前进度；已有账号名会校验密码并加载对应存档。
+          </div>
+        </div>
+        <div class="acc-box">
+          <div style="font-size:14px;font-weight:800;color:#bae6fd;margin-bottom:10px;">🗂️ 本机已保存账号</div>
+          <div id="acc-list-box" style="max-height:155px;overflow-y:auto;"></div>
+        </div>
+      </div>
+      <div class="acc-box" style="margin-top:14px;">
+        <div style="font-size:14px;font-weight:800;color:#fde047;margin-bottom:8px;">☁️ 跨设备 / 防丢失「存档通行证」（支持画布 / 本地 / GitHub 互通）</div>
+        <div class="action-row" style="margin-top:4px;margin-bottom:10px;">
+          <button id="btn-copy-code" class="btn-action blue">📋 复制存档码</button>
+          <button id="btn-export-json" class="btn-action">⬇️ 导出存档文件 (.json)</button>
+          <button id="btn-import-json-trigger" class="btn-action" style="background:linear-gradient(135deg,#10b981,#0d9488);">⬆️ 导入存档文件</button>
+          <input id="input-import-json" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input id="acc-code-input" class="acc-input" style="margin-bottom:0;flex:1;" type="text" placeholder="粘贴之前复制的存档码，点击右侧恢复进度..." />
+          <button id="btn-restore-code" class="btn-action">📥 恢复存档码</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -652,7 +730,18 @@
         }
       ];
 
-      const SAVE_KEY = 'sakura_breeze_openworld_v2';
+      const ACCOUNTS_DB_KEY = 'sakura_breeze_accounts_db_v1';
+      const ACTIVE_ACC_KEY = 'sakura_breeze_active_account';
+      const LEGACY_KEYS = ['sakura_breeze_openworld_v2', 'sakura_breeze_openworld_v1'];
+
+      function simpleHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
 
       function createDefaultState() {
         const chars = {};
@@ -677,32 +766,96 @@
           timeMode: 0,
           unlockedWaypoints: ['plaza'],
           openedChests: [],
+          playerPos: { x: 0, y: 0, z: 12, yaw: 0 },
+          savedAt: null,
           chars
         };
       }
 
       let gameState = createDefaultState();
+      let currentAccount = '游客存档';
+
+      function readAccountsDB() {
+        try {
+          const raw = localStorage.getItem(ACCOUNTS_DB_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (e) {}
+        return {};
+      }
+
+      function writeAccountsDB(db) {
+        try { localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(db)); } catch (e) {}
+      }
+
+      function applySaveDataToState(data) {
+        const fresh = createDefaultState();
+        fresh.started = gameState.started;
+        if (data && data.chars) {
+          fresh.gems = typeof data.gems === 'number' ? data.gems : 1600;
+          fresh.coins = typeof data.coins === 'number' ? data.coins : 500;
+          fresh.expBooks = typeof data.expBooks === 'number' ? data.expBooks : 12;
+          fresh.pity = typeof data.pity === 'number' ? data.pity : 0;
+          fresh.timeMode = typeof data.timeMode === 'number' ? data.timeMode : 0;
+          if (Array.isArray(data.unlockedWaypoints) && data.unlockedWaypoints.length) fresh.unlockedWaypoints = data.unlockedWaypoints;
+          if (Array.isArray(data.openedChests)) fresh.openedChests = data.openedChests;
+          if (data.playerPos && typeof data.playerPos.x === 'number' && typeof data.playerPos.z === 'number') {
+            fresh.playerPos = { x: data.playerPos.x, y: typeof data.playerPos.y === 'number' ? data.playerPos.y : 0, z: data.playerPos.z, yaw: typeof data.playerPos.yaw === 'number' ? data.playerPos.yaw : 0 };
+          }
+          fresh.savedAt = data.savedAt || null;
+          CHARACTER_DEFS.forEach(def => {
+            if (data.chars[def.id]) Object.assign(fresh.chars[def.id], data.chars[def.id]);
+          });
+          if (fresh.chars[data.activeCharId] && fresh.chars[data.activeCharId].unlocked) fresh.activeCharId = data.activeCharId;
+        }
+        gameState = fresh;
+      }
+
+      function buildSaveSnapshot() {
+        const pos = (typeof playerGroup !== 'undefined' && playerGroup)
+          ? { x: Number(playerGroup.position.x.toFixed(2)), y: Number(playerGroup.position.y.toFixed(2)), z: Number(playerGroup.position.z.toFixed(2)), yaw: Number(((typeof player !== 'undefined' && player) ? player.yaw : 0).toFixed(3)) }
+          : gameState.playerPos;
+        const nowStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+        gameState.savedAt = nowStr;
+        gameState.playerPos = pos;
+        return {
+          account: currentAccount,
+          activeCharId: gameState.activeCharId,
+          gems: gameState.gems,
+          coins: gameState.coins,
+          expBooks: gameState.expBooks,
+          pity: gameState.pity,
+          timeMode: gameState.timeMode,
+          unlockedWaypoints: gameState.unlockedWaypoints,
+          openedChests: gameState.openedChests,
+          playerPos: pos,
+          savedAt: nowStr,
+          chars: gameState.chars
+        };
+      }
 
       function loadSave() {
         try {
-          const raw = localStorage.getItem(SAVE_KEY);
-          if (!raw) return;
-          const data = JSON.parse(raw);
-          if (data && data.chars) {
-            gameState.gems = typeof data.gems === 'number' ? data.gems : 1600;
-            gameState.coins = typeof data.coins === 'number' ? data.coins : 500;
-            gameState.expBooks = typeof data.expBooks === 'number' ? data.expBooks : 12;
-            gameState.pity = typeof data.pity === 'number' ? data.pity : 0;
-            gameState.timeMode = typeof data.timeMode === 'number' ? data.timeMode : 0;
-            if (Array.isArray(data.unlockedWaypoints)) gameState.unlockedWaypoints = data.unlockedWaypoints;
-            if (Array.isArray(data.openedChests)) gameState.openedChests = data.openedChests;
-            CHARACTER_DEFS.forEach(def => {
-              if (data.chars[def.id]) {
-                Object.assign(gameState.chars[def.id], data.chars[def.id]);
+          const db = readAccountsDB();
+          const lastAcc = localStorage.getItem(ACTIVE_ACC_KEY);
+          if (lastAcc && db[lastAcc] && db[lastAcc].save) {
+            currentAccount = lastAcc;
+            applySaveDataToState(db[lastAcc].save);
+            return;
+          }
+          for (const k of LEGACY_KEYS) {
+            const raw = localStorage.getItem(k);
+            if (raw) {
+              const data = JSON.parse(raw);
+              if (data && data.chars) {
+                applySaveDataToState(data);
+                db[currentAccount] = { passHash: '', save: buildSaveSnapshot() };
+                writeAccountsDB(db);
+                localStorage.setItem(ACTIVE_ACC_KEY, currentAccount);
+                return;
               }
-            });
-            if (gameState.chars[data.activeCharId] && gameState.chars[data.activeCharId].unlocked) {
-              gameState.activeCharId = data.activeCharId;
             }
           }
         } catch (e) {}
@@ -710,18 +863,14 @@
 
       function saveProgress() {
         try {
-          const copy = {
-            activeCharId: gameState.activeCharId,
-            gems: gameState.gems,
-            coins: gameState.coins,
-            expBooks: gameState.expBooks,
-            pity: gameState.pity,
-            timeMode: gameState.timeMode,
-            unlockedWaypoints: gameState.unlockedWaypoints,
-            openedChests: gameState.openedChests,
-            chars: gameState.chars
-          };
-          localStorage.setItem(SAVE_KEY, JSON.stringify(copy));
+          const db = readAccountsDB();
+          const snap = buildSaveSnapshot();
+          if (!db[currentAccount]) db[currentAccount] = { passHash: '', save: snap };
+          else db[currentAccount].save = snap;
+          writeAccountsDB(db);
+          localStorage.setItem(ACTIVE_ACC_KEY, currentAccount);
+          const statusEl = document.getElementById('acc-save-status');
+          if (statusEl) statusEl.textContent = `已自动保存（${snap.savedAt}）`;
         } catch (e) {}
       }
 
@@ -1822,6 +1971,7 @@
         if (code === 'KeyC') { toggleModal('modal-char'); return; }
         if (code === 'KeyG') { toggleModal('modal-gacha'); return; }
         if (code === 'KeyH') { toggleModal('modal-help'); return; }
+        if (code === 'KeyU') { toggleModal('modal-account'); return; }
         if (isAnyModalOpen()) return;
 
         if (code === 'Space') {
@@ -2309,6 +2459,7 @@
         if (id === 'modal-map') renderWorldMapModal();
         if (id === 'modal-char') renderCharModal(gameState.activeCharId);
         if (id === 'modal-gacha') updateGachaModal();
+        if (id === 'modal-account') renderAccountModal();
       }
 
       function renderWorldMapModal() {
@@ -2568,6 +2719,208 @@
       document.getElementById('btn-open-char').addEventListener('click', () => toggleModal('modal-char'));
       document.getElementById('btn-open-gacha').addEventListener('click', () => toggleModal('modal-gacha'));
       document.getElementById('btn-open-help').addEventListener('click', () => toggleModal('modal-help'));
+      document.getElementById('btn-open-account').addEventListener('click', () => toggleModal('modal-account'));
+      document.getElementById('btn-title-account').addEventListener('click', () => toggleModal('modal-account'));
+
+      function syncWorldFromState() {
+        chestObjects.forEach(ch => {
+          ch.opened = gameState.openedChests.includes(ch.def.id);
+          ch.group.visible = !ch.opened;
+        });
+        applyCharacterAppearance();
+        applyTimeOfDay();
+        const pp = gameState.playerPos || { x: 0, y: 0, z: 12, yaw: 0 };
+        const fy = Math.max(-0.4, getTerrainHeight(pp.x, pp.z));
+        playerGroup.position.set(pp.x, Math.max(fy, pp.y || fy), pp.z);
+        player.yaw = pp.yaw || 0;
+        updateAccountBadges();
+        updateHUD();
+      }
+
+      function updateAccountBadges() {
+        const tName = document.getElementById('title-acc-name');
+        const tMeta = document.getElementById('title-acc-meta');
+        const hName = document.getElementById('hud-acc-name');
+        const cLabel = document.getElementById('acc-current-label');
+        if (tName) tName.textContent = currentAccount;
+        if (tMeta) tMeta.textContent = `✦${gameState.gems} · 🎁${gameState.openedChests.length}/${CHEST_DEFS.length}`;
+        if (hName) hName.textContent = currentAccount.slice(0, 6);
+        if (cLabel) cLabel.textContent = currentAccount;
+      }
+
+      function renderAccountModal() {
+        updateAccountBadges();
+        const box = document.getElementById('acc-list-box');
+        const db = readAccountsDB();
+        const names = Object.keys(db);
+        if (!names.length) {
+          box.innerHTML = '<div style="font-size:12px;color:#94a3b8;">暂无已注册账号，在左侧输入账号名和密码即可立即创建！</div>';
+          return;
+        }
+        box.innerHTML = '';
+        names.forEach(name => {
+          const entry = db[name];
+          const sv = entry && entry.save ? entry.save : {};
+          const chests = Array.isArray(sv.openedChests) ? sv.openedChests.length : 0;
+          const row = document.createElement('div');
+          row.className = 'acc-item' + (name === currentAccount ? ' current' : '');
+          row.innerHTML = `
+            <div>
+              <div style="font-weight:700;color:#fff;">👤 ${name} ${name === currentAccount ? '<span style="color:#86efac;font-size:11px;">(当前)</span>' : ''}</div>
+              <div style="font-size:11px;color:#94a3b8;">✦${sv.gems || 0} · 🎁${chests}/${CHEST_DEFS.length} · ${sv.savedAt || '刚刚'}</div>
+            </div>
+            ${name !== currentAccount ? '<button class="icon-btn" style="padding:4px 9px;">切换</button>' : ''}
+          `;
+          const swBtn = row.querySelector('button');
+          if (swBtn) {
+            swBtn.addEventListener('click', () => {
+              document.getElementById('acc-username').value = name;
+              if (!entry.passHash) {
+                saveProgress();
+                currentAccount = name;
+                applySaveDataToState(entry.save);
+                syncWorldFromState();
+                saveProgress();
+                renderAccountModal();
+                showToast(`已切换至账号「${name}」并加载存档！`);
+              } else {
+                document.getElementById('acc-passcode').focus();
+                showToast(`请输入账号「${name}」的密码后点击登录切换`);
+              }
+            });
+          }
+          box.appendChild(row);
+        });
+      }
+
+      document.getElementById('btn-acc-login').addEventListener('click', () => {
+        const uname = document.getElementById('acc-username').value.trim();
+        const pass = document.getElementById('acc-passcode').value.trim();
+        if (!uname) { showToast('请先输入账号名！'); return; }
+        if (pass.length < 4) { showToast('请输入至少 4 位密码以保护账号！'); return; }
+        const db = readAccountsDB();
+        const hash = simpleHash(uname + ':' + pass);
+        if (db[uname]) {
+          if (db[uname].passHash && db[uname].passHash !== hash) {
+            showToast('密码不正确，请重新输入！');
+            return;
+          }
+          saveProgress();
+          currentAccount = uname;
+          db[uname].passHash = hash;
+          applySaveDataToState(db[uname].save);
+          writeAccountsDB(db);
+          syncWorldFromState();
+          saveProgress();
+          renderAccountModal();
+          showToast(`欢迎回来，${uname}！已自动恢复你的存档 ✨`);
+        } else {
+          currentAccount = uname;
+          const snap = buildSaveSnapshot();
+          db[uname] = { passHash: hash, save: snap };
+          writeAccountsDB(db);
+          try { localStorage.setItem(ACTIVE_ACC_KEY, uname); } catch (e) {}
+          updateAccountBadges();
+          renderAccountModal();
+          showToast(`账号「${uname}」注册成功，当前进度已绑定保存！`);
+        }
+        document.getElementById('acc-passcode').value = '';
+      });
+
+      document.getElementById('btn-acc-save-now').addEventListener('click', () => {
+        saveProgress();
+        renderAccountModal();
+        showToast(`💾 账号「${currentAccount}」进度已保存！`);
+      });
+
+      function encodeSaveCode(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return 'SAKURA1:' + btoa(bin);
+      }
+
+      function decodeSaveCode(code) {
+        const clean = code.trim().replace(/^SAKURA1:/, '');
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      document.getElementById('btn-copy-code').addEventListener('click', () => {
+        const snap = buildSaveSnapshot();
+        const code = encodeSaveCode(snap);
+        const inp = document.getElementById('acc-code-input');
+        inp.value = code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => showToast('📋 存档码已复制！粘贴到任何设备即可恢复进度')).catch(() => {
+            inp.select(); document.execCommand('copy');
+            showToast('📋 存档码已复制到剪贴板！');
+          });
+        } else {
+          inp.select(); document.execCommand('copy');
+          showToast('📋 存档码已复制到剪贴板！');
+        }
+      });
+
+      document.getElementById('btn-restore-code').addEventListener('click', () => {
+        const raw = document.getElementById('acc-code-input').value.trim();
+        if (!raw) { showToast('请先粘贴存档码！'); return; }
+        try {
+          const data = decodeSaveCode(raw);
+          if (!data || !data.chars) throw new Error('invalid');
+          if (data.account) currentAccount = data.account;
+          applySaveDataToState(data);
+          syncWorldFromState();
+          saveProgress();
+          renderAccountModal();
+          showToast(`✨ 已成功恢复「${currentAccount}」的存档进度！`);
+        } catch (e) {
+          showToast('存档码格式无效，请检查是否复制完整！');
+        }
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const snap = buildSaveSnapshot();
+        const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sakura-save-${currentAccount}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('⬇️ 已下载本地存档备份文件 (.json)！');
+      });
+
+      document.getElementById('btn-import-json-trigger').addEventListener('click', () => {
+        document.getElementById('input-import-json').click();
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || ''));
+            if (!data || !data.chars) throw new Error('invalid');
+            if (data.account) currentAccount = data.account;
+            applySaveDataToState(data);
+            syncWorldFromState();
+            saveProgress();
+            renderAccountModal();
+            showToast(`📂 已导入「${currentAccount}」的存档文件！`);
+          } catch (err) {
+            showToast('存档文件格式不正确！');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
       document.getElementById('interact-prompt').addEventListener('click', triggerInteract);
 
       document.getElementById('btn-attack').addEventListener('click', triggerAttack);
@@ -2588,16 +2941,12 @@
       });
 
       document.getElementById('btn-reset-save').addEventListener('click', () => {
-        try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
         gameState = createDefaultState();
         gameState.started = true;
-        chestObjects.forEach(ch => { ch.opened = false; ch.group.visible = true; });
-        applyCharacterAppearance();
-        applyTimeOfDay();
-        playerGroup.position.set(0, getTerrainHeight(0, 12), 12);
+        syncWorldFromState();
+        saveProgress();
         closeAllModals();
-        updateHUD();
-        showToast('存档已重置，重新开启旅程！');
+        showToast(`账号「${currentAccount}」存档已重置，重新开启旅程！`);
       });
 
       document.querySelectorAll('.close-btn').forEach(btn => {
@@ -2911,8 +3260,12 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
+      window.addEventListener('beforeunload', () => { if (gameState.started) saveProgress(); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden && gameState.started) saveProgress(); });
+      setInterval(() => { if (gameState.started) saveProgress(); }, 5000);
+
       window.onload = () => {
-        updateHUD();
+        syncWorldFromState();
         animate();
       };
     })();
