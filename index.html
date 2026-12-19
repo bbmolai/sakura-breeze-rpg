@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>樱风海滨物语 · 二次元3D开放世界</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <style>
     :root {
       --sakura: #ff7eb3;
@@ -441,6 +442,7 @@
         <button id="btn-open-char" class="menu-btn">🎀 角色 <span class="kbd">C</span></button>
         <button id="btn-open-gacha" class="menu-btn">🌠 祈愿 <span class="kbd">G</span></button>
         <button id="btn-open-account" class="menu-btn" style="border-color:rgba(192,132,252,0.55);">👤 <span id="hud-acc-name">账号</span> <span class="kbd">U</span></button>
+        <button id="btn-open-model" class="menu-btn" style="border-color:rgba(56,189,248,0.55);">🧊 模型 <span class="kbd">N</span></button>
         <button id="btn-open-help" class="menu-btn">❓ 操作 <span class="kbd">H</span></button>
       </div>
     </div>
@@ -595,6 +597,39 @@
     </div>
   </div>
 
+  <!-- Custom 3D Model Modal (GLB / Tripo / VRoid) -->
+  <div id="modal-model" class="modal-backdrop">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-header">
+        <div class="modal-title">🧊 自定义 3D 骨骼模型（Tripo / VRoid / GLB）</div>
+        <button class="close-btn" data-close="modal-model">✕</button>
+      </div>
+      <div class="acc-box" style="margin-bottom:12px;">
+        <div style="font-size:13px;color:#e2e8f0;margin-bottom:8px;">
+          当前模型：<b id="model-status-text" style="color:#c084fc;">内置「杰米妮 · 星穹紫耀」程序化模型</b>
+        </div>
+        <div class="action-row" style="flex-wrap:wrap;gap:8px;">
+          <button id="btn-import-glb" class="btn-action" style="background:linear-gradient(135deg,#8b5cf6,#38bdf8);">📁 导入本地 .glb 模型</button>
+          <button id="btn-flip-model" class="btn-action blue">🔄 朝向翻转 180°</button>
+          <button id="btn-reset-model" class="btn-action" style="background:rgba(255,255,255,0.12);color:#e2e8f0;">↩️ 恢复内置模型</button>
+          <input id="input-glb-file" type="file" accept=".glb,.gltf" style="display:none;" />
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:#cbd5e1;">
+          <span>身高比例：</span>
+          <input id="model-scale-range" type="range" min="0.6" max="1.6" step="0.05" value="1.0" style="flex:1;accent-color:#a855f7;" />
+          <b id="model-scale-val" style="min-width:42px;text-align:right;color:#e9d5ff;">1.00x</b>
+        </div>
+      </div>
+      <div class="acc-box" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;color:#bae6fd;margin-bottom:6px;">🎬 检测到的骨骼动画（自动绑定待机/走/跑/跳/攻击）</div>
+        <div id="model-clips-box" style="font-size:12px;color:#94a3b8;line-height:1.6;">尚未导入外部 .glb 模型。可直接把 Tripo / VRoid 导出的 .glb 文件拖进游戏画面，或点击上方按钮选择文件。</div>
+      </div>
+      <div style="font-size:11px;color:#94a3b8;line-height:1.6;">
+        💡 <b>GitHub 网页版自动加载</b>：把导出的模型重命名为 <code>gemini.glb</code>，放进仓库的 <code>models/gemini.glb</code> 目录并上传，每次打开网页版就会自动换上你的 3D 骨骼模型！
+      </div>
+    </div>
+  </div>
+
   <!-- Help Modal -->
   <div id="modal-help" class="modal-backdrop">
     <div class="modal-card" style="max-width:540px;">
@@ -656,6 +691,7 @@
           } catch (e) {}
         },
         startAmbient() {
+          // Gentle Japanese pentatonic wind-chime ambience (D, E, F#, A, B)
           const notes = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25];
           this.bgmTimer = setInterval(() => {
             if (this.muted || !this.ctx || !gameState.started) return;
@@ -787,7 +823,9 @@
       }
 
       function writeAccountsDB(db) {
-        try { localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(db)); } catch (e) {}
+        try {
+          localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(db));
+        } catch (e) {}
       }
 
       function applySaveDataToState(data) {
@@ -799,23 +837,39 @@
           fresh.expBooks = typeof data.expBooks === 'number' ? data.expBooks : 12;
           fresh.pity = typeof data.pity === 'number' ? data.pity : 0;
           fresh.timeMode = typeof data.timeMode === 'number' ? data.timeMode : 0;
-          if (Array.isArray(data.unlockedWaypoints) && data.unlockedWaypoints.length) fresh.unlockedWaypoints = data.unlockedWaypoints;
+          if (Array.isArray(data.unlockedWaypoints) && data.unlockedWaypoints.length) {
+            fresh.unlockedWaypoints = data.unlockedWaypoints;
+          }
           if (Array.isArray(data.openedChests)) fresh.openedChests = data.openedChests;
           if (data.playerPos && typeof data.playerPos.x === 'number' && typeof data.playerPos.z === 'number') {
-            fresh.playerPos = { x: data.playerPos.x, y: typeof data.playerPos.y === 'number' ? data.playerPos.y : 0, z: data.playerPos.z, yaw: typeof data.playerPos.yaw === 'number' ? data.playerPos.yaw : 0 };
+            fresh.playerPos = {
+              x: data.playerPos.x,
+              y: typeof data.playerPos.y === 'number' ? data.playerPos.y : 0,
+              z: data.playerPos.z,
+              yaw: typeof data.playerPos.yaw === 'number' ? data.playerPos.yaw : 0
+            };
           }
           fresh.savedAt = data.savedAt || null;
           CHARACTER_DEFS.forEach(def => {
-            if (data.chars[def.id]) Object.assign(fresh.chars[def.id], data.chars[def.id]);
+            if (data.chars[def.id]) {
+              Object.assign(fresh.chars[def.id], data.chars[def.id]);
+            }
           });
-          if (fresh.chars[data.activeCharId] && fresh.chars[data.activeCharId].unlocked) fresh.activeCharId = data.activeCharId;
+          if (fresh.chars[data.activeCharId] && fresh.chars[data.activeCharId].unlocked) {
+            fresh.activeCharId = data.activeCharId;
+          }
         }
         gameState = fresh;
       }
 
       function buildSaveSnapshot() {
         const pos = (typeof playerGroup !== 'undefined' && playerGroup)
-          ? { x: Number(playerGroup.position.x.toFixed(2)), y: Number(playerGroup.position.y.toFixed(2)), z: Number(playerGroup.position.z.toFixed(2)), yaw: Number(((typeof player !== 'undefined' && player) ? player.yaw : 0).toFixed(3)) }
+          ? {
+              x: Number(playerGroup.position.x.toFixed(2)),
+              y: Number(playerGroup.position.y.toFixed(2)),
+              z: Number(playerGroup.position.z.toFixed(2)),
+              yaw: Number(((typeof player !== 'undefined' && player) ? player.yaw : 0).toFixed(3))
+            }
           : gameState.playerPos;
         const nowStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
         gameState.savedAt = nowStr;
@@ -845,6 +899,7 @@
             applySaveDataToState(db[lastAcc].save);
             return;
           }
+          // Migrate legacy v2/v1 save automatically if present
           for (const k of LEGACY_KEYS) {
             const raw = localStorage.getItem(k);
             if (raw) {
@@ -887,29 +942,36 @@
 
       /* ===================== TERRAIN HEIGHT FUNCTION ===================== */
       function getTerrainHeight(x, z) {
+        // Beach slopes down to sea in the south (z > 42)
         if (z > 64) return -2.2;
         let h = 0;
+        // North shrine hill (around x: 0, z: -65)
         const dShrine = Math.hypot(x - 0, z + 68);
         if (dShrine < 44) {
           h += Math.pow(Math.cos((dShrine / 44) * Math.PI * 0.5), 1.6) * 14.5;
         }
+        // West windmill meadow hill (around x: -62, z: -12)
         const dWind = Math.hypot(x + 62, z + 12);
         if (dWind < 38) {
           h += Math.pow(Math.cos((dWind / 38) * Math.PI * 0.5), 1.5) * 7.8;
         }
+        // East cape lighthouse cliff (around x: 64, z: 36)
         const dCape = Math.hypot(x - 66, z - 36);
         if (dCape < 26) {
           h += Math.pow(Math.cos((dCape / 26) * Math.PI * 0.5), 1.5) * 6.5;
         }
+        // Gentle rolling undulation outside town plaza
         const dPlaza = Math.hypot(x, z);
         if (dPlaza > 26) {
           const blend = Math.min(1, (dPlaza - 26) / 22);
           h += (Math.sin(x * 0.05) * Math.cos(z * 0.05) * 1.1) * blend;
         }
+        // Smooth transition to sandy beach and shallow water
         if (z > 40) {
           const t = Math.min(1, (z - 40) / 24);
           h = h * (1 - t) - t * 2.1;
         }
+        // Keep central town plaza flat
         if (dPlaza < 24) {
           h *= Math.max(0, (dPlaza - 16) / 8);
         }
@@ -937,6 +999,7 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       container.appendChild(renderer.domElement);
 
+      // Lighting
       const hemiLight = new THREE.HemisphereLight(0xfff5fb, 0x6ba37c, 0.88);
       scene.add(hemiLight);
 
@@ -954,6 +1017,7 @@
       sunLight.shadow.camera.bottom = -d;
       scene.add(sunLight);
 
+      // Sky Dome & Sun/Moon Disc
       const skyGeo = new THREE.SphereGeometry(320, 24, 16);
       const skyMat = new THREE.MeshBasicMaterial({ color: 0x8ad4ff, side: THREE.BackSide });
       const skyMesh = new THREE.Mesh(skyGeo, skyMat);
@@ -965,6 +1029,7 @@
       );
       scene.add(sunDisc);
 
+      // Fluffy Clouds
       const clouds = [];
       const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 });
       for (let i = 0; i < 18; i++) {
@@ -980,6 +1045,7 @@
         clouds.push(g);
       }
 
+      // Ground Terrain Mesh (Vertex Colored for Grass, Sakura Plaza, Road, Sand)
       const terrainSize = 240;
       const terrainSegs = 96;
       const groundGeo = new THREE.PlaneGeometry(terrainSize, terrainSize, terrainSegs, terrainSegs);
@@ -1024,6 +1090,7 @@
       groundMesh.receiveShadow = true;
       scene.add(groundMesh);
 
+      // Animated Turquoise Ocean
       const oceanGeo = new THREE.PlaneGeometry(520, 520, 32, 32);
       oceanGeo.rotateX(-Math.PI / 2);
       const oceanMat = new THREE.MeshPhongMaterial({
@@ -1038,7 +1105,7 @@
       scene.add(oceanMesh);
 
       /* ===================== WORLD LANDMARKS & PROPS ===================== */
-      const obstacles = [];
+      const obstacles = []; // {x, z, r}
       const lampLights = [];
       let windmillBlades = null;
 
@@ -1094,6 +1161,7 @@
         roof.castShadow = true;
         g.add(roof);
 
+        // Awning + Warm Window
         const awning = new THREE.Mesh(
           new THREE.BoxGeometry(5.2, 0.28, 1.5),
           new THREE.MeshLambertMaterial({ color: 0xff7eb3 })
@@ -1156,6 +1224,7 @@
         lampLights.push(bulb);
       }
 
+      // Build Sakura Town Center Fountain
       (function buildFountain() {
         const g = new THREE.Group();
         const base = new THREE.Mesh(
@@ -1180,6 +1249,7 @@
         obstacles.push({ x: 0, z: 0, r: 4.1 });
       })();
 
+      // Town Houses along Sakura Street
       addTownHouse(-16, -12, Math.PI * 0.12, 0xe15f7c);
       addTownHouse(16, -12, -Math.PI * 0.12, 0x5c7cfa);
       addTownHouse(-18, 12, Math.PI * 0.38, 0xf59e0b);
@@ -1187,8 +1257,10 @@
       addTownHouse(-26, -2, Math.PI * 0.5, 0xec4899);
       addTownHouse(26, -2, -Math.PI * 0.5, 0x3b82f6);
 
+      // Street Lamps
       [[-8, -16], [8, -16], [-8, 16], [8, 16], [-18, 0], [18, 0], [-6, 32], [6, 32]].forEach(([x, z]) => addStreetLamp(x, z));
 
+      // Torii Path & Hilltop Shrine (North)
       addTorii(0, -34, 1.0);
       addTorii(0, -44, 1.05);
       addTorii(0, -54, 1.12);
@@ -1214,6 +1286,7 @@
       addSakuraTree(-11, -68, 1.55, 0xff85b8);
       addSakuraTree(11, -68, 1.55, 0xffa6cd);
 
+      // Seaside Wooden Pier & Lighthouse (South & East)
       (function buildPier() {
         const pier = new THREE.Mesh(
           new THREE.BoxGeometry(5.6, 0.5, 28),
@@ -1232,6 +1305,7 @@
             scene.add(post);
           });
         }
+        // Parasols on Beach
         [[-18, 47, 0xff7eb3], [19, 46, 0x38bdf8], [32, 49, 0xfbbf24]].forEach(([px, pz, col]) => {
           const py = getTerrainHeight(px, pz);
           const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.8, 6), new THREE.MeshLambertMaterial({ color: 0xffffff }));
@@ -1243,6 +1317,7 @@
         });
       })();
 
+      // Lighthouse on East Cape
       (function buildLighthouse() {
         const lx = 66, lz = 36;
         const ly = getTerrainHeight(lx, lz);
@@ -1265,6 +1340,7 @@
         obstacles.push({ x: lx, z: lz, r: 3.1 });
       })();
 
+      // Windmill & Ancient Ruins (West)
       (function buildWindmillAndRuins() {
         const wx = -62, wz = -12;
         const wy = getTerrainHeight(wx, wz);
@@ -1291,6 +1367,7 @@
         scene.add(g);
         obstacles.push({ x: wx, z: wz, r: 3.8 });
 
+        // Ruins Altar (Boss Arena at x: -64, z: 24)
         const ax = -64, az = 24;
         const ay = getTerrainHeight(ax, az);
         const altar = new THREE.Mesh(
@@ -1313,6 +1390,7 @@
         }
       })();
 
+      // Scatter Sakura Trees across the island
       const sakuraSpots = [
         [-12, -22], [12, -22], [-22, -24], [22, -24], [-10, 24], [10, 24],
         [-30, 18], [30, 18], [-34, -22], [34, -22], [-44, -36], [44, -36],
@@ -1367,14 +1445,14 @@
       const CHEST_DEFS = [
         { id: 'c1', x: -13, z: -6, gems: 120, coins: 80 },
         { id: 'c2', x: 21, z: -15, gems: 120, coins: 80 },
-        { id: 'c3', x: 0, z: 73, gems: 180, coins: 120 },
+        { id: 'c3', x: 0, z: 73, gems: 180, coins: 120 }, // Pier tip
         { id: 'c4', x: 34, z: 48, gems: 140, coins: 90 },
-        { id: 'c5', x: 63, z: 41, gems: 200, coins: 150 },
-        { id: 'c6', x: -8, z: -66, gems: 180, coins: 120 },
+        { id: 'c5', x: 63, z: 41, gems: 200, coins: 150 }, // Lighthouse
+        { id: 'c6', x: -8, z: -66, gems: 180, coins: 120 }, // Shrine
         { id: 'c7', x: 10, z: -48, gems: 120, coins: 80 },
-        { id: 'c8', x: -56, z: -18, gems: 160, coins: 110 },
+        { id: 'c8', x: -56, z: -18, gems: 160, coins: 110 }, // Windmill
         { id: 'c9', x: -42, z: -30, gems: 140, coins: 90 },
-        { id: 'c10', x: -74, z: 24, gems: 240, coins: 180 },
+        { id: 'c10', x: -74, z: 24, gems: 240, coins: 180 }, // Behind Boss Altar
         { id: 'c11', x: 42, z: -14, gems: 140, coins: 90 },
         { id: 'c12', x: -24, z: 42, gems: 150, coins: 100 }
       ];
@@ -1422,14 +1500,22 @@
         cv.width = 512;
         cv.height = 256;
         const ctx = cv.getContext('2d');
+
+        // Base fair anime skin
         ctx.fillStyle = '#ffe9dc';
         ctx.fillRect(0, 0, 512, 256);
+
+        // Subtle warm shading on lower chin
         const chinGrad = ctx.createLinearGradient(0, 140, 0, 256);
         chinGrad.addColorStop(0, 'rgba(255, 220, 200, 0)');
         chinGrad.addColorStop(1, 'rgba(244, 184, 165, 0.28)');
         ctx.fillStyle = chinGrad;
         ctx.fillRect(0, 140, 512, 116);
+
+        // Center of face at u = 0.5 => x = 256
         const cx = 256, eyeY = 144, eyeOffset = 35;
+
+        // Soft anime cheek blush
         [-1, 1].forEach(side => {
           const bx = cx + side * 48;
           const by = 169;
@@ -1441,12 +1527,18 @@
           ctx.ellipse(bx, by, 18, 10, 0, 0, Math.PI * 2);
           ctx.fill();
         });
+
+        // Large Glossy Anime Eyes
         [-1, 1].forEach(side => {
           const ex = cx + side * eyeOffset;
+
+          // Sclera (white)
           ctx.fillStyle = '#ffffff';
           ctx.beginPath();
           ctx.ellipse(ex, eyeY, 17, 19, 0, 0, Math.PI * 2);
           ctx.fill();
+
+          // Iris gradient (Gemini purple -> cyan, or character theme)
           const ig = ctx.createLinearGradient(ex, eyeY - 16, ex, eyeY + 17);
           ig.addColorStop(0, '#1e1b4b');
           ig.addColorStop(0.32, def.eyeTop || '#6d28d9');
@@ -1456,10 +1548,14 @@
           ctx.beginPath();
           ctx.ellipse(ex, eyeY + 1, 12.5, 15.5, 0, 0, Math.PI * 2);
           ctx.fill();
+
+          // Deep pupil + 4-point star sparkle inside iris for Gemini
           ctx.fillStyle = '#1e1038';
           ctx.beginPath();
           ctx.ellipse(ex, eyeY + 1, 5.2, 7.2, 0, 0, Math.PI * 2);
           ctx.fill();
+
+          // Bright anime catchlights
           ctx.fillStyle = '#ffffff';
           ctx.beginPath();
           ctx.arc(ex - 5, eyeY - 6, 4.4, 0, Math.PI * 2);
@@ -1467,12 +1563,16 @@
           ctx.beginPath();
           ctx.arc(ex + 5.5, eyeY + 6, 2.2, 0, Math.PI * 2);
           ctx.fill();
+
+          // Upper eyelashes
           ctx.strokeStyle = '#1e1b3a';
           ctx.lineWidth = 4.6;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.arc(ex, eyeY + 3, 18.5, Math.PI * 1.14, Math.PI * 1.86);
           ctx.stroke();
+
+          // Eyebrows
           ctx.strokeStyle = '#4c1d95';
           ctx.lineWidth = 2.6;
           ctx.beginPath();
@@ -1480,22 +1580,27 @@
           ctx.quadraticCurveTo(ex, eyeY - 29, ex + 13, eyeY - 23);
           ctx.stroke();
         });
+
+        // Delicate anime nose dot & gentle smile
         ctx.fillStyle = 'rgba(210, 145, 130, 0.6)';
         ctx.beginPath();
         ctx.arc(cx, 165, 1.8, 0, Math.PI * 2);
         ctx.fill();
+
         ctx.strokeStyle = '#c26d7a';
         ctx.lineWidth = 2.8;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.arc(cx, 177, 8.5, 0.18 * Math.PI, 0.82 * Math.PI);
         ctx.stroke();
+
         const tex = new THREE.CanvasTexture(cv);
         tex.needsUpdate = true;
         faceTextureCache[def.id] = tex;
         return tex;
       }
 
+      // Create iconic 4-pointed Gemini star geometry (ExtrudeGeometry)
       function createFourPointStar(size, depth, material) {
         const s = new THREE.Shape();
         const inner = size * 0.26;
@@ -1513,6 +1618,12 @@
         const root = new THREE.Group();
         playerModel.root = root;
         playerGroup.add(root);
+
+        const customGroup = new THREE.Group();
+        customGroup.visible = false;
+        playerModel.customGroup = customGroup;
+        playerGroup.add(customGroup);
+
         const skinMat = new THREE.MeshLambertMaterial({ color: 0xffe9dc });
         const hairMat = new THREE.MeshPhongMaterial({ color: 0x8b5cf6, shininess: 45, specular: 0xc4b5fd });
         const hairTipMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 55, emissive: 0x1d4ed8, emissiveIntensity: 0.25 });
@@ -1522,6 +1633,7 @@
         const bootMat = new THREE.MeshPhongMaterial({ color: 0x1e1b4b, shininess: 60 });
         const sockMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
         const weaponMat = new THREE.MeshBasicMaterial({ color: 0xa855f7 });
+
         playerModel.hairMat = hairMat;
         playerModel.hairTipMat = hairTipMat;
         playerModel.outfitMat = outfitMat;
@@ -1529,6 +1641,7 @@
         playerModel.trimMat = trimMat;
         playerModel.weaponMat = weaponMat;
 
+        // ---- LEGS (Thigh + Knee-High Stockings + Anime Boots) ----
         function makeLeg(sideX) {
           const pivot = new THREE.Group();
           pivot.position.set(sideX, 0.82, 0);
@@ -1556,11 +1669,13 @@
         playerModel.rightLeg = makeLeg(0.14);
         root.add(playerModel.leftLeg, playerModel.rightLeg);
 
+        // ---- LAYERED PLEATED ANIME SKIRT & WAIST RIBBONS ----
         const skirtGroup = new THREE.Group();
         skirtGroup.position.y = 0.94;
         const innerSkirt = new THREE.Mesh(new THREE.ConeGeometry(0.39, 0.44, 14), outfitMat);
         innerSkirt.position.y = -0.16;
         skirtGroup.add(innerSkirt);
+        // 10 pleated panels
         for (let i = 0; i < 10; i++) {
           const ang = (i / 10) * Math.PI * 2;
           const pleat = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.42, 0.04), accentMat);
@@ -1576,6 +1691,7 @@
         skirtGroup.add(hemRing);
         root.add(skirtGroup);
 
+        // Fluttering back waist bow & twin ribbon tails
         const ribbonPivot = new THREE.Group();
         ribbonPivot.position.set(0, 1.0, -0.22);
         const bowL = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 6), accentMat);
@@ -1596,41 +1712,53 @@
         playerModel.ribbonPivot = ribbonPivot;
         root.add(ribbonPivot);
 
+        // ---- TORSO, COLLAR & GEMINI CHEST BROOCH ----
         const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.48, 12), outfitMat);
         torso.position.y = 1.23;
         torso.scale.z = 0.82;
         torso.castShadow = true;
         root.add(torso);
+
         const capeCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.16, 12, 1, true), accentMat);
         capeCollar.position.y = 1.43;
         root.add(capeCollar);
+
         const chestBrooch = createFourPointStar(0.11, 0.02, trimMat);
         chestBrooch.position.set(0, 1.36, 0.19);
         root.add(chestBrooch);
+
         const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.14, 8), skinMat);
         neck.position.y = 1.53;
         root.add(neck);
 
+        // ---- ANIME HEAD WITH EXPRESSIVE CANVAS FACE ----
         const faceMat = new THREE.MeshLambertMaterial({ map: getAnimeFaceTexture(CHARACTER_DEFS[0]) });
         playerModel.faceMat = faceMat;
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), faceMat);
         head.position.y = 1.84;
         head.scale.set(0.98, 1.03, 0.94);
-        head.rotation.y = -Math.PI / 2;
+        head.rotation.y = -Math.PI / 2; // Align u=0.5 (painted anime face) to +Z front
         head.castShadow = true;
         playerModel.head = head;
         root.add(head);
 
+        // ---- LAYERED ANIME HAIR + GEMINI 4-POINT STAR HAIRPIN ----
         const hairGroup = new THREE.Group();
         hairGroup.position.y = 1.84;
         root.add(hairGroup);
+
+        // Upper hair crown (stops cleanly above anime eyebrows so eyes shine!)
         const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.352, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.43), hairMat);
         hairCap.position.y = 0.04;
         hairCap.castShadow = true;
         hairGroup.add(hairCap);
+
+        // Back & side head hair coverage (leaves face completely open)
         const hairBackDome = new THREE.Mesh(new THREE.SphereGeometry(0.348, 16, 12, Math.PI * 0.62, Math.PI * 0.76, Math.PI * 0.22, Math.PI * 0.68), hairMat);
         hairBackDome.rotation.y = Math.PI / 2;
         hairGroup.add(hairBackDome);
+
+        // Delicate wispy anime bangs framing the forehead above the eyes
         [
           [-0.19, 0.16, 0.27, 0.068, 0.18, 0.24],
           [-0.09, 0.19, 0.31, 0.062, 0.15, 0.10],
@@ -1644,6 +1772,8 @@
           bang.rotation.z = rz;
           hairGroup.add(bang);
         });
+
+        // Side-locks (鬓角)
         [-1, 1].forEach(side => {
           const lock = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.46, 7), hairMat);
           lock.position.set(side * 0.29, -0.1, 0.13);
@@ -1651,17 +1781,21 @@
           lock.rotation.z = side * 0.12;
           hairGroup.add(lock);
         });
+
+        // Signature Gemini 4-Pointed Star Hairpin on right temple
         const hairpin = createFourPointStar(0.11, 0.02, trimMat);
         hairpin.position.set(0.24, 0.19, 0.26);
         hairpin.rotation.y = 0.55;
         hairpin.rotation.z = -0.2;
         hairGroup.add(hairpin);
 
+        // Dynamic swaying back hair pivot (supports Gemini flowing twin-tails, long hair, bob)
         const hairBackPivot = new THREE.Group();
         hairBackPivot.position.set(0, 0.02, -0.22);
         hairGroup.add(hairBackPivot);
         playerModel.hairBackPivot = hairBackPivot;
 
+        // Style A: Flowing Cosmic Twin-Tails (Gemini / Haruka / Mio)
         function makeTwinTail(side) {
           const tg = new THREE.Group();
           tg.position.set(side * 0.32, 0.04, -0.05);
@@ -1685,6 +1819,7 @@
         playerModel.twinR = makeTwinTail(1);
         hairBackPivot.add(playerModel.twinL, playerModel.twinR);
 
+        // Style B: Long Flowing Hair (Gemini center drape + Hizuki)
         const longBack = new THREE.Group();
         const drape = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.92, 10), hairMat);
         drape.position.set(0, -0.46, -0.12);
@@ -1699,15 +1834,23 @@
         playerModel.longBack = longBack;
         hairBackPivot.add(longBack);
 
+        // Style C: Short Cute Bob (Rin)
         const bobBack = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.38, 12), hairMat);
         bobBack.position.set(0, -0.18, -0.02);
         playerModel.bobBack = bobBack;
         hairBackPivot.add(bobBack);
 
+        // ---- GEMINI FLOATING COSMIC STAR HALO & ORBITING SPARKLES ----
         const haloGroup = new THREE.Group();
         haloGroup.position.set(0, 1.56, -0.42);
-        const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.024, 8, 36), new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.88 }));
-        const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.016, 8, 32), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 }));
+        const outerRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.68, 0.024, 8, 36),
+          new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.88 })
+        );
+        const innerRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.50, 0.016, 8, 32),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 })
+        );
         const haloStar = createFourPointStar(0.26, 0.03, new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
         haloGroup.add(outerRing, innerRing, haloStar);
         playerModel.haloGroup = haloGroup;
@@ -1724,6 +1867,7 @@
         playerModel.orbitStars = orbitStars;
         root.add(orbitStars);
 
+        // ---- LEFT & RIGHT ARMS + ANIME BELL SLEEVES + GEMINI STARLIGHT SCEPTER ----
         function makeArm(sideX, withWeapon) {
           const pivot = new THREE.Group();
           pivot.position.set(sideX, 1.42, 0);
@@ -1741,6 +1885,7 @@
           const hand = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), skinMat);
           hand.position.y = -0.53;
           pivot.add(hand);
+
           if (withWeapon) {
             const wpGroup = new THREE.Group();
             wpGroup.position.set(0, -0.52, 0.14);
@@ -1763,6 +1908,7 @@
         playerModel.rightArm = makeArm(0.27, true);
         root.add(playerModel.leftArm, playerModel.rightArm);
 
+        // ---- CRYSTAL STARLIGHT WIND GLIDER WINGS ----
         const wings = new THREE.Group();
         wings.position.set(0, 1.42, -0.26);
         function makeWing(side) {
@@ -1800,11 +1946,15 @@
         playerModel.accentMat.color.setHex(def.accentColor);
         playerModel.trimMat.color.setHex(def.trimColor || 0x38bdf8);
         playerModel.weaponMat.color.set(def.color);
+
+        // Toggle hairstyle geometry per character
         const hs = def.hairStyle || 'twintail';
         playerModel.twinL.visible = (hs === 'gemini' || hs === 'twintail');
         playerModel.twinR.visible = (hs === 'gemini' || hs === 'twintail');
         playerModel.longBack.visible = (hs === 'gemini' || hs === 'long');
         playerModel.bobBack.visible = (hs === 'bob');
+
+        // Gemini signature cosmic halo & orbiting sparkles
         playerModel.haloGroup.visible = !!def.hasHalo;
         playerModel.orbitStars.visible = !!def.hasHalo;
       }
@@ -1835,12 +1985,14 @@
           body.castShadow = true;
           g.add(body);
 
+          // Cute Anime Eyes
           [-0.28, 0.28].forEach(ex => {
             const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11 * scale, 6, 6), new THREE.MeshBasicMaterial({ color: sp.isBoss ? 0xfef08a : 0x111827 }));
             eye.position.set(ex * scale, (sp.isBoss ? 2.5 : 0.85), 0.74 * scale);
             g.add(eye);
           });
 
+          // Telegraph ring for enemy attack
           const ring = new THREE.Mesh(
             new THREE.RingGeometry(1.2 * scale, 1.55 * scale, 24),
             new THREE.MeshBasicMaterial({ color: 0xf43f5e, side: THREE.DoubleSide, transparent: true, opacity: 0 })
@@ -1868,7 +2020,7 @@
       }
       spawnEnemies();
 
-      /* ===================== VISUAL EFFECTS ===================== */
+      /* ===================== VISUAL EFFECTS (Slashes & Bursts) ===================== */
       const vfxList = [];
       function spawnRingVFX(pos, color, maxRadius = 4.2, duration = 0.42) {
         const mesh = new THREE.Mesh(
@@ -1972,6 +2124,7 @@
         if (code === 'KeyG') { toggleModal('modal-gacha'); return; }
         if (code === 'KeyH') { toggleModal('modal-help'); return; }
         if (code === 'KeyU') { toggleModal('modal-account'); return; }
+        if (code === 'KeyN') { toggleModal('modal-model'); return; }
         if (isAnyModalOpen()) return;
 
         if (code === 'Space') {
@@ -1997,6 +2150,7 @@
 
       window.addEventListener('keyup', e => { keys[e.code] = false; });
 
+      // Mouse camera drag + click to attack
       let downPos = { x: 0, y: 0 };
       renderer.domElement.addEventListener('mousedown', e => {
         if (!gameState.started || isAnyModalOpen()) return;
@@ -2034,6 +2188,7 @@
         camCtrl.dist = Math.max(2.4, Math.min(18, camCtrl.dist + e.deltaY * 0.008));
       }, { passive: true });
 
+      // Touch drag camera
       renderer.domElement.addEventListener('touchstart', e => {
         if (!gameState.started || isAnyModalOpen()) return;
         AudioFX.init();
@@ -2054,7 +2209,7 @@
       }, { passive: true });
       renderer.domElement.addEventListener('touchend', () => { camCtrl.dragging = false; });
 
-      /* ===================== ACTIONS ===================== */
+      /* ===================== ACTIONS: JUMP, GLIDE, DASH, COMBAT ===================== */
       function triggerJumpOrGlide() {
         AudioFX.init();
         if (player.onGround) {
@@ -2081,6 +2236,7 @@
         AudioFX.dash();
         spawnRingVFX(playerGroup.position, 0x9be2ff, 2.2, 0.25);
 
+        // Perfect dodge check against telegraphing enemies
         enemies.forEach(en => {
           if (en.alive && en.telegraph > 0.1) {
             const dist = Math.hypot(en.group.position.x - playerGroup.position.x, en.group.position.z - playerGroup.position.z);
@@ -2108,6 +2264,7 @@
             AudioFX.hit(isCrit);
             showFloatingText(en.group.position, isCrit ? `💥 ${dmg}!` : `${dmg}`, isCrit ? '#fde047' : color, isCrit ? 24 : 18);
 
+            // Knockback for non-boss
             if (!en.isBoss) {
               const dx = en.group.position.x - playerGroup.position.x;
               const dz = en.group.position.z - playerGroup.position.z;
@@ -2158,6 +2315,7 @@
         showFloatingText(playerGroup.position, def.skillName, def.color, 19);
 
         if (def.id === 'rin') {
+          // Heal whole unlocked party
           CHARACTER_DEFS.forEach(c => {
             if (gameState.chars[c.id].unlocked) {
               const info = getCharStats(c.id);
@@ -2231,10 +2389,11 @@
         applyCharacterAppearance();
         spawnRingVFX(playerGroup.position, def.color, 2.8, 0.35);
         AudioFX.tone(620, 0.18, 'sine', 0.08, 880);
+        saveProgress();
         updateHUD();
       }
 
-      /* ===================== INTERACTION ===================== */
+      /* ===================== INTERACTION (CHESTS & WAYPOINTS) ===================== */
       let currentInteractable = null;
       const interactPrompt = document.getElementById('interact-prompt');
 
@@ -2344,6 +2503,7 @@
         const cx = w / 2, cy = h / 2;
         miniCtx.clearRect(0, 0, w, h);
 
+        // Background sea + land
         miniCtx.fillStyle = '#184e77';
         miniCtx.fillRect(0, 0, w, h);
         miniCtx.fillStyle = '#3f8f63';
@@ -2355,6 +2515,7 @@
         const pz = playerGroup.position.z;
         const scale = 0.72;
 
+        // Waypoints
         WAYPOINTS.forEach(wp => {
           const dx = (wp.x - px) * scale;
           const dz = (wp.z - pz) * scale;
@@ -2366,6 +2527,7 @@
           }
         });
 
+        // Unopened chests
         chestObjects.forEach(ch => {
           if (ch.opened) return;
           const dx = (ch.def.x - px) * scale;
@@ -2376,6 +2538,7 @@
           }
         });
 
+        // Enemies
         enemies.forEach(en => {
           if (!en.alive) return;
           const dx = (en.group.position.x - px) * scale;
@@ -2388,6 +2551,7 @@
           }
         });
 
+        // Player arrow
         miniCtx.save();
         miniCtx.translate(cx, cy);
         miniCtx.rotate(-player.yaw);
@@ -2413,6 +2577,7 @@
         document.getElementById('ui-active-hp').textContent = `${Math.ceil(active.st.hp)} / ${active.maxHp}`;
         document.getElementById('player-hp-fill').style.width = `${Math.max(0, Math.min(100, (active.st.hp / active.maxHp) * 100))}%`;
 
+        // Skills
         const cdEl = document.getElementById('skill-e-cd');
         if (active.st.skillCdLeft > 0) {
           cdEl.style.display = 'flex';
@@ -2424,6 +2589,7 @@
         document.getElementById('skill-q-energy').textContent = `${Math.floor(active.st.energy)}%`;
         qBtn.classList.toggle('burst-ready', active.st.energy >= 100);
 
+        // Party List
         const partyList = document.getElementById('party-list');
         partyList.innerHTML = '';
         CHARACTER_DEFS.forEach((def, idx) => {
@@ -2468,6 +2634,7 @@
         const toPctX = x => Math.max(8, Math.min(92, 50 + (x / 180) * 100));
         const toPctY = z => Math.max(10, Math.min(90, 50 + (z / 170) * 100));
 
+        // Zone Labels
         [
           ['⛩️ 红叶神社', 50, 14],
           ['🌸 樱花商业街', 50, 50],
@@ -2481,6 +2648,7 @@
           box.appendChild(lb);
         });
 
+        // Player Marker
         const pPin = document.createElement('div');
         pPin.className = 'map-pin player';
         pPin.style.left = toPctX(playerGroup.position.x) + '%';
@@ -2488,6 +2656,7 @@
         pPin.textContent = '📍 当前位置';
         box.appendChild(pPin);
 
+        // Waypoint Pins
         WAYPOINTS.forEach(wp => {
           const unlocked = gameState.unlockedWaypoints.includes(wp.id);
           const btn = document.createElement('button');
@@ -2628,6 +2797,7 @@
           gameState.pity += 1;
           const roll = Math.random();
           if (gameState.pity >= 20 || roll < 0.08) {
+            // 5-star!
             gameState.pity = 0;
             got5 = true;
             const pool5 = ['hizuki', 'mio'];
@@ -2645,12 +2815,14 @@
             }
             results.push({ rarity: 5, title: `★★★★★ ${def.name}`, sub });
           } else if (roll < 0.30 || (times === 10 && i === 9 && !results.some(r => r.rarity >= 4))) {
+            // 4-star!
             const pool4 = ['haruka', 'rin'];
             const pick = pool4[Math.floor(Math.random() * pool4.length)];
             const def = CHARACTER_DEFS.find(c => c.id === pick);
             gameState.chars[pick].constellation += 1;
             results.push({ rarity: 4, title: `★★★★ ${def.name}`, sub: `命座 +1 (现${gameState.chars[pick].constellation}命)` });
           } else {
+            // 3-star resources
             const isBook = Math.random() < 0.55;
             if (isBook) {
               gameState.expBooks += 3;
@@ -2721,6 +2893,231 @@
       document.getElementById('btn-open-help').addEventListener('click', () => toggleModal('modal-help'));
       document.getElementById('btn-open-account').addEventListener('click', () => toggleModal('modal-account'));
       document.getElementById('btn-title-account').addEventListener('click', () => toggleModal('modal-account'));
+      document.getElementById('btn-open-model').addEventListener('click', () => toggleModal('modal-model'));
+
+      /* ===================== EXTERNAL 3D GLB SKELETAL MODEL LOADER ===================== */
+      const customModelState = {
+        active: false,
+        name: '',
+        model: null,
+        mixer: null,
+        clips: [],
+        actions: {},
+        mapped: { idle: null, walk: null, run: null, jump: null, attack: null },
+        currentAction: null,
+        baseScale: 1.0,
+        userScale: 1.0,
+        flipY: 0,
+        manualPreviewTimer: 0
+      };
+
+      function updateModelUI() {
+        const statusEl = document.getElementById('model-status-text');
+        const clipsEl = document.getElementById('model-clips-box');
+        if (!statusEl || !clipsEl) return;
+        if (!customModelState.active) {
+          statusEl.textContent = '内置「杰米妮 · 星穹紫耀」程序化模型';
+          clipsEl.innerHTML = '尚未导入外部 .glb 模型。可直接把 Tripo / VRoid 导出的 .glb 文件拖进游戏画面，或点击上方按钮选择文件。';
+          return;
+        }
+        statusEl.textContent = `外部 3D 模型：${customModelState.name}（${customModelState.clips.length} 段骨骼动画）`;
+        if (customModelState.clips.length === 0) {
+          clipsEl.innerHTML = '<span style="color:#fde047;">检测到 0 段骨骼动画</span>（已自动启用程序化位移/前倾与攻击动作；如需真人级骨骼动作，请在 Tripo Studio 中点击「绑定骨骼」并添加动画后再导出 .glb）。';
+        } else {
+          const mapSummary = ['idle', 'walk', 'run', 'jump', 'attack']
+            .filter(k => customModelState.mapped[k])
+            .map(k => `<span style="color:#86efac;">${k}→${customModelState.mapped[k]}</span>`)
+            .join(' · ');
+          const pills = customModelState.clips.map((c, idx) =>
+            `<button class="icon-btn" data-preview-clip="${idx}" style="margin:3px 4px 3px 0;padding:3px 9px;font-size:11px;">▶ ${c.name || ('Clip ' + (idx + 1))}</button>`
+          ).join('');
+          clipsEl.innerHTML = (mapSummary ? `<div style="margin-bottom:6px;font-size:11px;">自动映射：${mapSummary}</div>` : '') + `<div>${pills}</div>`;
+          clipsEl.querySelectorAll('[data-preview-clip]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-preview-clip'));
+              const clip = customModelState.clips[idx];
+              if (clip && customModelState.actions[clip.name]) {
+                crossfadeCustomAction(customModelState.actions[clip.name], 0.15);
+                customModelState.manualPreviewTimer = 2.5;
+              }
+            });
+          });
+        }
+      }
+
+      function crossfadeCustomAction(nextAction, duration) {
+        if (!nextAction || customModelState.currentAction === nextAction) return;
+        const prev = customModelState.currentAction;
+        nextAction.reset();
+        nextAction.enabled = true;
+        nextAction.setEffectiveTimeScale(1);
+        nextAction.setEffectiveWeight(1);
+        nextAction.play();
+        if (prev && prev !== nextAction) {
+          prev.crossFadeTo(nextAction, duration || 0.18, true);
+        }
+        customModelState.currentAction = nextAction;
+      }
+
+      function matchClipName(clips, keywords) {
+        for (const kw of keywords) {
+          const found = clips.find(c => (c.name || '').toLowerCase().includes(kw));
+          if (found) return found.name;
+        }
+        return null;
+      }
+
+      function applyLoadedGLTF(gltf, displayName) {
+        if (!playerModel.customGroup) return;
+        while (playerModel.customGroup.children.length > 0) {
+          playerModel.customGroup.remove(playerModel.customGroup.children[0]);
+        }
+        const model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+        if (!model) {
+          showToast('模型文件中未找到 3D 场景数据');
+          return;
+        }
+
+        // Normalize model height to ~2.05m and stand feet on y=0
+        const wrapper = new THREE.Group();
+        wrapper.add(model);
+        model.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        const targetHeight = 2.05;
+        const baseScale = size.y > 0.001 ? targetHeight / size.y : 1.0;
+        model.scale.setScalar(baseScale);
+        model.position.set(-center.x * baseScale, -box.min.y * baseScale, -center.z * baseScale);
+
+        model.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.material) {
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              mats.forEach(m => {
+                if ('metalness' in m && m.metalness > 0.75) m.metalness = 0.35;
+                if ('roughness' in m && m.roughness < 0.25) m.roughness = 0.55;
+              });
+            }
+          }
+        });
+
+        playerModel.customGroup.add(wrapper);
+        playerModel.customGroup.scale.setScalar(customModelState.userScale);
+        playerModel.customGroup.rotation.y = customModelState.flipY;
+        playerModel.customGroup.visible = true;
+        if (playerModel.root) playerModel.root.visible = false;
+
+        customModelState.active = true;
+        customModelState.name = displayName || 'custom.glb';
+        customModelState.model = wrapper;
+        customModelState.baseScale = baseScale;
+        customModelState.clips = gltf.animations || [];
+        customModelState.actions = {};
+        customModelState.currentAction = null;
+        customModelState.manualPreviewTimer = 0;
+
+        if (customModelState.clips.length > 0) {
+          customModelState.mixer = new THREE.AnimationMixer(model);
+          customModelState.clips.forEach((c, idx) => {
+            if (!c.name) c.name = 'Animation_' + (idx + 1);
+            customModelState.actions[c.name] = customModelState.mixer.clipAction(c);
+          });
+          customModelState.mapped = {
+            idle: matchClipName(customModelState.clips, ['idle', 'stand', 'breath', 'wait', '待机']) || customModelState.clips[0].name,
+            walk: matchClipName(customModelState.clips, ['walk', 'slow', '走']),
+            run: matchClipName(customModelState.clips, ['run', 'sprint', 'jog', 'dash', '跑', '冲刺']),
+            jump: matchClipName(customModelState.clips, ['jump', 'fall', 'air', 'glide', '跳']),
+            attack: matchClipName(customModelState.clips, ['attack', 'slash', 'punch', 'kick', 'swing', 'cast', 'skill', 'fight', '攻击'])
+          };
+          if (!customModelState.mapped.walk) customModelState.mapped.walk = customModelState.mapped.run || customModelState.mapped.idle;
+          if (!customModelState.mapped.run) customModelState.mapped.run = customModelState.mapped.walk || customModelState.mapped.idle;
+          crossfadeCustomAction(customModelState.actions[customModelState.mapped.idle], 0.1);
+        } else {
+          customModelState.mixer = null;
+          customModelState.mapped = { idle: null, walk: null, run: null, jump: null, attack: null };
+        }
+
+        updateModelUI();
+        showToast(`🧊 已加载 3D 骨骼模型：${customModelState.name}`);
+      }
+
+      function loadCustomGLBFile(file) {
+        if (!file) return;
+        if (typeof THREE.GLTFLoader !== 'function') {
+          showToast('GLTFLoader 尚未加载完成，请稍后重试');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const loader = new THREE.GLTFLoader();
+            loader.parse(ev.target.result, '', gltf => {
+              applyLoadedGLTF(gltf, file.name);
+            }, err => {
+              console.error(err);
+              showToast('解析 .glb 模型失败，请确认导出格式为标准 GLB');
+            });
+          } catch (e) {
+            console.error(e);
+            showToast('加载 .glb 模型时发生异常');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      document.getElementById('btn-import-glb').addEventListener('click', () => {
+        document.getElementById('input-glb-file').click();
+      });
+      document.getElementById('input-glb-file').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) loadCustomGLBFile(f);
+        e.target.value = '';
+      });
+      document.getElementById('btn-flip-model').addEventListener('click', () => {
+        customModelState.flipY = customModelState.flipY === 0 ? Math.PI : 0;
+        if (playerModel.customGroup) playerModel.customGroup.rotation.y = customModelState.flipY;
+        showToast('🔄 已翻转模型朝向 180°');
+      });
+      document.getElementById('model-scale-range').addEventListener('input', e => {
+        customModelState.userScale = Number(e.target.value) || 1.0;
+        document.getElementById('model-scale-val').textContent = customModelState.userScale.toFixed(2) + 'x';
+        if (playerModel.customGroup) playerModel.customGroup.scale.setScalar(customModelState.userScale);
+      });
+      document.getElementById('btn-reset-model').addEventListener('click', () => {
+        customModelState.active = false;
+        customModelState.mixer = null;
+        customModelState.currentAction = null;
+        if (playerModel.customGroup) playerModel.customGroup.visible = false;
+        if (playerModel.root) playerModel.root.visible = true;
+        updateModelUI();
+        showToast('已恢复内置「杰米妮 · 星穹紫耀」模型');
+      });
+
+      // Drag-and-drop .glb directly onto the game window
+      window.addEventListener('dragover', e => { e.preventDefault(); });
+      window.addEventListener('drop', e => {
+        e.preventDefault();
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f && /\.(glb|gltf)$/i.test(f.name)) {
+          loadCustomGLBFile(f);
+        }
+      });
+
+      // Auto-load ./models/gemini.glb when hosted on HTTP(S) (e.g., GitHub Pages)
+      if ((location.protocol === 'https:' || location.protocol === 'http:') && typeof THREE.GLTFLoader === 'function') {
+        try {
+          const autoLoader = new THREE.GLTFLoader();
+          autoLoader.load('./models/gemini.glb', gltf => {
+            applyLoadedGLTF(gltf, 'models/gemini.glb');
+          }, undefined, () => { /* Silent fallback to built-in Gemini model */ });
+        } catch (e) {}
+      }
 
       function syncWorldFromState() {
         chestObjects.forEach(ch => {
@@ -2815,6 +3212,7 @@
           renderAccountModal();
           showToast(`欢迎回来，${uname}！已自动恢复你的存档 ✨`);
         } else {
+          // Register new account and carry over current guest progress
           currentAccount = uname;
           const snap = buildSaveSnapshot();
           db[uname] = { passHash: hash, save: snap };
@@ -2963,6 +3361,7 @@
       function update(dt) {
         const now = performance.now() * 0.001;
 
+        // Animate clouds, ocean, windmill, sakura petals, waypoints, chests
         clouds.forEach((c, i) => {
           c.position.x += dt * (1.2 + (i % 3) * 0.45);
           if (c.position.x > 140) c.position.x = -140;
@@ -2998,6 +3397,7 @@
           }
         });
 
+        // Update VFX
         for (let i = vfxList.length - 1; i >= 0; i--) {
           const v = vfxList[i];
           v.age += dt;
@@ -3014,6 +3414,7 @@
           }
         }
 
+        // Always animate Gemini's cosmic halo, orbiting stars & idle breathing
         if (playerModel.haloGroup && playerModel.haloGroup.visible) {
           playerModel.haloGroup.rotation.z = now * 0.7;
           playerModel.haloStar.rotation.z = -now * 1.6;
@@ -3023,6 +3424,8 @@
         if (playerModel.weaponStar) {
           playerModel.weaponStar.rotation.y = now * 2.4;
         }
+
+        // Title screen scenic showcase framing Gemini clearly on the right side
         if (!gameState.started) {
           titleAngle += dt * 0.25;
           playerModel.root.position.y = Math.sin(now * 2.2) * 0.035;
@@ -3033,6 +3436,7 @@
           return;
         }
 
+        // Skill Cooldowns
         CHARACTER_DEFS.forEach(c => {
           const st = gameState.chars[c.id];
           if (st.skillCdLeft > 0) st.skillCdLeft = Math.max(0, st.skillCdLeft - dt);
@@ -3040,6 +3444,7 @@
 
         if (isAnyModalOpen()) return;
 
+        // Player Movement
         let moveX = 0, moveZ = 0;
         if (keys['KeyW'] || keys['ArrowUp']) moveZ -= 1;
         if (keys['KeyS'] || keys['ArrowDown']) moveZ += 1;
@@ -3064,6 +3469,7 @@
         if (moving || player.dashTimer > 0) {
           const inputAngle = moving ? Math.atan2(moveX, moveZ) : 0;
           const targetYaw = moving ? (camCtrl.yaw + inputAngle) : player.yaw;
+          // Smooth rotation
           let diff = targetYaw - player.yaw;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
@@ -3074,9 +3480,11 @@
           let nx = Math.max(-96, Math.min(96, playerGroup.position.x + dx));
           let nz = Math.max(-96, Math.min(76, playerGroup.position.z + dz));
 
+          // Pier walkability check over water
           const onPier = Math.abs(nx) < 2.9 && nz >= 46 && nz <= 75;
           if (!onPier && nz > 60) nz = 60;
 
+          // Simple obstacle push-out
           for (const ob of obstacles) {
             const ox = nx - ob.x, oz = nz - ob.z;
             const d = Math.hypot(ox, oz);
@@ -3090,6 +3498,7 @@
           player.walkPhase += dt * (player.dashTimer > 0 ? 18 : 11);
         }
 
+        // Gravity & Terrain Floor
         const onPier = Math.abs(playerGroup.position.x) < 2.9 && playerGroup.position.z >= 46 && playerGroup.position.z <= 75;
         const floorY = onPier ? 0.72 : Math.max(-0.4, getTerrainHeight(playerGroup.position.x, playerGroup.position.z));
 
@@ -3108,6 +3517,7 @@
           playerGroup.position.y = floorY;
         }
 
+        // Animate Player Limbs, Hair Sway, Ribbons & Glider
         playerGroup.rotation.y = player.yaw;
         playerModel.wings.visible = player.gliding;
         if (player.gliding) {
@@ -3146,12 +3556,45 @@
           playerModel.rightArm.rotation.z *= 0.8;
         }
 
+        // External GLB Skeletal Animation Update
+        if (customModelState.active && playerModel.customGroup) {
+          if (customModelState.mixer) {
+            customModelState.mixer.update(dt);
+            if (customModelState.manualPreviewTimer > 0) {
+              customModelState.manualPreviewTimer -= dt;
+            } else {
+              let desiredKey = 'idle';
+              if (player.attackTimer > 0 && customModelState.mapped.attack) desiredKey = 'attack';
+              else if (!player.onGround && customModelState.mapped.jump) desiredKey = 'jump';
+              else if (moving && player.dashTimer > 0 && customModelState.mapped.run) desiredKey = 'run';
+              else if (moving && customModelState.mapped.run && (keys['ShiftLeft'] || keys['ShiftRight'])) desiredKey = 'run';
+              else if (moving && customModelState.mapped.walk) desiredKey = 'walk';
+              const clipName = customModelState.mapped[desiredKey] || customModelState.mapped.idle;
+              if (clipName && customModelState.actions[clipName]) {
+                crossfadeCustomAction(customModelState.actions[clipName], desiredKey === 'attack' ? 0.08 : 0.18);
+              }
+            }
+          }
+          // Subtle physical responsiveness even for static or minimal-clip GLBs
+          const targetPitch = player.gliding ? 0.24 : (moving && player.onGround ? (customModelState.mixer ? 0.05 : 0.12) : 0);
+          playerModel.customGroup.rotation.x += (targetPitch - playerModel.customGroup.rotation.x) * Math.min(1, dt * 10);
+          if (!customModelState.mixer) {
+            playerModel.customGroup.position.y = moving && player.onGround
+              ? Math.abs(Math.sin(player.walkPhase)) * 0.08
+              : Math.sin(now * 2.4) * 0.02;
+          } else {
+            playerModel.customGroup.position.y = 0;
+          }
+        }
+
+        // Camera Follow
         const camX = playerGroup.position.x + Math.sin(camCtrl.yaw) * Math.cos(camCtrl.pitch) * camCtrl.dist;
         const camY = playerGroup.position.y + 2.0 + Math.sin(camCtrl.pitch) * camCtrl.dist;
         const camZ = playerGroup.position.z + Math.cos(camCtrl.yaw) * Math.cos(camCtrl.pitch) * camCtrl.dist;
         camera.position.lerp(new THREE.Vector3(camX, Math.max(floorY + 1.1, camY), camZ), Math.min(1, dt * 12));
         camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1.5, playerGroup.position.z);
 
+        // Enemies AI
         let activeBoss = null;
         enemies.forEach(en => {
           if (!en.alive) {
@@ -3175,6 +3618,7 @@
 
           if (en.isBoss && dist < 26) activeBoss = en;
 
+          // Idle bounce
           en.body.position.y = (en.isBoss ? 2.4 : 0.72) + Math.abs(Math.sin(now * 3.5 + en.homeX)) * (en.isBoss ? 0.35 : 0.28);
 
           if (dist < aggro) {
@@ -3219,6 +3663,7 @@
           }
         });
 
+        // Boss HUD
         const bossBar = document.getElementById('boss-bar');
         if (activeBoss) {
           bossBar.classList.add('active');
@@ -3228,11 +3673,13 @@
           bossBar.classList.remove('active');
         }
 
+        // Update Zone, Stamina, Interactables, Minimap
         document.getElementById('zone-name').textContent = getZoneName(playerGroup.position.x, playerGroup.position.z);
         document.getElementById('stamina-fill').style.width = `${player.stamina}%`;
         checkInteractables();
         renderMinimap();
 
+        // Update skill cooldown readout smoothly
         const activeInfo = getCharStats(gameState.activeCharId);
         const cdEl = document.getElementById('skill-e-cd');
         if (activeInfo.st.skillCdLeft > 0) {
