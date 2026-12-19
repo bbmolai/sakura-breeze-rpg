@@ -37,10 +37,10 @@
     /* Title Screen */
     #title-screen {
       position: fixed; inset: 0; z-index: 60;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at center, rgba(255, 190, 218, 0.16), rgba(15, 22, 42, 0.62));
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      background: linear-gradient(90deg, rgba(15, 20, 42, 0.62) 0%, rgba(15, 20, 42, 0.18) 55%, rgba(15, 20, 42, 0.05) 100%);
       transition: opacity 0.6s ease, visibility 0.6s ease;
-      padding: 20px; text-align: center;
+      padding: 20px 6vw; text-align: left;
     }
     #title-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .title-card {
@@ -359,7 +359,7 @@
         <div class="title-feat">🌸 樱花街 · 海滨 · 山顶神社 · 遗迹</div>
         <div class="title-feat">🪽 冲刺闪避 · 空中滑翔 · 锚点传送</div>
         <div class="title-feat">⚔️ 普攻连招 · 元素战技 · 爆发大招</div>
-        <div class="title-feat">✨ 四角色切换 · 升级养成 · 星海抽卡</div>
+        <div class="title-feat">✨ 紫色杰米妮主角 · 五角色切换 · 抽卡</div>
       </div>
       <button id="btn-start-game" class="btn-primary">踏入世界</button>
     </div>
@@ -378,6 +378,7 @@
         <div class="mini-controls hud-interactive">
           <button id="btn-time" class="icon-btn" title="切换时间（午后/黄昏/星空）">☀️ 午后</button>
           <button id="btn-mute" class="icon-btn" title="音效开关">🔊 音效</button>
+          <button id="btn-closeup" class="icon-btn" title="近景欣赏角色建模 (V)">📸 近景</button>
         </div>
       </div>
     </div>
@@ -418,7 +419,7 @@
       <b>WASD</b> 移动 · <b>鼠标拖拽</b> 旋转视角<br>
       <b>Space</b> 跳跃 / 空中再按 <b>滑翔</b><br>
       <b>Shift</b> 冲刺闪避 · <b>F</b> 开启宝箱/锚点<br>
-      <b>左键 / J</b> 连招 · <b>E</b> 战技 · <b>Q</b> 大招 · <b>1-4</b> 切人
+      <b>左键 / J</b> 连招 · <b>E</b> 战技 · <b>Q</b> 大招 · <b>1-5</b> 切人
     </div>
 
     <!-- Bottom Center: Interact, HP, Stamina, Skills -->
@@ -605,8 +606,18 @@
       /* ===================== CHARACTERS & GAME STATE ===================== */
       const CHARACTER_DEFS = [
         {
+          id: 'gemini', name: '杰米妮', title: '星穹紫耀 · Gemini', element: '星穹 · 紫耀', rarity: 5,
+          color: '#a855f7', hairColor: 0x8b5cf6, hairTipColor: 0x38bdf8, outfitColor: 0xf5f3ff, accentColor: 0x6d28d9,
+          trimColor: 0x38bdf8, eyeTop: '#6d28d9', eyeBottom: '#38bdf8', hairStyle: 'gemini', hasHalo: true,
+          baseHp: 1360, baseAtk: 142, critRate: 0.32,
+          skillName: '星穹耀变', skillDesc: '引动紫蓝双子星芒爆发，对周围敌人造成 290% 攻击力的星穹伤害并回复 24 点能量！', skillCd: 4.5,
+          burstName: '双子星海终曲', burstDesc: '展开璀璨紫蓝双子星环，降下 640% 攻击力的超大范围星芒风暴并为全队恢复 25% 生命值！',
+          unlockedByDefault: true
+        },
+        {
           id: 'haruka', name: '樱井 遥', title: '樱风剑士', element: '风 · 樱', rarity: 4,
-          color: '#ff7eb3', hairColor: 0xff8fbd, outfitColor: 0xfef2f8, accentColor: 0x3b82f6,
+          color: '#ff7eb3', hairColor: 0xff8fbd, hairTipColor: 0xffd1e6, outfitColor: 0xfef2f8, accentColor: 0x3b82f6,
+          trimColor: 0xffb3d5, eyeTop: '#db2777', eyeBottom: '#f472b6', hairStyle: 'twintail', hasHalo: false,
           baseHp: 1100, baseAtk: 105, critRate: 0.22,
           skillName: '樱吹雪斩', skillDesc: '向前突进并卷起樱花旋风，对周围敌人造成 220% 攻击力的范围伤害。', skillCd: 5,
           burstName: '万樱落华', burstDesc: '召唤漫天樱刃风暴，对大范围敌人造成 480% 攻击力的高额爆发伤害。',
@@ -614,7 +625,8 @@
         },
         {
           id: 'rin', name: '海音 凛', title: '碧海星语者', element: '水 · 治愈', rarity: 4,
-          color: '#38bdf8', hairColor: 0x67d4ff, outfitColor: 0xe0f2fe, accentColor: 0x0284c7,
+          color: '#38bdf8', hairColor: 0x67d4ff, hairTipColor: 0xbae6fd, outfitColor: 0xe0f2fe, accentColor: 0x0284c7,
+          trimColor: 0x7dd3fc, eyeTop: '#0369a1', eyeBottom: '#38bdf8', hairStyle: 'bob', hasHalo: false,
           baseHp: 1250, baseAtk: 92, critRate: 0.18,
           skillName: '潮汐水环', skillDesc: '释放治愈水波，对周围敌人造成 170% 伤害并为全队恢复 30% 最大生命值！', skillCd: 6,
           burstName: '碧海星穹', burstDesc: '降下星海浪潮，造成 390% 范围伤害并为全队恢复 50% 生命值。',
@@ -622,7 +634,8 @@
         },
         {
           id: 'hizuki', name: '神乐 绯月', title: '红叶神社巫女', element: '火 · 业炎', rarity: 5,
-          color: '#fb7185', hairColor: 0xe11d48, outfitColor: 0xffffff, accentColor: 0xdc2626,
+          color: '#fb7185', hairColor: 0xe11d48, hairTipColor: 0xfda4af, outfitColor: 0xffffff, accentColor: 0xdc2626,
+          trimColor: 0xfbbf24, eyeTop: '#9f1239', eyeBottom: '#fb7185', hairStyle: 'long', hasHalo: false,
           baseHp: 1320, baseAtk: 138, critRate: 0.30,
           skillName: '红莲突刺', skillDesc: '点燃绯红神火横扫前方，造成 270% 攻击力的炽热爆发。', skillCd: 4.5,
           burstName: '鸟居业火', burstDesc: '展开绯月结界引爆神炎，对大范围敌人造成 620% 攻击力的毁灭打击！',
@@ -630,7 +643,8 @@
         },
         {
           id: 'mio', name: '星野 澪', title: '紫电双刃', element: '雷 · 疾影', rarity: 5,
-          color: '#c084fc', hairColor: 0xc4b5fd, outfitColor: 0x1e1b4b, accentColor: 0xa855f7,
+          color: '#c084fc', hairColor: 0xc4b5fd, hairTipColor: 0x818cf8, outfitColor: 0x1e1b4b, accentColor: 0xa855f7,
+          trimColor: 0xe879f9, eyeTop: '#5b21b6', eyeBottom: '#c084fc', hairStyle: 'twintail', hasHalo: false,
           baseHp: 1180, baseAtk: 146, critRate: 0.35,
           skillName: '瞬雷闪', skillDesc: '化作紫电斩裂周围敌人，造成 260% 高暴击范围雷伤并额外获得能量。', skillCd: 4,
           burstName: '紫电星落', burstDesc: '引落天雷连斩，造成 650% 攻击力的高暴击范围雷电伤害！',
@@ -638,7 +652,7 @@
         }
       ];
 
-      const SAVE_KEY = 'sakura_breeze_openworld_v1';
+      const SAVE_KEY = 'sakura_breeze_openworld_v2';
 
       function createDefaultState() {
         const chars = {};
@@ -649,13 +663,13 @@
             weaponLv: 1,
             constellation: 0,
             hp: c.baseHp,
-            energy: 35,
+            energy: 50,
             skillCdLeft: 0
           };
         });
         return {
           started: false,
-          activeCharId: 'haruka',
+          activeCharId: 'gemini',
           gems: 1600,
           coins: 500,
           expBooks: 12,
@@ -1241,88 +1255,386 @@
         chestObjects.push({ def: cd, group: g, aura, opened });
       });
 
-      /* ===================== PLAYER ANIME CHARACTER MODEL ===================== */
+      /* ===================== PLAYER ANIME CHARACTER MODEL (GEMINI 3D RIG) ===================== */
       const playerGroup = new THREE.Group();
       const playerModel = {
-        hair: null, body: null, skirt: null, weapon: null,
-        leftLeg: null, rightLeg: null, rightArm: null, wings: null
+        root: null, head: null, faceMat: null,
+        hairMat: null, hairTipMat: null, outfitMat: null, accentMat: null, trimMat: null,
+        leftLeg: null, rightLeg: null, leftArm: null, rightArm: null,
+        hairBackPivot: null, twinL: null, twinR: null, longBack: null, bobBack: null,
+        ribbonPivot: null, haloGroup: null, haloStar: null, orbitStars: null,
+        weaponMat: null, weaponStar: null, wings: null, wingL: null, wingR: null
       };
 
+      const faceTextureCache = {};
+      function getAnimeFaceTexture(def) {
+        if (faceTextureCache[def.id]) return faceTextureCache[def.id];
+        const cv = document.createElement('canvas');
+        cv.width = 512;
+        cv.height = 256;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffe9dc';
+        ctx.fillRect(0, 0, 512, 256);
+        const chinGrad = ctx.createLinearGradient(0, 140, 0, 256);
+        chinGrad.addColorStop(0, 'rgba(255, 220, 200, 0)');
+        chinGrad.addColorStop(1, 'rgba(244, 184, 165, 0.28)');
+        ctx.fillStyle = chinGrad;
+        ctx.fillRect(0, 140, 512, 116);
+        const cx = 256, eyeY = 144, eyeOffset = 35;
+        [-1, 1].forEach(side => {
+          const bx = cx + side * 48;
+          const by = 169;
+          const bg = ctx.createRadialGradient(bx, by, 2, bx, by, 18);
+          bg.addColorStop(0, 'rgba(255, 130, 175, 0.55)');
+          bg.addColorStop(1, 'rgba(255, 130, 175, 0)');
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.ellipse(bx, by, 18, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        [-1, 1].forEach(side => {
+          const ex = cx + side * eyeOffset;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(ex, eyeY, 17, 19, 0, 0, Math.PI * 2);
+          ctx.fill();
+          const ig = ctx.createLinearGradient(ex, eyeY - 16, ex, eyeY + 17);
+          ig.addColorStop(0, '#1e1b4b');
+          ig.addColorStop(0.32, def.eyeTop || '#6d28d9');
+          ig.addColorStop(0.82, def.eyeBottom || '#38bdf8');
+          ig.addColorStop(1, '#e0f2fe');
+          ctx.fillStyle = ig;
+          ctx.beginPath();
+          ctx.ellipse(ex, eyeY + 1, 12.5, 15.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1e1038';
+          ctx.beginPath();
+          ctx.ellipse(ex, eyeY + 1, 5.2, 7.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex - 5, eyeY - 6, 4.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(ex + 5.5, eyeY + 6, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#1e1b3a';
+          ctx.lineWidth = 4.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(ex, eyeY + 3, 18.5, Math.PI * 1.14, Math.PI * 1.86);
+          ctx.stroke();
+          ctx.strokeStyle = '#4c1d95';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(ex - 13, eyeY - 24);
+          ctx.quadraticCurveTo(ex, eyeY - 29, ex + 13, eyeY - 23);
+          ctx.stroke();
+        });
+        ctx.fillStyle = 'rgba(210, 145, 130, 0.6)';
+        ctx.beginPath();
+        ctx.arc(cx, 165, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#c26d7a';
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx, 177, 8.5, 0.18 * Math.PI, 0.82 * Math.PI);
+        ctx.stroke();
+        const tex = new THREE.CanvasTexture(cv);
+        tex.needsUpdate = true;
+        faceTextureCache[def.id] = tex;
+        return tex;
+      }
+
+      function createFourPointStar(size, depth, material) {
+        const s = new THREE.Shape();
+        const inner = size * 0.26;
+        s.moveTo(0, size);
+        s.quadraticCurveTo(inner * 0.6, inner * 0.6, size, 0);
+        s.quadraticCurveTo(inner * 0.6, -inner * 0.6, 0, -size);
+        s.quadraticCurveTo(-inner * 0.6, -inner * 0.6, -size, 0);
+        s.quadraticCurveTo(-inner * 0.6, inner * 0.6, 0, size);
+        const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: depth * 0.35, bevelThickness: depth * 0.35, bevelSegments: 2 });
+        geo.center();
+        return new THREE.Mesh(geo, material);
+      }
+
       function buildPlayerMesh() {
-        const skinMat = new THREE.MeshLambertMaterial({ color: 0xffe4d6 });
-        const hairMat = new THREE.MeshLambertMaterial({ color: 0xff8fbd });
-        const outfitMat = new THREE.MeshLambertMaterial({ color: 0xfef2f8 });
-        const accentMat = new THREE.MeshLambertMaterial({ color: 0x3b82f6 });
-
-        const legGeo = new THREE.CylinderGeometry(0.11, 0.09, 0.75, 7);
-        playerModel.leftLeg = new THREE.Mesh(legGeo, skinMat);
-        playerModel.leftLeg.position.set(-0.16, 0.38, 0);
-        playerGroup.add(playerModel.leftLeg);
-
-        playerModel.rightLeg = new THREE.Mesh(legGeo, skinMat);
-        playerModel.rightLeg.position.set(0.16, 0.38, 0);
-        playerGroup.add(playerModel.rightLeg);
-
-        playerModel.skirt = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.65, 10), accentMat);
-        playerModel.skirt.position.y = 0.85;
-        playerModel.skirt.castShadow = true;
-        playerGroup.add(playerModel.skirt);
-
-        playerModel.body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.62, 8), outfitMat);
-        playerModel.body.position.y = 1.25;
-        playerModel.body.castShadow = true;
-        playerGroup.add(playerModel.body);
-
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), skinMat);
-        head.position.y = 1.82;
-        head.castShadow = true;
-        playerGroup.add(head);
-
-        const hairGroup = new THREE.Group();
-        const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.68), hairMat);
-        hairCap.position.y = 1.86;
-        hairGroup.add(hairCap);
-        const ponytail = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.85, 8), hairMat);
-        ponytail.position.set(0, 1.55, -0.34);
-        ponytail.rotation.x = 0.35;
-        hairGroup.add(ponytail);
-        playerModel.hair = hairGroup;
+        const root = new THREE.Group();
+        playerModel.root = root;
+        playerGroup.add(root);
+        const skinMat = new THREE.MeshLambertMaterial({ color: 0xffe9dc });
+        const hairMat = new THREE.MeshPhongMaterial({ color: 0x8b5cf6, shininess: 45, specular: 0xc4b5fd });
+        const hairTipMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 55, emissive: 0x1d4ed8, emissiveIntensity: 0.25 });
+        const outfitMat = new THREE.MeshLambertMaterial({ color: 0xf5f3ff });
+        const accentMat = new THREE.MeshPhongMaterial({ color: 0x6d28d9, shininess: 35 });
+        const trimMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const bootMat = new THREE.MeshPhongMaterial({ color: 0x1e1b4b, shininess: 60 });
+        const sockMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+        const weaponMat = new THREE.MeshBasicMaterial({ color: 0xa855f7 });
         playerModel.hairMat = hairMat;
+        playerModel.hairTipMat = hairTipMat;
         playerModel.outfitMat = outfitMat;
         playerModel.accentMat = accentMat;
-        playerGroup.add(hairGroup);
+        playerModel.trimMat = trimMat;
+        playerModel.weaponMat = weaponMat;
 
-        const armPivot = new THREE.Group();
-        armPivot.position.set(0.34, 1.42, 0);
-        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.52, 6), skinMat);
-        arm.position.y = -0.22;
-        armPivot.add(arm);
-        const weapon = new THREE.Mesh(
-          new THREE.BoxGeometry(0.08, 1.35, 0.16),
-          new THREE.MeshBasicMaterial({ color: 0xffd1e6 })
-        );
-        weapon.position.set(0, -0.35, 0.55);
-        weapon.rotation.x = Math.PI * 0.38;
-        armPivot.add(weapon);
-        playerModel.rightArm = armPivot;
-        playerModel.weapon = weapon;
-        playerGroup.add(armPivot);
+        function makeLeg(sideX) {
+          const pivot = new THREE.Group();
+          pivot.position.set(sideX, 0.82, 0);
+          const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.082, 0.34, 10), skinMat);
+          thigh.position.y = -0.17;
+          thigh.castShadow = true;
+          pivot.add(thigh);
+          const garter = new THREE.Mesh(new THREE.TorusGeometry(0.084, 0.015, 6, 12), trimMat);
+          garter.rotation.x = Math.PI / 2;
+          garter.position.y = -0.34;
+          pivot.add(garter);
+          const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.068, 0.26, 10), sockMat);
+          sock.position.y = -0.47;
+          pivot.add(sock);
+          const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.078, 0.22, 10), bootMat);
+          boot.position.y = -0.71;
+          boot.castShadow = true;
+          pivot.add(boot);
+          const foot = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.08, 0.22), bootMat);
+          foot.position.set(0, -0.78, 0.04);
+          pivot.add(foot);
+          return pivot;
+        }
+        playerModel.leftLeg = makeLeg(-0.14);
+        playerModel.rightLeg = makeLeg(0.14);
+        root.add(playerModel.leftLeg, playerModel.rightLeg);
+
+        const skirtGroup = new THREE.Group();
+        skirtGroup.position.y = 0.94;
+        const innerSkirt = new THREE.Mesh(new THREE.ConeGeometry(0.39, 0.44, 14), outfitMat);
+        innerSkirt.position.y = -0.16;
+        skirtGroup.add(innerSkirt);
+        for (let i = 0; i < 10; i++) {
+          const ang = (i / 10) * Math.PI * 2;
+          const pleat = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.42, 0.04), accentMat);
+          pleat.position.set(Math.sin(ang) * 0.27, -0.15, Math.cos(ang) * 0.27);
+          pleat.rotation.y = ang;
+          pleat.rotation.x = -0.38;
+          pleat.castShadow = true;
+          skirtGroup.add(pleat);
+        }
+        const hemRing = new THREE.Mesh(new THREE.TorusGeometry(0.365, 0.016, 6, 24), trimMat);
+        hemRing.rotation.x = Math.PI / 2;
+        hemRing.position.y = -0.35;
+        skirtGroup.add(hemRing);
+        root.add(skirtGroup);
+
+        const ribbonPivot = new THREE.Group();
+        ribbonPivot.position.set(0, 1.0, -0.22);
+        const bowL = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 6), accentMat);
+        bowL.position.set(-0.11, 0, -0.02);
+        bowL.rotation.z = Math.PI * 0.55;
+        const bowR = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 6), accentMat);
+        bowR.position.set(0.11, 0, -0.02);
+        bowR.rotation.z = -Math.PI * 0.55;
+        const tailL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.58, 0.02), accentMat);
+        tailL.position.set(-0.08, -0.28, -0.06);
+        tailL.rotation.x = 0.28;
+        tailL.rotation.z = -0.14;
+        const tailR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.58, 0.02), accentMat);
+        tailR.position.set(0.08, -0.28, -0.06);
+        tailR.rotation.x = 0.28;
+        tailR.rotation.z = 0.14;
+        ribbonPivot.add(bowL, bowR, tailL, tailR);
+        playerModel.ribbonPivot = ribbonPivot;
+        root.add(ribbonPivot);
+
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.48, 12), outfitMat);
+        torso.position.y = 1.23;
+        torso.scale.z = 0.82;
+        torso.castShadow = true;
+        root.add(torso);
+        const capeCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.16, 12, 1, true), accentMat);
+        capeCollar.position.y = 1.43;
+        root.add(capeCollar);
+        const chestBrooch = createFourPointStar(0.11, 0.02, trimMat);
+        chestBrooch.position.set(0, 1.36, 0.19);
+        root.add(chestBrooch);
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.14, 8), skinMat);
+        neck.position.y = 1.53;
+        root.add(neck);
+
+        const faceMat = new THREE.MeshLambertMaterial({ map: getAnimeFaceTexture(CHARACTER_DEFS[0]) });
+        playerModel.faceMat = faceMat;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), faceMat);
+        head.position.y = 1.84;
+        head.scale.set(0.98, 1.03, 0.94);
+        head.rotation.y = -Math.PI / 2;
+        head.castShadow = true;
+        playerModel.head = head;
+        root.add(head);
+
+        const hairGroup = new THREE.Group();
+        hairGroup.position.y = 1.84;
+        root.add(hairGroup);
+        const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.352, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.43), hairMat);
+        hairCap.position.y = 0.04;
+        hairCap.castShadow = true;
+        hairGroup.add(hairCap);
+        const hairBackDome = new THREE.Mesh(new THREE.SphereGeometry(0.348, 16, 12, Math.PI * 0.62, Math.PI * 0.76, Math.PI * 0.22, Math.PI * 0.68), hairMat);
+        hairBackDome.rotation.y = Math.PI / 2;
+        hairGroup.add(hairBackDome);
+        [
+          [-0.19, 0.16, 0.27, 0.068, 0.18, 0.24],
+          [-0.09, 0.19, 0.31, 0.062, 0.15, 0.10],
+          [0.0, 0.20, 0.32, 0.065, 0.14, 0.0],
+          [0.09, 0.19, 0.31, 0.062, 0.15, -0.10],
+          [0.19, 0.16, 0.27, 0.068, 0.18, -0.24]
+        ].forEach(([bx, by, bz, br, bh, rz]) => {
+          const bang = new THREE.Mesh(new THREE.ConeGeometry(br, bh, 7), hairMat);
+          bang.position.set(bx, by, bz);
+          bang.rotation.x = Math.PI + 0.12;
+          bang.rotation.z = rz;
+          hairGroup.add(bang);
+        });
+        [-1, 1].forEach(side => {
+          const lock = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.46, 7), hairMat);
+          lock.position.set(side * 0.29, -0.1, 0.13);
+          lock.rotation.x = Math.PI - 0.1;
+          lock.rotation.z = side * 0.12;
+          hairGroup.add(lock);
+        });
+        const hairpin = createFourPointStar(0.11, 0.02, trimMat);
+        hairpin.position.set(0.24, 0.19, 0.26);
+        hairpin.rotation.y = 0.55;
+        hairpin.rotation.z = -0.2;
+        hairGroup.add(hairpin);
+
+        const hairBackPivot = new THREE.Group();
+        hairBackPivot.position.set(0, 0.02, -0.22);
+        hairGroup.add(hairBackPivot);
+        playerModel.hairBackPivot = hairBackPivot;
+
+        function makeTwinTail(side) {
+          const tg = new THREE.Group();
+          tg.position.set(side * 0.32, 0.04, -0.05);
+          const tie = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.02, 6, 12), trimMat);
+          tie.rotation.y = Math.PI / 2;
+          tg.add(tie);
+          const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.115, 0.56, 10), hairMat);
+          upper.position.set(side * 0.09, -0.28, -0.06);
+          upper.rotation.z = side * 0.18;
+          upper.rotation.x = 0.14;
+          upper.castShadow = true;
+          tg.add(upper);
+          const tip = new THREE.Mesh(new THREE.ConeGeometry(0.115, 0.48, 10), hairTipMat);
+          tip.position.set(side * 0.18, -0.78, -0.13);
+          tip.rotation.x = Math.PI + 0.14;
+          tip.rotation.z = side * 0.18;
+          tg.add(tip);
+          return tg;
+        }
+        playerModel.twinL = makeTwinTail(-1);
+        playerModel.twinR = makeTwinTail(1);
+        hairBackPivot.add(playerModel.twinL, playerModel.twinR);
+
+        const longBack = new THREE.Group();
+        const drape = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.92, 10), hairMat);
+        drape.position.set(0, -0.46, -0.12);
+        drape.scale.z = 0.45;
+        drape.rotation.x = 0.18;
+        drape.castShadow = true;
+        const drapeTip = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.36, 10), hairTipMat);
+        drapeTip.position.set(0, -1.06, -0.22);
+        drapeTip.scale.z = 0.45;
+        drapeTip.rotation.x = Math.PI + 0.18;
+        longBack.add(drape, drapeTip);
+        playerModel.longBack = longBack;
+        hairBackPivot.add(longBack);
+
+        const bobBack = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.38, 12), hairMat);
+        bobBack.position.set(0, -0.18, -0.02);
+        playerModel.bobBack = bobBack;
+        hairBackPivot.add(bobBack);
+
+        const haloGroup = new THREE.Group();
+        haloGroup.position.set(0, 1.56, -0.42);
+        const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.024, 8, 36), new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.88 }));
+        const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.016, 8, 32), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 }));
+        const haloStar = createFourPointStar(0.26, 0.03, new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
+        haloGroup.add(outerRing, innerRing, haloStar);
+        playerModel.haloGroup = haloGroup;
+        playerModel.haloStar = haloStar;
+        root.add(haloGroup);
+
+        const orbitStars = new THREE.Group();
+        orbitStars.position.y = 1.45;
+        for (let i = 0; i < 2; i++) {
+          const orb = createFourPointStar(0.11, 0.02, i === 0 ? trimMat : weaponMat);
+          orb.position.set(i === 0 ? 0.95 : -0.95, i === 0 ? 0.25 : -0.15, 0);
+          orbitStars.add(orb);
+        }
+        playerModel.orbitStars = orbitStars;
+        root.add(orbitStars);
+
+        function makeArm(sideX, withWeapon) {
+          const pivot = new THREE.Group();
+          pivot.position.set(sideX, 1.42, 0);
+          const sleeve = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.34, 9), outfitMat);
+          sleeve.position.y = -0.15;
+          sleeve.rotation.x = Math.PI;
+          pivot.add(sleeve);
+          const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.016, 6, 12), trimMat);
+          cuff.rotation.x = Math.PI / 2;
+          cuff.position.y = -0.31;
+          pivot.add(cuff);
+          const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.28, 8), skinMat);
+          forearm.position.y = -0.38;
+          pivot.add(forearm);
+          const hand = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), skinMat);
+          hand.position.y = -0.53;
+          pivot.add(hand);
+          if (withWeapon) {
+            const wpGroup = new THREE.Group();
+            wpGroup.position.set(0, -0.52, 0.14);
+            wpGroup.rotation.x = Math.PI * 0.42;
+            const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 1.48, 8), new THREE.MeshPhongMaterial({ color: 0xe2e8f0, shininess: 90 }));
+            shaft.position.y = 0.45;
+            wpGroup.add(shaft);
+            const guard = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.022, 6, 16), weaponMat);
+            guard.position.y = 1.15;
+            wpGroup.add(guard);
+            const starTip = createFourPointStar(0.24, 0.04, weaponMat);
+            starTip.position.y = 1.24;
+            wpGroup.add(starTip);
+            playerModel.weaponStar = starTip;
+            pivot.add(wpGroup);
+          }
+          return pivot;
+        }
+        playerModel.leftArm = makeArm(-0.27, false);
+        playerModel.rightArm = makeArm(0.27, true);
+        root.add(playerModel.leftArm, playerModel.rightArm);
 
         const wings = new THREE.Group();
-        wings.position.set(0, 1.45, -0.32);
-        const wingMat = new THREE.MeshBasicMaterial({ color: 0x9be2ff, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
-        const wL = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.72), wingMat);
-        wL.position.set(-0.85, 0, 0);
-        wL.rotation.y = 0.28;
-        wL.rotation.z = 0.14;
-        const wR = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.72), wingMat);
-        wR.position.set(0.85, 0, 0);
-        wR.rotation.y = -0.28;
-        wR.rotation.z = -0.14;
-        wings.add(wL, wR);
+        wings.position.set(0, 1.42, -0.26);
+        function makeWing(side) {
+          const wg = new THREE.Group();
+          const outerMat = new THREE.MeshBasicMaterial({ color: 0xa855f7, side: THREE.DoubleSide, transparent: true, opacity: 0.78 });
+          const innerMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+          const w1 = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 0.62), outerMat);
+          w1.position.set(side * 0.85, 0.08, 0);
+          w1.rotation.z = side * 0.18;
+          const w2 = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.36), innerMat);
+          w2.position.set(side * 0.68, -0.18, 0.03);
+          w2.rotation.z = side * -0.08;
+          wg.add(w1, w2);
+          return wg;
+        }
+        playerModel.wingL = makeWing(-1);
+        playerModel.wingR = makeWing(1);
+        wings.add(playerModel.wingL, playerModel.wingR);
         wings.visible = false;
         playerModel.wings = wings;
-        playerGroup.add(wings);
+        root.add(wings);
 
         playerGroup.position.set(0, getTerrainHeight(0, 12), 12);
         scene.add(playerGroup);
@@ -1330,11 +1642,22 @@
       buildPlayerMesh();
 
       function applyCharacterAppearance() {
-        const def = CHARACTER_DEFS.find(c => c.id === gameState.activeCharId);
+        const def = CHARACTER_DEFS.find(c => c.id === gameState.activeCharId) || CHARACTER_DEFS[0];
+        playerModel.faceMat.map = getAnimeFaceTexture(def);
+        playerModel.faceMat.needsUpdate = true;
         playerModel.hairMat.color.setHex(def.hairColor);
+        playerModel.hairTipMat.color.setHex(def.hairTipColor || def.hairColor);
         playerModel.outfitMat.color.setHex(def.outfitColor);
         playerModel.accentMat.color.setHex(def.accentColor);
-        playerModel.weapon.material.color.set(def.color);
+        playerModel.trimMat.color.setHex(def.trimColor || 0x38bdf8);
+        playerModel.weaponMat.color.set(def.color);
+        const hs = def.hairStyle || 'twintail';
+        playerModel.twinL.visible = (hs === 'gemini' || hs === 'twintail');
+        playerModel.twinR.visible = (hs === 'gemini' || hs === 'twintail');
+        playerModel.longBack.visible = (hs === 'gemini' || hs === 'long');
+        playerModel.bobBack.visible = (hs === 'bob');
+        playerModel.haloGroup.visible = !!def.hasHalo;
+        playerModel.orbitStars.visible = !!def.hasHalo;
       }
       applyCharacterAppearance();
 
@@ -1518,6 +1841,8 @@
         else if (code === 'Digit2') { switchCharByIndex(1); }
         else if (code === 'Digit3') { switchCharByIndex(2); }
         else if (code === 'Digit4') { switchCharByIndex(3); }
+        else if (code === 'Digit5') { switchCharByIndex(4); }
+        else if (code === 'KeyV') { toggleCloseupView(); }
       });
 
       window.addEventListener('keyup', e => { keys[e.code] = false; });
@@ -1556,7 +1881,7 @@
       renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
       renderer.domElement.addEventListener('wheel', e => {
         if (!gameState.started || isAnyModalOpen()) return;
-        camCtrl.dist = Math.max(4.8, Math.min(18, camCtrl.dist + e.deltaY * 0.008));
+        camCtrl.dist = Math.max(2.4, Math.min(18, camCtrl.dist + e.deltaY * 0.008));
       }, { passive: true });
 
       renderer.domElement.addEventListener('touchstart', e => {
@@ -1693,6 +2018,9 @@
           dealDamageInRadius(6.5, 1.75, 18, def.color);
         } else if (def.id === 'mio') {
           dealDamageInRadius(6.5, 2.6, 28, def.color);
+        } else if (def.id === 'gemini') {
+          spawnRingVFX(playerGroup.position, 0x38bdf8, 8.2, 0.56);
+          dealDamageInRadius(7.4, 2.9, 24, def.color);
         } else if (def.id === 'hizuki') {
           dealDamageInRadius(6.8, 2.7, 22, def.color);
         } else {
@@ -1721,6 +2049,16 @@
             }
           });
           dealDamageInRadius(13.5, 3.9, 0, def.color);
+        } else if (def.id === 'gemini') {
+          spawnRingVFX(playerGroup.position, 0x38bdf8, 15.5, 0.85);
+          CHARACTER_DEFS.forEach(c => {
+            if (gameState.chars[c.id].unlocked) {
+              const info = getCharStats(c.id);
+              info.st.hp = Math.min(info.maxHp, info.st.hp + Math.round(info.maxHp * 0.25));
+            }
+          });
+          showFloatingText(playerGroup.position, '✦ 双子星辉治愈 +25% HP', '#c084fc', 18);
+          dealDamageInRadius(14.5, 6.4, 0, def.color);
         } else if (def.id === 'hizuki') {
           dealDamageInRadius(14.0, 6.2, 0, def.color);
         } else if (def.id === 'mio') {
@@ -2211,6 +2549,20 @@
         document.getElementById('btn-mute').textContent = AudioFX.muted ? '🔇 静音' : '🔊 音效';
       });
 
+      function toggleCloseupView() {
+        if (camCtrl.dist > 4.2) {
+          camCtrl.dist = 3.2;
+          camCtrl.pitch = 0.14;
+          camCtrl.yaw = player.yaw;
+          showToast('📸 已切换至近景写真视角（鼠标拖拽可 360° 欣赏角色建模）');
+        } else {
+          camCtrl.dist = 9.2;
+          camCtrl.pitch = 0.34;
+          showToast('🔭 已恢复探索视角');
+        }
+      }
+      document.getElementById('btn-closeup').addEventListener('click', toggleCloseupView);
+
       document.getElementById('minimap-btn').addEventListener('click', () => toggleModal('modal-map'));
       document.getElementById('btn-open-map').addEventListener('click', () => toggleModal('modal-map'));
       document.getElementById('btn-open-char').addEventListener('click', () => toggleModal('modal-char'));
@@ -2313,10 +2665,22 @@
           }
         }
 
+        if (playerModel.haloGroup && playerModel.haloGroup.visible) {
+          playerModel.haloGroup.rotation.z = now * 0.7;
+          playerModel.haloStar.rotation.z = -now * 1.6;
+          playerModel.orbitStars.rotation.y = now * 1.45;
+          playerModel.orbitStars.position.y = 1.45 + Math.sin(now * 2.4) * 0.12;
+        }
+        if (playerModel.weaponStar) {
+          playerModel.weaponStar.rotation.y = now * 2.4;
+        }
         if (!gameState.started) {
-          titleAngle += dt * 0.16;
-          camera.position.set(Math.sin(titleAngle) * 34, 16, Math.cos(titleAngle) * 34 + 6);
-          camera.lookAt(0, 3, -6);
+          titleAngle += dt * 0.25;
+          playerModel.root.position.y = Math.sin(now * 2.2) * 0.035;
+          playerGroup.rotation.y = Math.sin(titleAngle) * 0.35;
+          const px = playerGroup.position.x, py = playerGroup.position.y, pz = playerGroup.position.z;
+          camera.position.set(px - 0.85 + Math.sin(titleAngle * 0.5) * 0.55, py + 1.72, pz + 4.15);
+          camera.lookAt(px - 1.05, py + 1.18, pz);
           return;
         }
 
@@ -2397,17 +2761,40 @@
 
         playerGroup.rotation.y = player.yaw;
         playerModel.wings.visible = player.gliding;
-        if (moving && player.onGround) {
-          playerModel.leftLeg.rotation.x = Math.sin(player.walkPhase) * 0.65;
-          playerModel.rightLeg.rotation.x = -Math.sin(player.walkPhase) * 0.65;
+        if (player.gliding) {
+          playerModel.root.rotation.x = 0.28;
+          playerModel.wingL.rotation.y = Math.sin(now * 5.5) * 0.14;
+          playerModel.wingR.rotation.y = -Math.sin(now * 5.5) * 0.14;
+          playerModel.leftLeg.rotation.x = 0.25;
+          playerModel.rightLeg.rotation.x = 0.15;
+          playerModel.leftArm.rotation.z = -0.35;
+          playerModel.hairBackPivot.rotation.x = 0.45 + Math.sin(now * 6) * 0.08;
+          playerModel.ribbonPivot.rotation.x = 0.55 + Math.sin(now * 7) * 0.1;
+        } else if (moving && player.onGround) {
+          playerModel.root.rotation.x = 0.08;
+          playerModel.root.position.y = Math.abs(Math.sin(player.walkPhase)) * 0.07;
+          playerModel.leftLeg.rotation.x = Math.sin(player.walkPhase) * 0.68;
+          playerModel.rightLeg.rotation.x = -Math.sin(player.walkPhase) * 0.68;
+          playerModel.leftArm.rotation.x = -Math.sin(player.walkPhase) * 0.55;
+          playerModel.leftArm.rotation.z = -0.08;
+          playerModel.hairBackPivot.rotation.x = 0.26 + Math.sin(player.walkPhase * 2) * 0.08;
+          playerModel.ribbonPivot.rotation.x = 0.34 + Math.sin(player.walkPhase * 2) * 0.1;
         } else {
+          playerModel.root.rotation.x *= 0.85;
+          playerModel.root.position.y = Math.sin(now * 2.2) * 0.025;
           playerModel.leftLeg.rotation.x *= 0.85;
           playerModel.rightLeg.rotation.x *= 0.85;
+          playerModel.leftArm.rotation.x *= 0.85;
+          playerModel.leftArm.rotation.z = -0.06;
+          playerModel.hairBackPivot.rotation.x = 0.06 + Math.sin(now * 2.1) * 0.04;
+          playerModel.ribbonPivot.rotation.x = 0.08 + Math.sin(now * 2.6) * 0.05;
         }
         if (player.attackTimer > 0) {
-          playerModel.rightArm.rotation.x = -1.6 + Math.sin(player.attackTimer * 22) * 1.4;
+          playerModel.rightArm.rotation.x = -1.75 + Math.sin(player.attackTimer * 24) * 1.45;
+          playerModel.rightArm.rotation.z = 0.35;
         } else {
-          playerModel.rightArm.rotation.x *= 0.8;
+          playerModel.rightArm.rotation.x = moving && player.onGround ? Math.sin(player.walkPhase) * 0.45 : playerModel.rightArm.rotation.x * 0.8;
+          playerModel.rightArm.rotation.z *= 0.8;
         }
 
         const camX = playerGroup.position.x + Math.sin(camCtrl.yaw) * Math.cos(camCtrl.pitch) * camCtrl.dist;
