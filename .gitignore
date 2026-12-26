@@ -1,0 +1,24 @@
+# Blender intermediate workspace and binary working files
+# (Scripts and JSON specs in blender/lib/, blender/builders/, blender/data/ remain tracked)
+blender/work/
+*.blend
+*.blend1
+*.blend2
+
+# Python bytecode cache (from Blender bpy helper modules)
+__pycache__/
+*.py[cod]
+
+# Node / dependencies
+node_modules/
+
+# OS, editor, and temporary clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Root temporary reference image & already-extracted redundant archive
+73066a82-f41e-4fcf-9fdf-baae4a5bdc64.webp
+models/Female Basic Locomotion Pack.zip

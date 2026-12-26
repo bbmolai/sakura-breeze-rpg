@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "buildId": "build_v1",
+  "version": 1,
+  "dryRun": false,
+  "compressed": true,
+  "timestamp": "2026-12-26T04:15:23.684970+00:00",
+  "blenderVersion": "5.3.1",
+  "gpu": {
+    "engine": "CYCLES",
+    "device": "GPU",
+    "backend": "OPTIX",
+    "devices": [
+      "NVIDIA GeForce RTX 5060 Laptop GPU"
+    ],
+    "denoising": true,
+    "denoiser": "OPTIX"
+  },
+  "coordTest": {
+    "passed": true,
+    "checked_objects": 3,
+    "max_error_meters": 4.4000517133027687e-07,
+    "threshold_meters": 0.0001,
+    "glb_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\coord_test.glb"
+  },
+  "areasRequested": [
+    "plaza"
+  ],
+  "assets": [
+    {
+      "id": "plaza_lamp_01",
+      "zone": "plaza",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v1\\plaza\\plaza_lamp_01.glb",
+      "sizeBytes": 2558436,
+      "sizeMB": 2.4399,
+      "triangles": {
+        "LOD0": 8498,
+        "LOD1": 3398,
+        "LOD2": 988
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.4,
+        "LOD2": 0.116
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "materials": [
+        {
+          "name": "plaza_lamp_01_impostor_Mat",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "BLEND"
+        },
+        {
+          "name": "ParisianCastIron_MorrisGreen",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "ParisianLamp_Glass",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "BLEND"
+        },
+        {
+          "name": "ParisianLamp_Filament",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "plaza_lamp_01_impostor",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 13312
+        },
+        {
+          "index": 1,
+          "name": "metal_plate_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 501339
+        },
+        {
+          "index": 2,
+          "name": "plaza_lamp_01_mask-metal_plate_02_rough_34_56_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1050450
+        },
+        {
+          "index": 3,
+          "name": "metal_plate_02_diffuse_morris_green_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 139985
+        },
+        {
+          "index": 4,
+          "name": "plaza_lamp_01_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 426163
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "metal_plate_02",
+        "name": "Metal Plate 02",
+        "url": "https://polyhaven.com/a/metal_plate_02",
+        "license": "CC0",
+        "from_cache": true
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\plaza_lamp_01_mask.png",
+        "mask_image_name": "plaza_lamp_01_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.55,
+        "area_m2": 8.081,
+        "mode": "self",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "ParisianCastIron_MorrisGreen"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.0,
+            "mean": 0.18963846564292908,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.15665674209594727,
+            "max": 1.0
+          },
+          "B_dirt": {
+            "min": 0.0,
+            "mean": 0.10413044691085815,
+            "max": 1.0
+          }
+        }
+      },
+      "impostor": {
+        "png": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\plaza_lamp_01_impostor.png",
+        "size": 512
+      },
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\plaza_lamp_01_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\plaza_lamp_01.blend",
+      "worldPosition": [
+        16,
+        0,
+        20
+      ],
+      "replacesProceduralIds": [
+        "plaza_lamp_01"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 8461652,
+        "compressed_bytes": 2558436,
+        "ratio": 0.3024
+      }
+    }
+  ],
+  "totals": {
+    "assetCount": 1,
+    "totalGlbBytes": 2558436,
+    "totalGlbMB": 2.4399,
+    "budgetSingleMB": 25.0,
+    "budgetTotalMB": 150.0,
+    "budgetPassed": true
+  }
+}

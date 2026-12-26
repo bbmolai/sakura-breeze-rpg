@@ -1,0 +1,1524 @@
+{
+  "schemaVersion": 1,
+  "activeBuild": "build_v3",
+  "unit": "meter",
+  "upAxis": "+Y",
+  "referenceCharacterHeightMeters": 1.65,
+  "budgets": {
+    "totalAssetsMaxMB": 150,
+    "singleGlbMaxMB": 25
+  },
+  "builds": {
+    "build_v0_test": {
+      "createdAt": "2026-12-25",
+      "description": "Phase 1 PBR pipeline verification build: Poly Haven CC0 ornate bronze urn on Notre-Dame Parvis + off-scene KTX2/Meshopt decoder verification asset.",
+      "zones": {
+        "cathedral": [],
+        "plaza": [
+          {
+            "id": "parvis_ceremonial_bronze_urn",
+            "name": "Brass Vase 03 (Poly Haven CC0)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v0_test/polyhaven_test/brass_vase_03_2k.glb",
+            "position": [
+              5.5,
+              0.0,
+              27.5
+            ],
+            "rotation": [
+              0,
+              0.55,
+              0
+            ],
+            "scale": 1,
+            "targetHeightMeters": 1.45,
+            "alignToGround": true,
+            "centerXZ": true,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "source": "https://polyhaven.com/a/brass_vase_03",
+            "license": "CC0"
+          }
+        ],
+        "quays": [],
+        "skyline": [],
+        "props": []
+      },
+      "verification": {
+        "ktx2MeshoptTestUrl": "./assets/models/build_v0_test/ktx2_meshopt_verify.glb",
+        "expectedExtensions": [
+          "KHR_texture_basisu",
+          "EXT_meshopt_compression"
+        ],
+        "notes": "Off-scene KTX2 (BasisU) + Meshopt end-to-end decoder verification using official Three.js r169 coffeemat.glb."
+      }
+    },
+    "build_v1": {
+      "createdAt": "2026-12-25",
+      "description": "Blender 5.3.1 Cycles GPU PBR build (build_v1, Meshopt+KTX2 compressed).",
+      "zones": {
+        "cathedral": [],
+        "plaza": [
+          {
+            "id": "plaza_lamp_01",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (Candélabre de Paris)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v1/plaza/plaza_lamp_01.glb",
+            "position": [
+              16,
+              0,
+              20
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_01"
+            ],
+            "lodDistances": [
+              24,
+              52,
+              95
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          }
+        ],
+        "quays": [],
+        "skyline": [],
+        "props": []
+      },
+      "verification": {
+        "ktx2MeshoptTestUrl": "./assets/models/build_v0_test/ktx2_meshopt_verify.glb",
+        "expectedExtensions": [
+          "KHR_texture_basisu",
+          "EXT_meshopt_compression"
+        ],
+        "notes": "Off-scene KTX2 (BasisU) + Meshopt end-to-end decoder verification using official Three.js r169 coffeemat.glb."
+      }
+    },
+    "build_v2": {
+      "createdAt": "2026-12-25",
+      "description": "Blender 5.3.1 Cycles GPU PBR build (build_v2, Meshopt+KTX2 compressed): 10 Parisian streetlamps (URL-cached), 4 cohesive Haussmann perimeter blocks + 360° horizon skyline ring + Eiffel silhouette card, two-tier walkable Seine quays with 4 river staircases, 3-arch Pont stone bridge, Bouquinistes bookstalls & park benches.",
+      "zones": {
+        "cathedral": [],
+        "plaza": [
+          {
+            "id": "plaza_lamp_00",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_00)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -16,
+              0,
+              20
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_00"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_01",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_01)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              16,
+              0,
+              20
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_01"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_02",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_02)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -16,
+              0,
+              36
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_02"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_03",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_03)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              16,
+              0,
+              36
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_03"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_04",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_04)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -4.3,
+              0.080962,
+              44.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_04"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_05",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_05)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              4.3,
+              0.080962,
+              44.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_05"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_06",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_06)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -4.3,
+              0.080962,
+              75.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_06"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_07",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_07)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              4.3,
+              0.080962,
+              75.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_07"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_08",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_08)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -26,
+              0,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_08"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_09",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_09)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              26,
+              0,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_09"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          }
+        ],
+        "quays": [
+          {
+            "id": "quays_seine_01",
+            "name": "Parisian Two-Tier River Seine Quays (Berge de la Seine)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/quays/quays_seine_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "quay_wall_north",
+              "quay_wall_south",
+              "quay_coping_nw",
+              "quay_coping_ne",
+              "quay_coping_sw",
+              "quay_coping_se"
+            ],
+            "lodDistances": [
+              38,
+              78,
+              145
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_05",
+            "license": "CC0"
+          },
+          {
+            "id": "quays_bridge_01",
+            "name": "Pont de l'Étoile — 3-Arch Parisian Stone Bridge",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/quays/quays_bridge_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "bridge_visual",
+              "bridge_parapet_0_0",
+              "bridge_parapet_0_2",
+              "bridge_parapet_0_4",
+              "bridge_parapet_0_6",
+              "bridge_parapet_0_8",
+              "bridge_parapet_0_10",
+              "bridge_parapet_0_12",
+              "bridge_parapet_0_14",
+              "bridge_parapet_1_0",
+              "bridge_parapet_1_2",
+              "bridge_parapet_1_4",
+              "bridge_parapet_1_6",
+              "bridge_parapet_1_8",
+              "bridge_parapet_1_10",
+              "bridge_parapet_1_12",
+              "bridge_parapet_1_14"
+            ],
+            "lodDistances": [
+              36,
+              74,
+              135
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_05",
+            "license": "CC0"
+          }
+        ],
+        "skyline": [
+          {
+            "id": "skyline_block_north",
+            "name": "Parisian Haussmann Perimeter Block — North (Quai aux Fleurs)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_north.glb",
+            "position": [
+              0.0,
+              0.0,
+              -76.5
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_block_west",
+            "name": "Parisian Haussmann Perimeter Block — West (Boulevard du Palais)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_west.glb",
+            "position": [
+              -67.0,
+              0.0,
+              -9.25
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [
+              "skyline_07",
+              "skyline_08",
+              "skyline_09",
+              "skyline_10",
+              "skyline_11"
+            ],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_block_east",
+            "name": "Parisian Haussmann Perimeter Block — East (Quai de l'Archevêché)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_east.glb",
+            "position": [
+              67.0,
+              0.0,
+              -9.25
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [
+              "skyline_12",
+              "skyline_13",
+              "skyline_14",
+              "skyline_15",
+              "skyline_16"
+            ],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_block_south",
+            "name": "Parisian Haussmann Perimeter Block — South Left Bank (Quai de Montebello)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_south.glb",
+            "position": [
+              0.0,
+              0.0,
+              97.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [
+              "skyline_00",
+              "skyline_01",
+              "skyline_02",
+              "skyline_03",
+              "skyline_04",
+              "skyline_05",
+              "skyline_06"
+            ],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_horizon_ring",
+            "name": "360° Distant Paris Haussmann Skyline Horizon Ring",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_horizon_ring.glb",
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "envMapIntensity": 0.85,
+            "replacesProceduralIds": [],
+            "billboard": false,
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_eiffel_impostor",
+            "name": "Eiffel Tower Distant Horizon Silhouette Card (Tour Eiffel)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_eiffel_impostor.glb",
+            "position": [
+              -195.0,
+              -1.0,
+              135.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "envMapIntensity": 0.8,
+            "replacesProceduralIds": [],
+            "billboard": false,
+            "source": "Procedural Blender 5.3.1 Eiffel Tower Ortho Silhouette",
+            "license": "CC0"
+          }
+        ],
+        "props": [
+          {
+            "id": "props_bouquinistes_01",
+            "name": "Parisian Seine Bouquinistes Bookstalls (Boîtes de Bouquinistes)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/props/props_bouquinistes_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [],
+            "lodDistances": [
+              26,
+              56,
+              105
+            ],
+            "source": "https://polyhaven.com/a/wood_planks",
+            "license": "CC0"
+          },
+          {
+            "id": "props_benches_01",
+            "name": "Parisian Davioud Cast-Iron & Wood Park Benches",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/props/props_benches_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [],
+            "lodDistances": [
+              22,
+              48,
+              95
+            ],
+            "source": "https://polyhaven.com/a/wood_planks",
+            "license": "CC0"
+          }
+        ]
+      },
+      "verification": {
+        "ktx2MeshoptTestUrl": "./assets/models/build_v0_test/ktx2_meshopt_verify.glb",
+        "expectedExtensions": [
+          "KHR_texture_basisu",
+          "EXT_meshopt_compression"
+        ],
+        "notes": "Off-scene KTX2 (BasisU) + Meshopt end-to-end decoder verification using official Three.js r169 coffeemat.glb."
+      }
+    },
+    "build_v3": {
+      "createdAt": "2026-12-26",
+      "description": "Blender 5.3.1 Cycles GPU PBR build (build_v3, Meshopt+KTX2 compressed): Full 252-piece destructible Notre-Dame de Paris Gothic cathedral + on-demand Cell Fracture shard pack, combined with Paris Île de la Cité surroundings.",
+      "zones": {
+        "cathedral": [
+          {
+            "id": "notre_dame",
+            "name": "Cathédrale Notre-Dame de Paris — Full Destructible Gothic PBR",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v3/cathedral/notre_dame.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [],
+            "cathedralDestructible": true,
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "cathedral_fragments",
+            "name": "Cathédrale Notre-Dame de Paris — Pre-Cut Cell Fracture Shards (On-Demand)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v3/cathedral/cathedral_fragments.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [],
+            "lazy": true,
+            "cathedralFragments": true,
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          }
+        ],
+        "plaza": [
+          {
+            "id": "plaza_lamp_00",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_00)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -16,
+              0,
+              20
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_00"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_01",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_01)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              16,
+              0,
+              20
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_01"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_02",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_02)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -16,
+              0,
+              36
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_02"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_03",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_03)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              16,
+              0,
+              36
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_03"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_04",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_04)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -4.3,
+              0.080962,
+              44.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_04"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_05",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_05)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              4.3,
+              0.080962,
+              44.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_05"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_06",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_06)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -4.3,
+              0.080962,
+              75.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_06"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_07",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_07)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              4.3,
+              0.080962,
+              75.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_07"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_08",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_08)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              -26,
+              0,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_08"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "id": "plaza_lamp_09",
+            "name": "Parisian Haussmann Cast-Iron Streetlamp (plaza_lamp_09)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+            "position": [
+              26,
+              0,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "plaza_lamp_09"
+            ],
+            "lodDistances": [
+              18,
+              42,
+              82
+            ],
+            "source": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          }
+        ],
+        "quays": [
+          {
+            "id": "quays_seine_01",
+            "name": "Parisian Two-Tier River Seine Quays (Berge de la Seine)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/quays/quays_seine_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "quay_wall_north",
+              "quay_wall_south",
+              "quay_coping_nw",
+              "quay_coping_ne",
+              "quay_coping_sw",
+              "quay_coping_se"
+            ],
+            "lodDistances": [
+              38,
+              78,
+              145
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_05",
+            "license": "CC0"
+          },
+          {
+            "id": "quays_bridge_01",
+            "name": "Pont de l'Étoile — 3-Arch Parisian Stone Bridge",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/quays/quays_bridge_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [
+              "bridge_visual",
+              "bridge_parapet_0_0",
+              "bridge_parapet_0_2",
+              "bridge_parapet_0_4",
+              "bridge_parapet_0_6",
+              "bridge_parapet_0_8",
+              "bridge_parapet_0_10",
+              "bridge_parapet_0_12",
+              "bridge_parapet_0_14",
+              "bridge_parapet_1_0",
+              "bridge_parapet_1_2",
+              "bridge_parapet_1_4",
+              "bridge_parapet_1_6",
+              "bridge_parapet_1_8",
+              "bridge_parapet_1_10",
+              "bridge_parapet_1_12",
+              "bridge_parapet_1_14"
+            ],
+            "lodDistances": [
+              36,
+              74,
+              135
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_05",
+            "license": "CC0"
+          }
+        ],
+        "skyline": [
+          {
+            "id": "skyline_block_north",
+            "name": "Parisian Haussmann Perimeter Block — North (Quai aux Fleurs)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_north.glb",
+            "position": [
+              0.0,
+              0.0,
+              -76.5
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_block_west",
+            "name": "Parisian Haussmann Perimeter Block — West (Boulevard du Palais)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_west.glb",
+            "position": [
+              -67.0,
+              0.0,
+              -9.25
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [
+              "skyline_07",
+              "skyline_08",
+              "skyline_09",
+              "skyline_10",
+              "skyline_11"
+            ],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_block_east",
+            "name": "Parisian Haussmann Perimeter Block — East (Quai de l'Archevêché)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_east.glb",
+            "position": [
+              67.0,
+              0.0,
+              -9.25
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [
+              "skyline_12",
+              "skyline_13",
+              "skyline_14",
+              "skyline_15",
+              "skyline_16"
+            ],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_block_south",
+            "name": "Parisian Haussmann Perimeter Block — South Left Bank (Quai de Montebello)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_block_south.glb",
+            "position": [
+              0.0,
+              0.0,
+              97.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 0.95,
+            "replacesProceduralIds": [
+              "skyline_00",
+              "skyline_01",
+              "skyline_02",
+              "skyline_03",
+              "skyline_04",
+              "skyline_05",
+              "skyline_06"
+            ],
+            "lodDistances": [
+              56,
+              102,
+              185
+            ],
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_horizon_ring",
+            "name": "360° Distant Paris Haussmann Skyline Horizon Ring",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_horizon_ring.glb",
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "envMapIntensity": 0.85,
+            "replacesProceduralIds": [],
+            "billboard": false,
+            "source": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "id": "skyline_eiffel_impostor",
+            "name": "Eiffel Tower Distant Horizon Silhouette Card (Tour Eiffel)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/skyline/skyline_eiffel_impostor.glb",
+            "position": [
+              -195.0,
+              -1.0,
+              135.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "envMapIntensity": 0.8,
+            "replacesProceduralIds": [],
+            "billboard": false,
+            "source": "Procedural Blender 5.3.1 Eiffel Tower Ortho Silhouette",
+            "license": "CC0"
+          }
+        ],
+        "props": [
+          {
+            "id": "props_bouquinistes_01",
+            "name": "Parisian Seine Bouquinistes Bookstalls (Boîtes de Bouquinistes)",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/props/props_bouquinistes_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [],
+            "lodDistances": [
+              26,
+              56,
+              105
+            ],
+            "source": "https://polyhaven.com/a/wood_planks",
+            "license": "CC0"
+          },
+          {
+            "id": "props_benches_01",
+            "name": "Parisian Davioud Cast-Iron & Wood Park Benches",
+            "mapId": "notre_dame",
+            "url": "./assets/models/build_v2/props/props_benches_01.glb",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "alignToGround": false,
+            "centerXZ": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "envMapIntensity": 1.0,
+            "replacesProceduralIds": [],
+            "lodDistances": [
+              22,
+              48,
+              95
+            ],
+            "source": "https://polyhaven.com/a/wood_planks",
+            "license": "CC0"
+          }
+        ]
+      },
+      "verification": {
+        "ktx2MeshoptTestUrl": "./assets/models/build_v0_test/ktx2_meshopt_verify.glb",
+        "expectedExtensions": [
+          "KHR_texture_basisu",
+          "EXT_meshopt_compression"
+        ],
+        "notes": "Off-scene KTX2 (BasisU) + Meshopt end-to-end decoder verification using official Three.js r169 coffeemat.glb."
+      }
+    }
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "buildId": "build_v3",
+  "version": 3,
+  "dryRun": false,
+  "compressed": true,
+  "timestamp": "2026-12-26T13:29:37.702498+00:00",
+  "elapsedSeconds": 127.04,
+  "blenderVersion": "5.3.1",
+  "gpu": {
+    "engine": "CYCLES",
+    "device": "GPU",
+    "backend": "OPTIX",
+    "devices": [
+      "NVIDIA GeForce RTX 5060 Laptop GPU"
+    ],
+    "denoising": true,
+    "denoiser": "OPTIX"
+  },
+  "coordTest": {
+    "passed": true,
+    "checked_objects": 3,
+    "max_error_meters": 4.4000517133027687e-07,
+    "threshold_meters": 0.0001,
+    "glb_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\coord_test.glb"
+  },
+  "areasRequested": [
+    "cathedral"
+  ],
+  "assets": [
+    {
+      "id": "notre_dame",
+      "zone": "cathedral",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v3\\cathedral\\notre_dame.glb",
+      "url": "./assets/models/build_v3/cathedral/notre_dame.glb",
+      "sizeBytes": 12426484,
+      "sizeMB": 11.8508,
+      "triangles": {
+        "LOD0": 117704
+      },
+      "lodRatiosActual": {},
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "Cathedral_Limestone",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_StainedGlass_Lancet",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Lead_Roof",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Bronze_Gold",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Wood_Walnut",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Belfry_Louver",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_StainedGlass_North",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_StainedGlass_South",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_StainedGlass_West",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_08_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 958778
+        },
+        {
+          "index": 1,
+          "name": "notre_dame_mask",
+          "mimeType": "image/ktx2",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2769606
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_08_diffuse_nd_lutetian_limestone_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 169500
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_08_rough_72_92_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 896030
+        },
+        {
+          "index": 4,
+          "name": "cathedral_glass_lancet_emissive",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 34484
+        },
+        {
+          "index": 5,
+          "name": "cathedral_glass_lancet_albedo",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 19717
+        },
+        {
+          "index": 6,
+          "name": "box_profile_metal_sheet_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 960669
+        },
+        {
+          "index": 7,
+          "name": "box_profile_metal_sheet_diffuse_nd_lead_grey_roof_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 129386
+        },
+        {
+          "index": 8,
+          "name": "box_profile_metal_sheet_rough_38_57_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 924226
+        },
+        {
+          "index": 9,
+          "name": "metal_plate_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 501339
+        },
+        {
+          "index": 10,
+          "name": "metal_plate_02_diffuse_nd_gilded_bronze_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 169635
+        },
+        {
+          "index": 11,
+          "name": "metal_plate_02_rough_28_44_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 904776
+        },
+        {
+          "index": 12,
+          "name": "wood_planks_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1014384
+        },
+        {
+          "index": 13,
+          "name": "wood_planks_diffuse_nd_gothic_walnut_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 137276
+        },
+        {
+          "index": 14,
+          "name": "wood_planks_rough_52_74_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 890386
+        },
+        {
+          "index": 15,
+          "name": "cathedral_glass_north_emissive",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 40372
+        },
+        {
+          "index": 16,
+          "name": "cathedral_glass_north_albedo",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 16812
+        },
+        {
+          "index": 17,
+          "name": "cathedral_glass_south_emissive",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 40128
+        },
+        {
+          "index": 18,
+          "name": "cathedral_glass_south_albedo",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 17437
+        },
+        {
+          "index": 19,
+          "name": "cathedral_glass_west_emissive",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 39872
+        },
+        {
+          "index": 20,
+          "name": "cathedral_glass_west_albedo",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 17464
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_08,sandstone_blocks_05,box_profile_metal_sheet,metal_plate_02,wood_planks",
+        "assets": [
+          {
+            "asset_id": "sandstone_blocks_08",
+            "name": "Sandstone Blocks 08",
+            "url": "https://polyhaven.com/a/sandstone_blocks_08",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "sandstone_blocks_05",
+            "name": "Sandstone Blocks 05",
+            "url": "https://polyhaven.com/a/sandstone_blocks_05",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "box_profile_metal_sheet",
+            "name": "Box Profile Metal Sheet",
+            "url": "https://polyhaven.com/a/box_profile_metal_sheet",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "wood_planks",
+            "name": "Wood Planks",
+            "url": "https://polyhaven.com/a/wood_planks",
+            "license": "CC0"
+          }
+        ],
+        "url": "https://polyhaven.com/a/sandstone_blocks_08",
+        "license": "CC0"
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\notre_dame_mask.png",
+        "mask_image_name": "notre_dame_mask.png",
+        "resolution": 2048,
+        "bake_seconds": 7.015,
+        "mode": "scene",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "Cathedral_Limestone",
+          "Cathedral_Lead_Roof",
+          "Cathedral_Bronze_Gold",
+          "Cathedral_Wood_Walnut"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.0,
+            "mean": 0.3742138147354126,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.3165065050125122,
+            "max": 1.0
+          },
+          "B_rain_moss": {
+            "min": 0.0,
+            "mean": 0.28441524505615234,
+            "max": 0.6686064600944519
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [],
+      "worldBounds": null,
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\notre_dame_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\notre_dame_cathedral.blend",
+      "replacesProceduralIds": [],
+      "instancedManifestIds": [
+        "notre_dame"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 44872960,
+        "compressed_bytes": 12426484,
+        "ratio": 0.2769
+      }
+    },
+    {
+      "id": "cathedral_fragments",
+      "zone": "cathedral",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v3\\cathedral\\cathedral_fragments.glb",
+      "url": "./assets/models/build_v3/cathedral/cathedral_fragments.glb",
+      "sizeBytes": 9914212,
+      "sizeMB": 9.4549,
+      "triangles": {
+        "LOD0": 58072
+      },
+      "lodRatiosActual": {},
+      "hasTexcoord1": false,
+      "maskRgbPreserved": false,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "Cathedral_Limestone",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Limestone_Fresh",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_StainedGlass_Shard",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Bronze_Gold",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Wood_Walnut",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Wood_Fresh",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Cathedral_Lead_Roof",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_08_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 233742
+        },
+        {
+          "index": 1,
+          "name": "sandstone_blocks_08_diffuse_nd_lutetian_limestone_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 49347
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_08_rough_72_92_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 234481
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_05_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 323175
+        },
+        {
+          "index": 4,
+          "name": "sandstone_blocks_05_diffuse_nd_fresh_cut_limestone_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 51268
+        },
+        {
+          "index": 5,
+          "name": "sandstone_blocks_05_rough_88_98_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 198752
+        },
+        {
+          "index": 6,
+          "name": "metal_plate_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 156617
+        },
+        {
+          "index": 7,
+          "name": "metal_plate_02_diffuse_nd_gilded_bronze_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 50298
+        },
+        {
+          "index": 8,
+          "name": "metal_plate_02_rough_28_44_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 238081
+        },
+        {
+          "index": 9,
+          "name": "wood_planks_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 250071
+        },
+        {
+          "index": 10,
+          "name": "wood_planks_diffuse_nd_gothic_walnut_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 39422
+        },
+        {
+          "index": 11,
+          "name": "wood_planks_rough_52_74_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 235131
+        },
+        {
+          "index": 12,
+          "name": "wood_planks_diffuse_nd_fresh_wood_splinter_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 48261
+        },
+        {
+          "index": 13,
+          "name": "wood_planks_rough_76_94_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 228285
+        },
+        {
+          "index": 14,
+          "name": "box_profile_metal_sheet_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 207865
+        },
+        {
+          "index": 15,
+          "name": "box_profile_metal_sheet_diffuse_nd_lead_grey_roof_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 35813
+        },
+        {
+          "index": 16,
+          "name": "box_profile_metal_sheet_rough_38_57_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 240281
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_08,sandstone_blocks_05,box_profile_metal_sheet,metal_plate_02,wood_planks",
+        "url": "https://polyhaven.com/a/sandstone_blocks_08",
+        "license": "CC0"
+      },
+      "bake": null,
+      "impostor": null,
+      "colliders": [],
+      "worldBounds": null,
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\fracture_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\notre_dame_fragments.blend",
+      "replacesProceduralIds": [],
+      "instancedManifestIds": [
+        "cathedral_fragments"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 17674956,
+        "compressed_bytes": 9914212,
+        "ratio": 0.5609
+      }
+    }
+  ],
+  "totals": {
+    "glbCount": 2,
+    "manifestEntryCount": 2,
+    "totalGlbBytes": 22340696,
+    "totalGlbMB": 21.3057,
+    "maxSingleGlbMB": 11.8508,
+    "totalAssetsDirBytes": 93559552,
+    "totalAssetsDirMB": 89.2253,
+    "budgetSingleMB": 25.0,
+    "budgetTotalMB": 150.0,
+    "budgetPassed": true
+  }
+}

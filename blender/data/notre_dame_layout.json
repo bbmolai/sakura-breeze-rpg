@@ -1,0 +1,6766 @@
+{
+  "schemaVersion": 1,
+  "unit": "meter",
+  "upAxis": "+Y",
+  "pieceCount": 252,
+  "pieces": [
+    {
+      "id": "bridge_parapet_0_0",
+      "position": [
+        -4.15,
+        0.68095,
+        46
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_0",
+      "position": [
+        4.15,
+        0.68095,
+        46
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_0_2",
+      "position": [
+        -4.15,
+        1.294059,
+        50
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_2",
+      "position": [
+        4.15,
+        1.294059,
+        50
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_0_4",
+      "position": [
+        -4.15,
+        1.789326,
+        54
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_4",
+      "position": [
+        4.15,
+        1.789326,
+        54
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_0_6",
+      "position": [
+        -4.15,
+        2.091348,
+        58
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_6",
+      "position": [
+        4.15,
+        2.091348,
+        58
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_0_8",
+      "position": [
+        -4.15,
+        2.154148,
+        62
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_8",
+      "position": [
+        4.15,
+        2.154148,
+        62
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_0_10",
+      "position": [
+        -4.15,
+        1.968163,
+        66
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_10",
+      "position": [
+        4.15,
+        1.968163,
+        66
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_0_12",
+      "position": [
+        -4.15,
+        1.561709,
+        70
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_12",
+      "position": [
+        4.15,
+        1.561709,
+        70
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_0_14",
+      "position": [
+        -4.15,
+        0.996663,
+        74
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "bridge_parapet_1_14",
+      "position": [
+        4.15,
+        0.996663,
+        74
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.26,
+        0.525,
+        1.85
+      ],
+      "materialType": "limestone",
+      "hp": 130,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_pier_0_t0",
+      "position": [
+        -12.6,
+        4.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.2,
+        3.7,
+        1.6
+      ],
+      "materialType": "limestone",
+      "hp": 480,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_0_t1",
+      "position": [
+        -12.6,
+        10.36,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.16,
+        2.6,
+        1.475
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_0_t0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_0_t2",
+      "position": [
+        -12.6,
+        16.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.12,
+        3.1,
+        1.35
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_0_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_0_t3",
+      "position": [
+        -12.6,
+        21.76,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.08,
+        2.6,
+        1.225
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_0_t2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_1_t0",
+      "position": [
+        -4.6,
+        4.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.15,
+        3.7,
+        1.6
+      ],
+      "materialType": "limestone",
+      "hp": 480,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_1_t1",
+      "position": [
+        -4.6,
+        10.36,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.11,
+        2.6,
+        1.475
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_1_t0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_1_t2",
+      "position": [
+        -4.6,
+        16.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.07,
+        3.1,
+        1.35
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_1_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_1_t3",
+      "position": [
+        -4.6,
+        21.76,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.03,
+        2.6,
+        1.225
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_1_t2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_2_t0",
+      "position": [
+        4.6,
+        4.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.15,
+        3.7,
+        1.6
+      ],
+      "materialType": "limestone",
+      "hp": 480,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_2_t1",
+      "position": [
+        4.6,
+        10.36,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.11,
+        2.6,
+        1.475
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_2_t0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_2_t2",
+      "position": [
+        4.6,
+        16.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.07,
+        3.1,
+        1.35
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_2_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_2_t3",
+      "position": [
+        4.6,
+        21.76,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.03,
+        2.6,
+        1.225
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_2_t2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_3_t0",
+      "position": [
+        12.6,
+        4.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.2,
+        3.7,
+        1.6
+      ],
+      "materialType": "limestone",
+      "hp": 480,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_3_t1",
+      "position": [
+        12.6,
+        10.36,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.16,
+        2.6,
+        1.475
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_3_t0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_3_t2",
+      "position": [
+        12.6,
+        16.06,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.12,
+        3.1,
+        1.35
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_3_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_pier_3_t3",
+      "position": [
+        12.6,
+        21.76,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.08,
+        2.6,
+        1.225
+      ],
+      "materialType": "limestone",
+      "hp": 340,
+      "supports": [
+        "west_pier_3_t2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_portal_arch_left",
+      "position": [
+        -8.6,
+        8.55,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.8,
+        1.15,
+        1.3
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_0_t1",
+        "west_pier_1_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_portal_gable_left",
+      "position": [
+        -8.6,
+        10.56756,
+        9.28
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.0944,
+        0.86756,
+        0.36
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "west_portal_arch_left"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "west_portal_arch_center",
+      "position": [
+        0,
+        8.75,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.45,
+        1.35,
+        1.3
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_1_t1",
+        "west_pier_2_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_portal_gable_center",
+      "position": [
+        0,
+        11.11844,
+        9.28
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.5806,
+        1.01844,
+        0.36
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "west_portal_arch_center"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "west_portal_arch_right",
+      "position": [
+        8.6,
+        8.55,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.8,
+        1.15,
+        1.3
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_2_t1",
+        "west_pier_3_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_portal_gable_right",
+      "position": [
+        8.6,
+        10.56756,
+        9.28
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.0944,
+        0.86756,
+        0.36
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "west_portal_arch_right"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "west_gallery_L",
+      "position": [
+        -8.6,
+        11.5,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.85,
+        1.45,
+        1.35
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_0_t1",
+        "west_pier_1_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_wall_L",
+      "position": [
+        -8.6,
+        18.6,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.1,
+        5.72,
+        0.45
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "west_gallery_L",
+        "west_pier_0_t1",
+        "west_pier_1_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_gallery_C",
+      "position": [
+        0,
+        11.5,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.45,
+        1.45,
+        1.35
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_1_t1",
+        "west_pier_2_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "grand_organ",
+      "position": [
+        0,
+        7.6,
+        5.8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        4.2,
+        0.4,
+        0.7
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "west_pier_1_t1",
+        "west_pier_2_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_wall_C",
+      "position": [
+        0,
+        18.6,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        4.4,
+        5.72,
+        0.45
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "west_gallery_C",
+        "west_pier_1_t1",
+        "west_pier_2_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_gallery_R",
+      "position": [
+        8.6,
+        11.5,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.85,
+        1.45,
+        1.35
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_2_t1",
+        "west_pier_3_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_wall_R",
+      "position": [
+        8.6,
+        18.6,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.1,
+        5.72,
+        0.45
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "west_gallery_R",
+        "west_pier_2_t1",
+        "west_pier_3_t1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_rose_frame_ring",
+      "position": [
+        0,
+        16.5,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.822,
+        3.822,
+        0.45
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "west_gallery_C",
+        "west_pier_1_t2",
+        "west_pier_2_t2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "west_rose_glass_main",
+      "position": [
+        0,
+        16.5,
+        8.15
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.51,
+        3.51,
+        0.28
+      ],
+      "materialType": "glass",
+      "hp": 85,
+      "supports": [
+        "west_gallery_C",
+        "west_pier_1_t2",
+        "west_pier_2_t2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 12
+    },
+    {
+      "id": "west_chimera_0",
+      "position": [
+        -8.6,
+        22.8,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3,
+        1.3,
+        1.2
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [
+        "west_pier_0_t3",
+        "west_pier_1_t3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_chimera_1",
+      "position": [
+        0,
+        22.8,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.6,
+        1.3,
+        1.2
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [
+        "west_pier_1_t3",
+        "west_pier_2_t3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_chimera_2",
+      "position": [
+        8.6,
+        22.8,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3,
+        1.3,
+        1.2
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [
+        "west_pier_2_t3",
+        "west_pier_3_t3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "west_side_win_0",
+      "position": [
+        -8.6,
+        16.4,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.8,
+        3.1,
+        0.25
+      ],
+      "materialType": "glass",
+      "hp": 75,
+      "supports": [
+        "west_gallery_L"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 8
+    },
+    {
+      "id": "west_side_win_1",
+      "position": [
+        8.6,
+        16.4,
+        8
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.8,
+        3.1,
+        0.25
+      ],
+      "materialType": "glass",
+      "hp": 75,
+      "supports": [
+        "west_gallery_R"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 8
+    },
+    {
+      "id": "tower_N_p_0_0",
+      "position": [
+        -11.1,
+        28.2,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_0_t3",
+        "west_pier_1_t3",
+        "west_chimera_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_p_0_1",
+      "position": [
+        -6.1,
+        28.2,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_0_t3",
+        "west_pier_1_t3",
+        "west_chimera_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_p_0_2",
+      "position": [
+        -11.1,
+        28.2,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_0_t3",
+        "west_pier_1_t3",
+        "west_chimera_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_p_0_3",
+      "position": [
+        -6.1,
+        28.2,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_0_t3",
+        "west_pier_1_t3",
+        "west_chimera_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_beam_F_0",
+      "position": [
+        -8.6,
+        31.544,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_N_p_0_2",
+        "tower_N_p_0_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_N_beam_B_0",
+      "position": [
+        -8.6,
+        31.544,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_N_p_0_0",
+        "tower_N_p_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_N_p_1_0",
+      "position": [
+        -11.1,
+        35.4,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_N_p_0_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_p_1_1",
+      "position": [
+        -6.1,
+        35.4,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_N_p_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_p_1_2",
+      "position": [
+        -11.1,
+        35.4,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_N_p_0_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_p_1_3",
+      "position": [
+        -6.1,
+        35.4,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_N_p_0_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_beam_F_1",
+      "position": [
+        -8.6,
+        38.392,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_N_p_1_2",
+        "tower_N_p_1_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_N_beam_B_1",
+      "position": [
+        -8.6,
+        38.392,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_N_p_1_0",
+        "tower_N_p_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_N_bell",
+      "position": [
+        -8.6,
+        31.2,
+        7.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.3,
+        1.35,
+        1.3
+      ],
+      "materialType": "bronze",
+      "hp": 320,
+      "supports": [
+        "tower_N_beam_F_1",
+        "tower_N_beam_B_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_N_crown",
+      "position": [
+        -8.6,
+        39.3,
+        7.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.6,
+        0.6,
+        3.2
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_N_p_1_0",
+        "tower_N_p_1_1",
+        "tower_N_p_1_2",
+        "tower_N_p_1_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_N_pinnacle_0",
+      "position": [
+        -11.1,
+        41.8,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_N_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_N_pinnacle_1",
+      "position": [
+        -6.1,
+        41.8,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_N_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_N_pinnacle_2",
+      "position": [
+        -11.1,
+        41.8,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_N_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_N_pinnacle_3",
+      "position": [
+        -6.1,
+        41.8,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_N_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_S_p_0_0",
+      "position": [
+        6.1,
+        28.2,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_2_t3",
+        "west_pier_3_t3",
+        "west_chimera_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_p_0_1",
+      "position": [
+        11.1,
+        28.2,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_2_t3",
+        "west_pier_3_t3",
+        "west_chimera_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_p_0_2",
+      "position": [
+        6.1,
+        28.2,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_2_t3",
+        "west_pier_3_t3",
+        "west_chimera_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_p_0_3",
+      "position": [
+        11.1,
+        28.2,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.8,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "west_pier_2_t3",
+        "west_pier_3_t3",
+        "west_chimera_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_beam_F_0",
+      "position": [
+        8.6,
+        31.544,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_S_p_0_2",
+        "tower_S_p_0_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_S_beam_B_0",
+      "position": [
+        8.6,
+        31.544,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_S_p_0_0",
+        "tower_S_p_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_S_p_1_0",
+      "position": [
+        6.1,
+        35.4,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_S_p_0_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_p_1_1",
+      "position": [
+        11.1,
+        35.4,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_S_p_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_p_1_2",
+      "position": [
+        6.1,
+        35.4,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_S_p_0_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_p_1_3",
+      "position": [
+        11.1,
+        35.4,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        3.4,
+        0.775
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_S_p_0_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_beam_F_1",
+      "position": [
+        8.6,
+        38.392,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_S_p_1_2",
+        "tower_S_p_1_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_S_beam_B_1",
+      "position": [
+        8.6,
+        38.392,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.2,
+        0.675,
+        0.625
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "tower_S_p_1_0",
+        "tower_S_p_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "tower_S_bell",
+      "position": [
+        8.6,
+        31.2,
+        7.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.3,
+        1.35,
+        1.3
+      ],
+      "materialType": "bronze",
+      "hp": 320,
+      "supports": [
+        "tower_S_beam_F_1",
+        "tower_S_beam_B_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_S_crown",
+      "position": [
+        8.6,
+        39.3,
+        7.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        3.6,
+        0.6,
+        3.2
+      ],
+      "materialType": "limestone",
+      "hp": 260,
+      "supports": [
+        "tower_S_p_1_0",
+        "tower_S_p_1_1",
+        "tower_S_p_1_2",
+        "tower_S_p_1_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "tower_S_pinnacle_0",
+      "position": [
+        6.1,
+        41.8,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_S_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_S_pinnacle_1",
+      "position": [
+        11.1,
+        41.8,
+        5.4
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_S_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_S_pinnacle_2",
+      "position": [
+        6.1,
+        41.8,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_S_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "tower_S_pinnacle_3",
+      "position": [
+        11.1,
+        41.8,
+        9.6
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.9,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 110,
+      "supports": [
+        "tower_S_crown"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "col_L_0_0",
+      "position": [
+        -7.2,
+        4.06,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_0_1",
+      "position": [
+        -7.2,
+        11.56,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_0_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_L_0",
+      "position": [
+        -13.4,
+        2.76,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_L_0",
+      "position": [
+        -13.4,
+        8.76,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_L_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_L_0",
+      "position": [
+        -13.4,
+        9.58,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_L_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_front_L_0",
+      "position": [
+        -13.4,
+        7.16,
+        4.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        6.8,
+        2.45
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_L_0"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_L_0",
+      "position": [
+        -7.2,
+        18.2,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_L_0_1",
+        "col_L_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pier_L_0",
+      "position": [
+        -18.6,
+        6.9,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        6.9,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pin_L_0",
+      "position": [
+        -18.6,
+        15.6,
+        2
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.8,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 100,
+      "supports": [
+        "fb_pier_L_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "fb_arch_L_0_0",
+      "position": [
+        -12.9,
+        11.2,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_L_0",
+        "col_L_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "fb_arch_L_0_1",
+      "position": [
+        -12.9,
+        16,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_L_0",
+        "col_L_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "col_R_0_0",
+      "position": [
+        7.2,
+        4.06,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_0_1",
+      "position": [
+        7.2,
+        11.56,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_R_0_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_R_0",
+      "position": [
+        13.4,
+        2.76,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_R_0",
+      "position": [
+        13.4,
+        8.76,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_R_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_R_0",
+      "position": [
+        13.4,
+        9.58,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_R_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_front_R_0",
+      "position": [
+        13.4,
+        7.16,
+        4.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        6.8,
+        2.45
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_R_0"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_R_0",
+      "position": [
+        7.2,
+        18.2,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_R_0_1",
+        "col_R_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pier_R_0",
+      "position": [
+        18.6,
+        6.9,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        6.9,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pin_R_0",
+      "position": [
+        18.6,
+        15.6,
+        2
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.8,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 100,
+      "supports": [
+        "fb_pier_R_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "fb_arch_R_0_0",
+      "position": [
+        12.9,
+        11.2,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_R_0",
+        "col_R_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "fb_arch_R_0_1",
+      "position": [
+        12.9,
+        16,
+        2
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_R_0",
+        "col_R_0_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "vault_0",
+      "position": [
+        0,
+        21,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        7.2,
+        0.575,
+        3.7
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_0_1",
+        "col_R_0_1",
+        "col_L_1_1",
+        "col_R_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "roof_0_0",
+      "position": [
+        -3.8,
+        24.8,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "roof_1_0",
+      "position": [
+        3.8,
+        24.8,
+        -2
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_1_0",
+      "position": [
+        -7.2,
+        4.06,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_1_1",
+      "position": [
+        -7.2,
+        11.56,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_1_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_L_1",
+      "position": [
+        -13.4,
+        2.76,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_L_1",
+      "position": [
+        -13.4,
+        8.76,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_L_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_L_1",
+      "position": [
+        -13.4,
+        9.58,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_L_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_L_1",
+      "position": [
+        -7.2,
+        18.2,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_L_1_1",
+        "col_L_2_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pier_L_1",
+      "position": [
+        -18.6,
+        6.9,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        6.9,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pin_L_1",
+      "position": [
+        -18.6,
+        15.6,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.8,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 100,
+      "supports": [
+        "fb_pier_L_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "fb_arch_L_1_0",
+      "position": [
+        -12.9,
+        11.2,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_L_1",
+        "col_L_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "fb_arch_L_1_1",
+      "position": [
+        -12.9,
+        16,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_L_1",
+        "col_L_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "col_R_1_0",
+      "position": [
+        7.2,
+        4.06,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_1_1",
+      "position": [
+        7.2,
+        11.56,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_R_1_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_R_1",
+      "position": [
+        13.4,
+        2.76,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_R_1",
+      "position": [
+        13.4,
+        8.76,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_R_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_R_1",
+      "position": [
+        13.4,
+        9.58,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_R_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_R_1",
+      "position": [
+        7.2,
+        18.2,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_R_1_1",
+        "col_R_2_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pier_R_1",
+      "position": [
+        18.6,
+        6.9,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        6.9,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pin_R_1",
+      "position": [
+        18.6,
+        15.6,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.8,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 100,
+      "supports": [
+        "fb_pier_R_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "fb_arch_R_1_0",
+      "position": [
+        12.9,
+        11.2,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_R_1",
+        "col_R_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "fb_arch_R_1_1",
+      "position": [
+        12.9,
+        16,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_R_1",
+        "col_R_1_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "vault_1",
+      "position": [
+        0,
+        21,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        7.2,
+        0.575,
+        3.7
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_1_1",
+        "col_R_1_1",
+        "col_L_2_1",
+        "col_R_2_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "roof_0_1",
+      "position": [
+        -3.8,
+        24.8,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "roof_1_1",
+      "position": [
+        3.8,
+        24.8,
+        -10
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_2_0",
+      "position": [
+        -7.2,
+        4.06,
+        -14
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.925,
+        3.7,
+        0.925
+      ],
+      "materialType": "limestone",
+      "hp": 420,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_2_1",
+      "position": [
+        -7.2,
+        11.56,
+        -14
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.825,
+        3.8,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [
+        "col_L_2_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_2_0",
+      "position": [
+        7.2,
+        4.06,
+        -14
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.925,
+        3.7,
+        0.925
+      ],
+      "materialType": "limestone",
+      "hp": 420,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_2_1",
+      "position": [
+        7.2,
+        11.56,
+        -14
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.825,
+        3.8,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [
+        "col_R_2_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "vault_2",
+      "position": [
+        0,
+        21,
+        -18
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        7.2,
+        0.575,
+        3.7
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_2_1",
+        "col_R_2_1",
+        "col_L_3_1",
+        "col_R_3_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "roof_0_2",
+      "position": [
+        -3.8,
+        24.8,
+        -18
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "roof_1_2",
+      "position": [
+        3.8,
+        24.8,
+        -18
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_3_0",
+      "position": [
+        -7.2,
+        4.06,
+        -22
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.925,
+        3.7,
+        0.925
+      ],
+      "materialType": "limestone",
+      "hp": 420,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_3_1",
+      "position": [
+        -7.2,
+        11.56,
+        -22
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.825,
+        3.8,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [
+        "col_L_3_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_L_3",
+      "position": [
+        -13.4,
+        2.76,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_L_3",
+      "position": [
+        -13.4,
+        8.76,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_L_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_L_3",
+      "position": [
+        -13.4,
+        9.58,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_L_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_L_3",
+      "position": [
+        -7.2,
+        18.2,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_L_3_1",
+        "col_L_4_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_3_0",
+      "position": [
+        7.2,
+        4.06,
+        -22
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.925,
+        3.7,
+        0.925
+      ],
+      "materialType": "limestone",
+      "hp": 420,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_3_1",
+      "position": [
+        7.2,
+        11.56,
+        -22
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.825,
+        3.8,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [
+        "col_R_3_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_R_3",
+      "position": [
+        13.4,
+        2.76,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_R_3",
+      "position": [
+        13.4,
+        8.76,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_R_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_R_3",
+      "position": [
+        13.4,
+        9.58,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_R_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_R_3",
+      "position": [
+        7.2,
+        18.2,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_R_3_1",
+        "col_R_4_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "vault_3",
+      "position": [
+        0,
+        21,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        7.2,
+        0.575,
+        3.7
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_3_1",
+        "col_R_3_1",
+        "col_L_4_1",
+        "col_R_4_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "roof_0_3",
+      "position": [
+        -3.8,
+        24.8,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "roof_1_3",
+      "position": [
+        3.8,
+        24.8,
+        -26
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_4_0",
+      "position": [
+        -7.2,
+        4.06,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_4_1",
+      "position": [
+        -7.2,
+        11.56,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_4_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_L_4",
+      "position": [
+        -13.4,
+        2.76,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_L_4",
+      "position": [
+        -13.4,
+        8.76,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_L_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_L_4",
+      "position": [
+        -13.4,
+        9.58,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_L_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_L_4",
+      "position": [
+        -7.2,
+        18.2,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_L_4_1",
+        "col_L_5_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pier_L_4",
+      "position": [
+        -18.6,
+        6.9,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        6.9,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pin_L_4",
+      "position": [
+        -18.6,
+        15.6,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.8,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 100,
+      "supports": [
+        "fb_pier_L_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "fb_arch_L_4_0",
+      "position": [
+        -12.9,
+        11.2,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_L_4",
+        "col_L_4_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "fb_arch_L_4_1",
+      "position": [
+        -12.9,
+        16,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_L_4",
+        "col_L_4_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "col_R_4_0",
+      "position": [
+        7.2,
+        4.06,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_4_1",
+      "position": [
+        7.2,
+        11.56,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_R_4_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_wall_R_4",
+      "position": [
+        13.4,
+        2.76,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.525,
+        2.4,
+        3.8
+      ],
+      "materialType": "limestone",
+      "hp": 250,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "aisle_win_R_4",
+      "position": [
+        13.4,
+        8.76,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.24,
+        3.6,
+        2.6
+      ],
+      "materialType": "glass",
+      "hp": 65,
+      "supports": [
+        "aisle_wall_R_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 9
+    },
+    {
+      "id": "aisle_shell_R_4",
+      "position": [
+        13.4,
+        9.58,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        4.42,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "aisle_wall_R_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "clerestory_R_4",
+      "position": [
+        7.2,
+        18.2,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.475,
+        3.2,
+        3.9
+      ],
+      "materialType": "limestone",
+      "hp": 220,
+      "supports": [
+        "col_R_4_1",
+        "col_R_5_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pier_R_4",
+      "position": [
+        18.6,
+        6.9,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.775,
+        6.9,
+        0.825
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "fb_pin_R_4",
+      "position": [
+        18.6,
+        15.6,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0.382683,
+        0,
+        0.92388
+      ],
+      "halfExtents": [
+        0.55,
+        1.8,
+        0.55
+      ],
+      "materialType": "limestone",
+      "hp": 100,
+      "supports": [
+        "fb_pier_R_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "fb_arch_R_4_0",
+      "position": [
+        12.9,
+        11.2,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_R_4",
+        "col_R_4_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "fb_arch_R_4_1",
+      "position": [
+        12.9,
+        16,
+        -30
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.139543,
+        0.990216
+      ],
+      "halfExtents": [
+        5.7,
+        0.46,
+        0.44
+      ],
+      "materialType": "limestone",
+      "hp": 150,
+      "supports": [
+        "fb_pier_R_4",
+        "col_R_4_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "vault_4",
+      "position": [
+        0,
+        21,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        7.2,
+        0.575,
+        3.7
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_4_1",
+        "col_R_4_1",
+        "col_L_5_1",
+        "col_R_5_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "roof_0_4",
+      "position": [
+        -3.8,
+        24.8,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "roof_1_4",
+      "position": [
+        3.8,
+        24.8,
+        -34
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.380188,
+        0.924909
+      ],
+      "halfExtents": [
+        4.9,
+        0.34,
+        4.05
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "vault_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_5_0",
+      "position": [
+        -7.2,
+        4.06,
+        -38
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_L_5_1",
+      "position": [
+        -7.2,
+        11.56,
+        -38
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_L_5_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_5_0",
+      "position": [
+        7.2,
+        4.06,
+        -38
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.66,
+        3.7,
+        0.66
+      ],
+      "materialType": "limestone",
+      "hp": 280,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "col_R_5_1",
+      "position": [
+        7.2,
+        11.56,
+        -38
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.59,
+        3.8,
+        0.59
+      ],
+      "materialType": "limestone",
+      "hp": 240,
+      "supports": [
+        "col_R_5_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_pier_north_0",
+      "position": [
+        -21,
+        11.1,
+        -25.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.95,
+        10.75,
+        0.95
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_pier_north_1",
+      "position": [
+        -21,
+        11.1,
+        -14.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.95,
+        10.75,
+        0.95
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_wall_north_lo",
+      "position": [
+        -21,
+        4.66,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.6,
+        4.3,
+        5.7
+      ],
+      "materialType": "limestone",
+      "hp": 290,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_gable_north",
+      "position": [
+        -21,
+        23.6,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.5,
+        3.8,
+        5.2
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "transept_pier_north_0",
+        "transept_pier_north_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "transept_face_north",
+      "position": [
+        -21,
+        14.38,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        5.42,
+        6.2
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "transept_wall_north_lo",
+        "transept_pier_north_0",
+        "transept_pier_north_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_rose_north_frame_ring",
+      "position": [
+        -20.8,
+        13.8,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0.707107,
+        0,
+        0.707107
+      ],
+      "halfExtents": [
+        0.45,
+        4.018,
+        4.018
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "transept_wall_north_lo",
+        "transept_pier_north_0",
+        "transept_pier_north_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "transept_rose_north_glass_main",
+      "position": [
+        -20.8,
+        13.8,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0.707107,
+        0,
+        0.707107
+      ],
+      "halfExtents": [
+        0.28,
+        3.69,
+        3.69
+      ],
+      "materialType": "glass",
+      "hp": 85,
+      "supports": [
+        "transept_wall_north_lo",
+        "transept_pier_north_0",
+        "transept_pier_north_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 12
+    },
+    {
+      "id": "transept_pier_south_0",
+      "position": [
+        21,
+        11.1,
+        -25.6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.95,
+        10.75,
+        0.95
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_pier_south_1",
+      "position": [
+        21,
+        11.1,
+        -14.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.95,
+        10.75,
+        0.95
+      ],
+      "materialType": "limestone",
+      "hp": 360,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_wall_south_lo",
+      "position": [
+        21,
+        4.66,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.6,
+        4.3,
+        5.7
+      ],
+      "materialType": "limestone",
+      "hp": 290,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_gable_south",
+      "position": [
+        21,
+        23.6,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.5,
+        3.8,
+        5.2
+      ],
+      "materialType": "slate",
+      "hp": 190,
+      "supports": [
+        "transept_pier_south_0",
+        "transept_pier_south_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "transept_face_south",
+      "position": [
+        21,
+        14.38,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.5,
+        5.42,
+        6.2
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "transept_wall_south_lo",
+        "transept_pier_south_0",
+        "transept_pier_south_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "transept_rose_south_frame_ring",
+      "position": [
+        20.8,
+        13.8,
+        -20
+      ],
+      "quaternion": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "halfExtents": [
+        0.45,
+        4.018,
+        4.018
+      ],
+      "materialType": "limestone",
+      "hp": 210,
+      "supports": [
+        "transept_wall_south_lo",
+        "transept_pier_south_0",
+        "transept_pier_south_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 4
+    },
+    {
+      "id": "transept_rose_south_glass_main",
+      "position": [
+        20.8,
+        13.8,
+        -20
+      ],
+      "quaternion": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "halfExtents": [
+        0.28,
+        3.69,
+        3.69
+      ],
+      "materialType": "glass",
+      "hp": 85,
+      "supports": [
+        "transept_wall_south_lo",
+        "transept_pier_south_0",
+        "transept_pier_south_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 12
+    },
+    {
+      "id": "apse_pier_0",
+      "position": [
+        -6.414976,
+        10.16,
+        -44.364754
+      ],
+      "quaternion": [
+        0,
+        -0.319309,
+        0,
+        0.947651
+      ],
+      "halfExtents": [
+        0.75,
+        9.8,
+        0.75
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_win_0",
+      "position": [
+        -4.895188,
+        10.8,
+        -45.162075
+      ],
+      "quaternion": [
+        0,
+        -0.24013,
+        0,
+        0.970741
+      ],
+      "halfExtents": [
+        1.6,
+        5.2,
+        0.35
+      ],
+      "materialType": "glass",
+      "hp": 70,
+      "supports": [
+        "apse_pier_0",
+        "apse_pier_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 8
+    },
+    {
+      "id": "apse_wall_0",
+      "position": [
+        -4.895188,
+        10.18,
+        -45.162075
+      ],
+      "quaternion": [
+        0,
+        -0.24013,
+        0,
+        0.970741
+      ],
+      "halfExtents": [
+        1.85,
+        9.8,
+        0.3
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_0",
+        "apse_pier_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_0_0",
+      "position": [
+        -12.525,
+        8.16,
+        -38.8
+      ],
+      "quaternion": [
+        0,
+        0.361919,
+        0,
+        0.932209
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_0"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_0_1",
+      "position": [
+        -10.775,
+        8.16,
+        -40.4
+      ],
+      "quaternion": [
+        0,
+        0.361919,
+        0,
+        0.932209
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_0"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_0_2",
+      "position": [
+        -9.025,
+        8.16,
+        -42
+      ],
+      "quaternion": [
+        0,
+        0.361919,
+        0,
+        0.932209
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_0"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_0_3",
+      "position": [
+        -7.275,
+        8.16,
+        -43.6
+      ],
+      "quaternion": [
+        0,
+        0.361919,
+        0,
+        0.932209
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_0"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_pier_1",
+      "position": [
+        -3.334406,
+        10.16,
+        -45.743119
+      ],
+      "quaternion": [
+        0,
+        -0.159318,
+        0,
+        0.987227
+      ],
+      "halfExtents": [
+        0.75,
+        9.8,
+        0.75
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_win_1",
+      "position": [
+        -1.672841,
+        10.8,
+        -46.085046
+      ],
+      "quaternion": [
+        0,
+        -0.079915,
+        0,
+        0.996802
+      ],
+      "halfExtents": [
+        1.6,
+        5.2,
+        0.35
+      ],
+      "materialType": "glass",
+      "hp": 70,
+      "supports": [
+        "apse_pier_1",
+        "apse_pier_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 8
+    },
+    {
+      "id": "apse_wall_1",
+      "position": [
+        -1.672841,
+        10.18,
+        -46.085046
+      ],
+      "quaternion": [
+        0,
+        -0.079915,
+        0,
+        0.996802
+      ],
+      "halfExtents": [
+        1.85,
+        9.8,
+        0.3
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_1",
+        "apse_pier_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_roof",
+      "position": [
+        0,
+        23.6,
+        -37.2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        7,
+        4,
+        4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_1",
+        "apse_pier_2",
+        "apse_pier_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_dome",
+      "position": [
+        0,
+        19.6,
+        -38
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        7,
+        2,
+        4.5
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_1",
+        "apse_pier_2",
+        "apse_pier_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_pier_2",
+      "position": [
+        0,
+        10.16,
+        -46.2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.75,
+        9.8,
+        0.75
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_win_2",
+      "position": [
+        1.672841,
+        10.8,
+        -46.085046
+      ],
+      "quaternion": [
+        0,
+        0.079915,
+        0,
+        0.996802
+      ],
+      "halfExtents": [
+        1.6,
+        5.2,
+        0.35
+      ],
+      "materialType": "glass",
+      "hp": 70,
+      "supports": [
+        "apse_pier_2",
+        "apse_pier_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 8
+    },
+    {
+      "id": "apse_wall_2",
+      "position": [
+        1.672841,
+        10.18,
+        -46.085046
+      ],
+      "quaternion": [
+        0,
+        0.079915,
+        0,
+        0.996802
+      ],
+      "halfExtents": [
+        1.85,
+        9.8,
+        0.3
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_2",
+        "apse_pier_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_pier_3",
+      "position": [
+        3.334406,
+        10.16,
+        -45.743119
+      ],
+      "quaternion": [
+        0,
+        0.159318,
+        0,
+        0.987227
+      ],
+      "halfExtents": [
+        0.75,
+        9.8,
+        0.75
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_win_3",
+      "position": [
+        4.895188,
+        10.8,
+        -45.162075
+      ],
+      "quaternion": [
+        0,
+        0.24013,
+        0,
+        0.970741
+      ],
+      "halfExtents": [
+        1.6,
+        5.2,
+        0.35
+      ],
+      "materialType": "glass",
+      "hp": 70,
+      "supports": [
+        "apse_pier_3",
+        "apse_pier_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 8
+    },
+    {
+      "id": "apse_wall_3",
+      "position": [
+        4.895188,
+        10.18,
+        -45.162075
+      ],
+      "quaternion": [
+        0,
+        0.24013,
+        0,
+        0.970741
+      ],
+      "halfExtents": [
+        1.85,
+        9.8,
+        0.3
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_3",
+        "apse_pier_4"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_3_0",
+      "position": [
+        12.525,
+        8.16,
+        -38.8
+      ],
+      "quaternion": [
+        0,
+        0.932209,
+        0,
+        0.361919
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_4"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_3_1",
+      "position": [
+        10.775,
+        8.16,
+        -40.4
+      ],
+      "quaternion": [
+        0,
+        0.932209,
+        0,
+        0.361919
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_4"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_3_2",
+      "position": [
+        9.025,
+        8.16,
+        -42
+      ],
+      "quaternion": [
+        0,
+        0.932209,
+        0,
+        0.361919
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_4"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_flank_3_3",
+      "position": [
+        7.275,
+        8.16,
+        -43.6
+      ],
+      "quaternion": [
+        0,
+        0.932209,
+        0,
+        0.361919
+      ],
+      "halfExtents": [
+        1.2,
+        7.8,
+        0.4
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [
+        "apse_pier_4"
+      ],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "apse_pier_4",
+      "position": [
+        6.414976,
+        10.16,
+        -44.364754
+      ],
+      "quaternion": [
+        0,
+        0.319309,
+        0,
+        0.947651
+      ],
+      "halfExtents": [
+        0.75,
+        9.8,
+        0.75
+      ],
+      "materialType": "limestone",
+      "hp": 300,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "high_altar_table",
+      "position": [
+        0,
+        1.04,
+        -39.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        2.4,
+        0.675,
+        1.05
+      ],
+      "materialType": "bronze",
+      "hp": 260,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": true,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "spire_0",
+      "position": [
+        0,
+        31.2,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.9975,
+        2.75,
+        1.9975
+      ],
+      "materialType": "slate",
+      "hp": 200,
+      "supports": [
+        "vault_2",
+        "vault_3",
+        "col_L_2_1",
+        "col_R_2_1",
+        "col_L_3_1",
+        "col_R_3_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "spire_1",
+      "position": [
+        0,
+        37,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.5725,
+        3.1,
+        1.5725
+      ],
+      "materialType": "slate",
+      "hp": 175,
+      "supports": [
+        "spire_0"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "spire_2",
+      "position": [
+        0,
+        43.8,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.003,
+        3.7,
+        1.003
+      ],
+      "materialType": "slate",
+      "hp": 150,
+      "supports": [
+        "spire_1"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "spire_3",
+      "position": [
+        0,
+        50.4,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.425,
+        2.9,
+        0.425
+      ],
+      "materialType": "bronze",
+      "hp": 125,
+      "supports": [
+        "spire_2"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "spire_cross",
+      "position": [
+        0,
+        54.4,
+        -20
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.85,
+        1.4,
+        0.35
+      ],
+      "materialType": "bronze",
+      "hp": 90,
+      "supports": [
+        "spire_3"
+      ],
+      "isGrounded": false,
+      "blocksPlayer": false,
+      "fractureSubCount": 1
+    },
+    {
+      "id": "pew_0_0",
+      "position": [
+        -3.85,
+        0.88,
+        0.2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_0",
+      "position": [
+        3.85,
+        0.88,
+        0.2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_0_1",
+      "position": [
+        -3.85,
+        0.88,
+        -2.9
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_1",
+      "position": [
+        3.85,
+        0.88,
+        -2.9
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_0_2",
+      "position": [
+        -3.85,
+        0.88,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_2",
+      "position": [
+        3.85,
+        0.88,
+        -6
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_0_3",
+      "position": [
+        -3.85,
+        0.88,
+        -9.1
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_3",
+      "position": [
+        3.85,
+        0.88,
+        -9.1
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_0_4",
+      "position": [
+        -3.85,
+        0.88,
+        -12.2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_4",
+      "position": [
+        3.85,
+        0.88,
+        -12.2
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_0_5",
+      "position": [
+        -3.85,
+        0.88,
+        -15.3
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_5",
+      "position": [
+        3.85,
+        0.88,
+        -15.3
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_0_6",
+      "position": [
+        -3.85,
+        0.88,
+        -18.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_6",
+      "position": [
+        3.85,
+        0.88,
+        -18.4
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_0_7",
+      "position": [
+        -3.85,
+        0.88,
+        -21.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "pew_1_7",
+      "position": [
+        3.85,
+        0.88,
+        -21.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        1.6,
+        0.52,
+        0.38
+      ],
+      "materialType": "wood",
+      "hp": 45,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 3
+    },
+    {
+      "id": "candelabra_0_0",
+      "position": [
+        -5.8,
+        1.71,
+        -1.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "candelabra_1_0",
+      "position": [
+        5.8,
+        1.71,
+        -1.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "candelabra_0_1",
+      "position": [
+        -5.8,
+        1.71,
+        -9.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "candelabra_1_1",
+      "position": [
+        5.8,
+        1.71,
+        -9.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "candelabra_0_2",
+      "position": [
+        -5.8,
+        1.71,
+        -17.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "candelabra_1_2",
+      "position": [
+        5.8,
+        1.71,
+        -17.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "candelabra_0_3",
+      "position": [
+        -5.8,
+        1.71,
+        -25.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    },
+    {
+      "id": "candelabra_1_3",
+      "position": [
+        5.8,
+        1.71,
+        -25.5
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "halfExtents": [
+        0.34,
+        1.35,
+        0.34
+      ],
+      "materialType": "bronze",
+      "hp": 40,
+      "supports": [],
+      "isGrounded": true,
+      "blocksPlayer": false,
+      "fractureSubCount": 2
+    }
+  ]
+}

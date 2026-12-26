@@ -1,0 +1,2621 @@
+{
+  "schemaVersion": 1,
+  "buildId": "build_v2",
+  "version": 2,
+  "dryRun": false,
+  "compressed": true,
+  "timestamp": "2026-12-26T04:57:25.670626+00:00",
+  "elapsedSeconds": 61.71,
+  "blenderVersion": "5.3.1",
+  "gpu": {
+    "engine": "CYCLES",
+    "device": "GPU",
+    "backend": "OPTIX",
+    "devices": [
+      "NVIDIA GeForce RTX 5060 Laptop GPU"
+    ],
+    "denoising": true,
+    "denoiser": "OPTIX"
+  },
+  "coordTest": {
+    "passed": true,
+    "checked_objects": 3,
+    "max_error_meters": 4.4000517133027687e-07,
+    "threshold_meters": 0.0001,
+    "glb_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\coord_test.glb"
+  },
+  "areasRequested": [
+    "cathedral",
+    "plaza",
+    "quays",
+    "skyline",
+    "props"
+  ],
+  "assets": [
+    {
+      "id": "plaza_lamp_01",
+      "zone": "plaza",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\plaza\\plaza_lamp_01.glb",
+      "url": "./assets/models/build_v2/plaza/plaza_lamp_01.glb",
+      "sizeBytes": 2558420,
+      "sizeMB": 2.4399,
+      "triangles": {
+        "LOD0": 8498,
+        "LOD1": 3398,
+        "LOD2": 988
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.4,
+        "LOD2": 0.116
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "materials": [
+        {
+          "name": "plaza_lamp_01_impostor_Mat",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "BLEND"
+        },
+        {
+          "name": "ParisianCastIron_MorrisGreen",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "ParisianLamp_Glass",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "BLEND"
+        },
+        {
+          "name": "ParisianLamp_Filament",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "plaza_lamp_01_impostor",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 13294
+        },
+        {
+          "index": 1,
+          "name": "metal_plate_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 501339
+        },
+        {
+          "index": 2,
+          "name": "plaza_lamp_01_mask-metal_plate_02_rough_34_56_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1050450
+        },
+        {
+          "index": 3,
+          "name": "metal_plate_02_diffuse_morris_green_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 139985
+        },
+        {
+          "index": 4,
+          "name": "plaza_lamp_01_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 426163
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "metal_plate_02",
+        "name": "Metal Plate 02",
+        "url": "https://polyhaven.com/a/metal_plate_02",
+        "license": "CC0",
+        "from_cache": true
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\plaza_lamp_01_mask.png",
+        "mask_image_name": "plaza_lamp_01_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.592,
+        "area_m2": 8.081,
+        "mode": "self",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "ParisianCastIron_MorrisGreen"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.0,
+            "mean": 0.18963846564292908,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.15665674209594727,
+            "max": 1.0
+          },
+          "B_dirt": {
+            "min": 0.0,
+            "mean": 0.10413044691085815,
+            "max": 1.0
+          }
+        }
+      },
+      "impostor": {
+        "png": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\plaza_lamp_01_impostor.png",
+        "size": 512
+      },
+      "colliders": [],
+      "worldBounds": null,
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\plaza_lamp_01_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\plaza_lamp_01.blend",
+      "replacesProceduralIds": [
+        "plaza_lamp_00",
+        "plaza_lamp_01",
+        "plaza_lamp_02",
+        "plaza_lamp_03",
+        "plaza_lamp_04",
+        "plaza_lamp_05",
+        "plaza_lamp_06",
+        "plaza_lamp_07",
+        "plaza_lamp_08",
+        "plaza_lamp_09"
+      ],
+      "instancedManifestIds": [
+        "plaza_lamp_00",
+        "plaza_lamp_01",
+        "plaza_lamp_02",
+        "plaza_lamp_03",
+        "plaza_lamp_04",
+        "plaza_lamp_05",
+        "plaza_lamp_06",
+        "plaza_lamp_07",
+        "plaza_lamp_08",
+        "plaza_lamp_09"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 8461612,
+        "compressed_bytes": 2558420,
+        "ratio": 0.3024
+      }
+    },
+    {
+      "id": "quays_seine_01",
+      "zone": "quays",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\quays\\quays_seine_01.glb",
+      "url": "./assets/models/build_v2/quays/quays_seine_01.glb",
+      "sizeBytes": 5844124,
+      "sizeMB": 5.5734,
+      "triangles": {
+        "LOD0": 28224,
+        "LOD1": 11288,
+        "LOD2": 3067
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.4,
+        "LOD2": 0.109
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "Quay_Limestone_Ashlar",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Quay_Granite_Paving",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Quay_Mooring_Iron",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_05_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1293476
+        },
+        {
+          "index": 1,
+          "name": "quays_seine_01_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 612131
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_05_diffuse_lutetian_quay_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 176177
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_05_rough_62_88_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 230154
+        },
+        {
+          "index": 4,
+          "name": "cobblestone_floor_04_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1234033
+        },
+        {
+          "index": 5,
+          "name": "cobblestone_floor_04_diffuse_paris_granite_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 157954
+        },
+        {
+          "index": 6,
+          "name": "cobblestone_floor_04_rough_54_80_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 237212
+        },
+        {
+          "index": 7,
+          "name": "metal_plate_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 156617
+        },
+        {
+          "index": 8,
+          "name": "metal_plate_02_diffuse_forged_iron_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 41150
+        },
+        {
+          "index": 9,
+          "name": "metal_plate_02_rough_34_56_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 248362
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_05,cobblestone_floor_04,metal_plate_02",
+        "assets": [
+          {
+            "asset_id": "sandstone_blocks_05",
+            "name": "Sandstone Blocks 05",
+            "url": "https://polyhaven.com/a/sandstone_blocks_05",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "cobblestone_floor_04",
+            "name": "Cobblestone Floor 04",
+            "url": "https://polyhaven.com/a/cobblestone_floor_04",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          }
+        ],
+        "url": "https://polyhaven.com/a/sandstone_blocks_05",
+        "license": "CC0"
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\quays_seine_01_mask.png",
+        "mask_image_name": "quays_seine_01_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.521,
+        "area_m2": 7981.83,
+        "mode": "scene",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "Quay_Limestone_Ashlar",
+          "Quay_Granite_Paving",
+          "Quay_Mooring_Iron"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.0,
+            "mean": 0.23619234561920166,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.2746775150299072,
+            "max": 1.0
+          },
+          "B_dirt": {
+            "min": 0.0,
+            "mean": 0.3113217353820801,
+            "max": 1.0
+          }
+        },
+        "waterline_wet_band": {
+          "waterY": -0.68,
+          "wetTopY": -0.38,
+          "stats": {
+            "min": 0.0,
+            "mean": 0.10436885058879852,
+            "max": 1.0
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [
+        "COL_quay_parapet_north_w_far",
+        "COL_quay_parapet_north_w_mid",
+        "COL_quay_parapet_north_e_mid",
+        "COL_quay_parapet_north_e_far",
+        "COL_quay_lower_end_north_w",
+        "COL_quay_lower_end_north_e",
+        "COL_quay_parapet_south_w_far",
+        "COL_quay_parapet_south_w_mid",
+        "COL_quay_parapet_south_e_mid",
+        "COL_quay_parapet_south_e_far",
+        "COL_quay_lower_end_south_w",
+        "COL_quay_lower_end_south_e"
+      ],
+      "worldBounds": null,
+      "layoutContract": {
+        "lowerQuayZones": [
+          {
+            "id": "lower_nw",
+            "xMin": -76.0,
+            "xMax": -5.2,
+            "zMin": 45.8,
+            "zMax": 49.6,
+            "y": -0.32
+          },
+          {
+            "id": "lower_ne",
+            "xMin": 5.2,
+            "xMax": 76.0,
+            "zMin": 45.8,
+            "zMax": 49.6,
+            "y": -0.32
+          },
+          {
+            "id": "lower_sw",
+            "xMin": -76.0,
+            "xMax": -5.2,
+            "zMin": 69.4,
+            "zMax": 73.2,
+            "y": -0.32
+          },
+          {
+            "id": "lower_se",
+            "xMin": 5.2,
+            "xMax": 76.0,
+            "zMin": 69.4,
+            "zMax": 73.2,
+            "y": -0.32
+          }
+        ],
+        "stairs": [
+          {
+            "id": "stair_nw",
+            "bank": "north",
+            "xMin": -16.0,
+            "xMax": -12.0,
+            "zMin": 45.2,
+            "zMax": 46.8,
+            "yTop": 0.0,
+            "yBot": -0.32
+          },
+          {
+            "id": "stair_ne",
+            "bank": "north",
+            "xMin": 12.0,
+            "xMax": 16.0,
+            "zMin": 45.2,
+            "zMax": 46.8,
+            "yTop": 0.0,
+            "yBot": -0.32
+          },
+          {
+            "id": "stair_sw",
+            "bank": "south",
+            "xMin": -16.0,
+            "xMax": -12.0,
+            "zMin": 72.2,
+            "zMax": 73.8,
+            "yTop": 0.0,
+            "yBot": -0.32
+          },
+          {
+            "id": "stair_se",
+            "bank": "south",
+            "xMin": 12.0,
+            "xMax": 16.0,
+            "zMin": 72.2,
+            "zMax": 73.8,
+            "yTop": 0.0,
+            "yBot": -0.32
+          }
+        ],
+        "waterY": -0.68,
+        "wetTopY": -0.38
+      },
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\quays_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\quays_seine_01.blend",
+      "replacesProceduralIds": [
+        "quay_coping_ne",
+        "quay_coping_nw",
+        "quay_coping_se",
+        "quay_coping_sw",
+        "quay_wall_north",
+        "quay_wall_south"
+      ],
+      "instancedManifestIds": [
+        "quays_seine_01"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 20425664,
+        "compressed_bytes": 5844124,
+        "ratio": 0.2861
+      }
+    },
+    {
+      "id": "quays_bridge_01",
+      "zone": "quays",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\quays\\quays_bridge_01.glb",
+      "url": "./assets/models/build_v2/quays/quays_bridge_01.glb",
+      "sizeBytes": 6289304,
+      "sizeMB": 5.9979,
+      "triangles": {
+        "LOD0": 30618,
+        "LOD1": 12246,
+        "LOD2": 3612
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.4,
+        "LOD2": 0.118
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "Bridge_Limestone_Ashlar",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Bridge_Limestone_Trim",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Bridge_Granite_Cobble",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_05_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1293476
+        },
+        {
+          "index": 1,
+          "name": "quays_bridge_01_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 445680
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_05_diffuse_bridge_ashlar_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 175520
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_05_rough_62_88_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 230154
+        },
+        {
+          "index": 4,
+          "name": "white_sandstone_blocks_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 305390
+        },
+        {
+          "index": 5,
+          "name": "white_sandstone_blocks_02_diffuse_bridge_trim_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 173592
+        },
+        {
+          "index": 6,
+          "name": "white_sandstone_blocks_02_rough_50_76_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 241110
+        },
+        {
+          "index": 7,
+          "name": "cobblestone_floor_04_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1234033
+        },
+        {
+          "index": 8,
+          "name": "cobblestone_floor_04_diffuse_bridge_cobble_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 158606
+        },
+        {
+          "index": 9,
+          "name": "cobblestone_floor_04_rough_54_80_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 237212
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_05,white_sandstone_blocks_02,cobblestone_floor_04",
+        "assets": [
+          {
+            "asset_id": "sandstone_blocks_05",
+            "name": "Sandstone Blocks 05",
+            "url": "https://polyhaven.com/a/sandstone_blocks_05",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "white_sandstone_blocks_02",
+            "name": "White Sandstone Blocks 02",
+            "url": "https://polyhaven.com/a/white_sandstone_blocks_02",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "cobblestone_floor_04",
+            "name": "Cobblestone Floor 04",
+            "url": "https://polyhaven.com/a/cobblestone_floor_04",
+            "license": "CC0"
+          }
+        ],
+        "url": "https://polyhaven.com/a/sandstone_blocks_05",
+        "license": "CC0"
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\quays_bridge_01_mask.png",
+        "mask_image_name": "quays_bridge_01_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.425,
+        "area_m2": 1877.818,
+        "mode": "scene",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "Bridge_Limestone_Ashlar",
+          "Bridge_Limestone_Trim",
+          "Bridge_Granite_Cobble"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.0,
+            "mean": 0.11906969547271729,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.11376563459634781,
+            "max": 1.0
+          },
+          "B_dirt": {
+            "min": 0.0,
+            "mean": 0.1259409785270691,
+            "max": 0.9851844310760498
+          }
+        },
+        "waterline_wet_band": {
+          "waterY": -0.68,
+          "wetTopY": -0.38,
+          "stats": {
+            "min": 0.0,
+            "mean": 0.043721605092287064,
+            "max": 1.0
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [
+        "COL_bridge_parapet_west",
+        "COL_bridge_parapet_east"
+      ],
+      "worldBounds": null,
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\bridge_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\quays_bridge_01.blend",
+      "replacesProceduralIds": [
+        "bridge_parapet_0_0",
+        "bridge_parapet_0_10",
+        "bridge_parapet_0_12",
+        "bridge_parapet_0_14",
+        "bridge_parapet_0_2",
+        "bridge_parapet_0_4",
+        "bridge_parapet_0_6",
+        "bridge_parapet_0_8",
+        "bridge_parapet_1_0",
+        "bridge_parapet_1_10",
+        "bridge_parapet_1_12",
+        "bridge_parapet_1_14",
+        "bridge_parapet_1_2",
+        "bridge_parapet_1_4",
+        "bridge_parapet_1_6",
+        "bridge_parapet_1_8",
+        "bridge_visual"
+      ],
+      "instancedManifestIds": [
+        "quays_bridge_01"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 21026084,
+        "compressed_bytes": 6289304,
+        "ratio": 0.2991
+      }
+    },
+    {
+      "id": "props_bouquinistes_01",
+      "zone": "props",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\props\\props_bouquinistes_01.glb",
+      "url": "./assets/models/build_v2/props/props_bouquinistes_01.glb",
+      "sizeBytes": 3260820,
+      "sizeMB": 3.1098,
+      "triangles": {
+        "LOD0": 13544,
+        "LOD1": 5298,
+        "LOD2": 1036
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.391,
+        "LOD2": 0.076
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "Bouquiniste_Green_Wood",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Bouquiniste_Forged_Iron",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Bouquiniste_Vintage_Books",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "wood_planks_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1014384
+        },
+        {
+          "index": 1,
+          "name": "props_bouquinistes_01_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 598573
+        },
+        {
+          "index": 2,
+          "name": "wood_planks_diffuse_bouquiniste_green_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 140082
+        },
+        {
+          "index": 3,
+          "name": "wood_planks_rough_38_64_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 240296
+        },
+        {
+          "index": 4,
+          "name": "metal_plate_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 156617
+        },
+        {
+          "index": 5,
+          "name": "metal_plate_02_diffuse_bouq_hardware_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 43784
+        },
+        {
+          "index": 6,
+          "name": "metal_plate_02_rough_30_54_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 250654
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "wood_planks,metal_plate_02",
+        "assets": [
+          {
+            "asset_id": "wood_planks",
+            "name": "Wood Planks",
+            "url": "https://polyhaven.com/a/wood_planks",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          }
+        ],
+        "url": "https://polyhaven.com/a/wood_planks",
+        "license": "CC0"
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\props_bouquinistes_01_mask.png",
+        "mask_image_name": "props_bouquinistes_01_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.581,
+        "area_m2": 280.657,
+        "mode": "self",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "Bouquiniste_Green_Wood",
+          "Bouquiniste_Forged_Iron",
+          "Bouquiniste_Vintage_Books"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.0,
+            "mean": 0.1327139288187027,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.3515196740627289,
+            "max": 1.0
+          },
+          "B_dirt": {
+            "min": 0.0,
+            "mean": 0.2849929928779602,
+            "max": 0.9926646947860718
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [],
+      "worldBounds": null,
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\street_props_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\street_props.blend",
+      "replacesProceduralIds": [],
+      "instancedManifestIds": [
+        "props_bouquinistes_01"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 14131864,
+        "compressed_bytes": 3260820,
+        "ratio": 0.2307
+      }
+    },
+    {
+      "id": "props_benches_01",
+      "zone": "props",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\props\\props_benches_01.glb",
+      "url": "./assets/models/build_v2/props/props_benches_01.glb",
+      "sizeBytes": 3031464,
+      "sizeMB": 2.891,
+      "triangles": {
+        "LOD0": 10360,
+        "LOD1": 4024,
+        "LOD2": 1255
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.388,
+        "LOD2": 0.121
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "Bench_CastIron_MorrisGreen",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "Bench_Timber_Slats",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "metal_plate_02_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 156617
+        },
+        {
+          "index": 1,
+          "name": "props_benches_01_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 453778
+        },
+        {
+          "index": 2,
+          "name": "metal_plate_02_diffuse_morris_green_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 139985
+        },
+        {
+          "index": 3,
+          "name": "metal_plate_02_rough_34_56_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 248362
+        },
+        {
+          "index": 4,
+          "name": "wood_planks_nor_gl_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1014384
+        },
+        {
+          "index": 5,
+          "name": "wood_planks_diffuse_paris_oak_bench_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 149213
+        },
+        {
+          "index": 6,
+          "name": "wood_planks_rough_34_56_1k",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 236766
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "wood_planks,metal_plate_02",
+        "assets": [
+          {
+            "asset_id": "wood_planks",
+            "name": "Wood Planks",
+            "url": "https://polyhaven.com/a/wood_planks",
+            "license": "CC0"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02",
+            "license": "CC0"
+          }
+        ],
+        "url": "https://polyhaven.com/a/wood_planks",
+        "license": "CC0"
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\props_benches_01_mask.png",
+        "mask_image_name": "props_benches_01_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.52,
+        "area_m2": 48.74,
+        "mode": "self",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "Bench_CastIron_MorrisGreen",
+          "Bench_Timber_Slats"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.0,
+            "mean": 0.16758620738983154,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.1852826178073883,
+            "max": 1.0
+          },
+          "B_dirt": {
+            "min": 0.0,
+            "mean": 0.14479953050613403,
+            "max": 0.991084098815918
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [
+        "COL_bench_00",
+        "COL_bench_01",
+        "COL_bench_02",
+        "COL_bench_03",
+        "COL_bench_04",
+        "COL_bench_05",
+        "COL_bench_06",
+        "COL_bench_07",
+        "COL_bench_08",
+        "COL_bench_09"
+      ],
+      "worldBounds": null,
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\street_props_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\street_props.blend",
+      "replacesProceduralIds": [],
+      "instancedManifestIds": [
+        "props_benches_01"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 13743752,
+        "compressed_bytes": 3031464,
+        "ratio": 0.2206
+      }
+    },
+    {
+      "id": "skyline_block_north",
+      "zone": "skyline",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\skyline\\skyline_block_north.glb",
+      "url": "./assets/models/build_v2/skyline/skyline_block_north.glb",
+      "sizeBytes": 4849352,
+      "sizeMB": 4.6247,
+      "triangles": {
+        "LOD0": 58779,
+        "LOD1": 23480,
+        "LOD2": 6986
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.399,
+        "LOD2": 0.119
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "skyline_block_north_Limestone",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_north_ZincRoof",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_north_WroughtIron",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_north_Terracotta",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_north_WindowGlass",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_08_nor_gl_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 233742
+        },
+        {
+          "index": 1,
+          "name": "skyline_block_north_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 749301
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_08_diffuse_lutetian_cream_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 169630
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_08_rough_70_88_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 229947
+        },
+        {
+          "index": 4,
+          "name": "box_profile_metal_sheet_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 44955
+        },
+        {
+          "index": 5,
+          "name": "box_profile_metal_sheet_diffuse_paris_zinc_bluegrey_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 36408
+        },
+        {
+          "index": 6,
+          "name": "box_profile_metal_sheet_rough_35_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 63349
+        },
+        {
+          "index": 7,
+          "name": "metal_plate_02_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 45468
+        },
+        {
+          "index": 8,
+          "name": "metal_plate_02_diffuse_paris_wrought_iron_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 39987
+        },
+        {
+          "index": 9,
+          "name": "metal_plate_02_rough_34_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 65275
+        },
+        {
+          "index": 10,
+          "name": "brick_wall_09_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 76354
+        },
+        {
+          "index": 11,
+          "name": "brick_wall_09_diffuse_paris_terracotta_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 47114
+        },
+        {
+          "index": 12,
+          "name": "brick_wall_09_rough_68_88_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 61522
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_08",
+        "name": "Sandstone Blocks 08",
+        "url": "https://polyhaven.com/a/sandstone_blocks_08",
+        "license": "CC0",
+        "all_assets": [
+          {
+            "asset_id": "sandstone_blocks_08",
+            "name": "Sandstone Blocks 08",
+            "url": "https://polyhaven.com/a/sandstone_blocks_08"
+          },
+          {
+            "asset_id": "box_profile_metal_sheet",
+            "name": "Box Profile Metal Sheet",
+            "url": "https://polyhaven.com/a/box_profile_metal_sheet"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02"
+          },
+          {
+            "asset_id": "brick_wall_09",
+            "name": "Brick Wall 09",
+            "url": "https://polyhaven.com/a/brick_wall_09"
+          }
+        ]
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_block_north_mask.png",
+        "mask_image_name": "skyline_block_north_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.637,
+        "area_m2": 15953.9,
+        "mode": "scene",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "skyline_block_north_Limestone",
+          "skyline_block_north_ZincRoof",
+          "skyline_block_north_WroughtIron",
+          "skyline_block_north_Terracotta"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.14000000059604645,
+            "mean": 0.30595365166664124,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.7935913801193237,
+            "max": 1.0
+          },
+          "B_dirt_weathering": {
+            "min": 0.0,
+            "mean": 0.507270097732544,
+            "max": 0.9200000166893005
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [
+        "COL_skyline_block_north"
+      ],
+      "worldBounds": {
+        "min": [
+          -56.35,
+          -2.6,
+          -84.35
+        ],
+        "max": [
+          56.35,
+          23.69,
+          -68.35
+        ],
+        "colliders": [
+          {
+            "name": "COL_skyline_block_north",
+            "min": [
+              -56.35,
+              -2.6,
+              -84.35
+            ],
+            "max": [
+              56.35,
+              23.69,
+              -68.35
+            ]
+          }
+        ]
+      },
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\haussmann_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\haussmann_district.blend",
+      "replacesProceduralIds": [],
+      "instancedManifestIds": [
+        "skyline_block_north"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 16722248,
+        "compressed_bytes": 4849352,
+        "ratio": 0.29
+      }
+    },
+    {
+      "id": "skyline_block_west",
+      "zone": "skyline",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\skyline\\skyline_block_west.glb",
+      "url": "./assets/models/build_v2/skyline/skyline_block_west.glb",
+      "sizeBytes": 4636796,
+      "sizeMB": 4.422,
+      "triangles": {
+        "LOD0": 53559,
+        "LOD1": 21397,
+        "LOD2": 6369
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.4,
+        "LOD2": 0.119
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "skyline_block_west_Limestone",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_west_ZincRoof",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_west_WroughtIron",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_west_Terracotta",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_west_WindowGlass",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_08_nor_gl_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 233742
+        },
+        {
+          "index": 1,
+          "name": "skyline_block_west_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 756924
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_08_diffuse_lutetian_cream_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 169630
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_08_rough_70_88_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 229947
+        },
+        {
+          "index": 4,
+          "name": "box_profile_metal_sheet_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 44955
+        },
+        {
+          "index": 5,
+          "name": "box_profile_metal_sheet_diffuse_paris_zinc_bluegrey_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 36408
+        },
+        {
+          "index": 6,
+          "name": "box_profile_metal_sheet_rough_35_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 63349
+        },
+        {
+          "index": 7,
+          "name": "metal_plate_02_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 45468
+        },
+        {
+          "index": 8,
+          "name": "metal_plate_02_diffuse_paris_wrought_iron_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 39987
+        },
+        {
+          "index": 9,
+          "name": "metal_plate_02_rough_34_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 65275
+        },
+        {
+          "index": 10,
+          "name": "brick_wall_09_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 76354
+        },
+        {
+          "index": 11,
+          "name": "brick_wall_09_diffuse_paris_terracotta_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 47114
+        },
+        {
+          "index": 12,
+          "name": "brick_wall_09_rough_68_88_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 61522
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_08",
+        "name": "Sandstone Blocks 08",
+        "url": "https://polyhaven.com/a/sandstone_blocks_08",
+        "license": "CC0",
+        "all_assets": [
+          {
+            "asset_id": "sandstone_blocks_08",
+            "name": "Sandstone Blocks 08",
+            "url": "https://polyhaven.com/a/sandstone_blocks_08"
+          },
+          {
+            "asset_id": "box_profile_metal_sheet",
+            "name": "Box Profile Metal Sheet",
+            "url": "https://polyhaven.com/a/box_profile_metal_sheet"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02"
+          },
+          {
+            "asset_id": "brick_wall_09",
+            "name": "Brick Wall 09",
+            "url": "https://polyhaven.com/a/brick_wall_09"
+          }
+        ]
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_block_west_mask.png",
+        "mask_image_name": "skyline_block_west_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.585,
+        "area_m2": 14541.24,
+        "mode": "scene",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "skyline_block_west_Limestone",
+          "skyline_block_west_ZincRoof",
+          "skyline_block_west_WroughtIron",
+          "skyline_block_west_Terracotta"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.14000000059604645,
+            "mean": 0.3064829707145691,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.7843097448348999,
+            "max": 1.0
+          },
+          "B_dirt_weathering": {
+            "min": 0.0,
+            "mean": 0.503795862197876,
+            "max": 0.9200000166893005
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [
+        "COL_skyline_block_west"
+      ],
+      "worldBounds": {
+        "min": [
+          -74.85,
+          -2.6,
+          -60.3
+        ],
+        "max": [
+          -58.85,
+          23.74,
+          41.8
+        ],
+        "colliders": [
+          {
+            "name": "COL_skyline_block_west",
+            "min": [
+              -74.85,
+              -2.6,
+              -60.3
+            ],
+            "max": [
+              -58.85,
+              23.74,
+              41.8
+            ]
+          }
+        ]
+      },
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\haussmann_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\haussmann_district.blend",
+      "replacesProceduralIds": [
+        "skyline_07",
+        "skyline_08",
+        "skyline_09",
+        "skyline_10",
+        "skyline_11"
+      ],
+      "instancedManifestIds": [
+        "skyline_block_west"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 15801136,
+        "compressed_bytes": 4636796,
+        "ratio": 0.2934
+      }
+    },
+    {
+      "id": "skyline_block_east",
+      "zone": "skyline",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\skyline\\skyline_block_east.glb",
+      "url": "./assets/models/build_v2/skyline/skyline_block_east.glb",
+      "sizeBytes": 4615260,
+      "sizeMB": 4.4015,
+      "triangles": {
+        "LOD0": 52954,
+        "LOD1": 21155,
+        "LOD2": 6296
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.399,
+        "LOD2": 0.119
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "skyline_block_east_Limestone",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_east_ZincRoof",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_east_WroughtIron",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_east_Terracotta",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_east_WindowGlass",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_08_nor_gl_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 233742
+        },
+        {
+          "index": 1,
+          "name": "skyline_block_east_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 763751
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_08_diffuse_lutetian_cream_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 169630
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_08_rough_70_88_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 229947
+        },
+        {
+          "index": 4,
+          "name": "box_profile_metal_sheet_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 44955
+        },
+        {
+          "index": 5,
+          "name": "box_profile_metal_sheet_diffuse_paris_zinc_bluegrey_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 36408
+        },
+        {
+          "index": 6,
+          "name": "box_profile_metal_sheet_rough_35_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 63349
+        },
+        {
+          "index": 7,
+          "name": "metal_plate_02_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 45468
+        },
+        {
+          "index": 8,
+          "name": "metal_plate_02_diffuse_paris_wrought_iron_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 39987
+        },
+        {
+          "index": 9,
+          "name": "metal_plate_02_rough_34_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 65275
+        },
+        {
+          "index": 10,
+          "name": "brick_wall_09_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 76354
+        },
+        {
+          "index": 11,
+          "name": "brick_wall_09_diffuse_paris_terracotta_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 47114
+        },
+        {
+          "index": 12,
+          "name": "brick_wall_09_rough_68_88_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 61522
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_08",
+        "name": "Sandstone Blocks 08",
+        "url": "https://polyhaven.com/a/sandstone_blocks_08",
+        "license": "CC0",
+        "all_assets": [
+          {
+            "asset_id": "sandstone_blocks_08",
+            "name": "Sandstone Blocks 08",
+            "url": "https://polyhaven.com/a/sandstone_blocks_08"
+          },
+          {
+            "asset_id": "box_profile_metal_sheet",
+            "name": "Box Profile Metal Sheet",
+            "url": "https://polyhaven.com/a/box_profile_metal_sheet"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02"
+          },
+          {
+            "asset_id": "brick_wall_09",
+            "name": "Brick Wall 09",
+            "url": "https://polyhaven.com/a/brick_wall_09"
+          }
+        ]
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_block_east_mask.png",
+        "mask_image_name": "skyline_block_east_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.617,
+        "area_m2": 14501.47,
+        "mode": "scene",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "skyline_block_east_Limestone",
+          "skyline_block_east_ZincRoof",
+          "skyline_block_east_WroughtIron",
+          "skyline_block_east_Terracotta"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.14000000059604645,
+            "mean": 0.30712252855300903,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.7808151245117188,
+            "max": 1.0
+          },
+          "B_dirt_weathering": {
+            "min": 0.0,
+            "mean": 0.5013059973716736,
+            "max": 0.9200000166893005
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [
+        "COL_skyline_block_east"
+      ],
+      "worldBounds": {
+        "min": [
+          58.85,
+          -2.6,
+          -60.3
+        ],
+        "max": [
+          74.85,
+          23.74,
+          41.8
+        ],
+        "colliders": [
+          {
+            "name": "COL_skyline_block_east",
+            "min": [
+              58.85,
+              -2.6,
+              -60.3
+            ],
+            "max": [
+              74.85,
+              23.74,
+              41.8
+            ]
+          }
+        ]
+      },
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\haussmann_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\haussmann_district.blend",
+      "replacesProceduralIds": [
+        "skyline_12",
+        "skyline_13",
+        "skyline_14",
+        "skyline_15",
+        "skyline_16"
+      ],
+      "instancedManifestIds": [
+        "skyline_block_east"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 15730120,
+        "compressed_bytes": 4615260,
+        "ratio": 0.2934
+      }
+    },
+    {
+      "id": "skyline_block_south",
+      "zone": "skyline",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\skyline\\skyline_block_south.glb",
+      "url": "./assets/models/build_v2/skyline/skyline_block_south.glb",
+      "sizeBytes": 5173892,
+      "sizeMB": 4.9342,
+      "triangles": {
+        "LOD0": 64710,
+        "LOD1": 25850,
+        "LOD2": 7690
+      },
+      "lodRatiosActual": {
+        "LOD1": 0.399,
+        "LOD2": 0.119
+      },
+      "hasTexcoord1": true,
+      "maskRgbPreserved": true,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "materials": [
+        {
+          "name": "skyline_block_south_Limestone",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_south_ZincRoof",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_south_WroughtIron",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_south_Terracotta",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": true,
+          "hasNormal": true,
+          "hasOcclusion": true,
+          "occlusionTexCoord": 1,
+          "hasEmissive": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "skyline_block_south_WindowGlass",
+          "hasBaseColor": false,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": true,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "sandstone_blocks_08_nor_gl_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 233742
+        },
+        {
+          "index": 1,
+          "name": "skyline_block_south_mask",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 763487
+        },
+        {
+          "index": 2,
+          "name": "sandstone_blocks_08_diffuse_lutetian_cream_1k",
+          "mimeType": "image/ktx2",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 169630
+        },
+        {
+          "index": 3,
+          "name": "sandstone_blocks_08_rough_70_88_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 229947
+        },
+        {
+          "index": 4,
+          "name": "box_profile_metal_sheet_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 44955
+        },
+        {
+          "index": 5,
+          "name": "box_profile_metal_sheet_diffuse_paris_zinc_bluegrey_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 36408
+        },
+        {
+          "index": 6,
+          "name": "box_profile_metal_sheet_rough_35_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 63349
+        },
+        {
+          "index": 7,
+          "name": "metal_plate_02_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 45468
+        },
+        {
+          "index": 8,
+          "name": "metal_plate_02_diffuse_paris_wrought_iron_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 39987
+        },
+        {
+          "index": 9,
+          "name": "metal_plate_02_rough_34_56_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 65275
+        },
+        {
+          "index": 10,
+          "name": "brick_wall_09_nor_gl_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 76354
+        },
+        {
+          "index": 11,
+          "name": "brick_wall_09_diffuse_paris_terracotta_1k_s512",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "bytes": 47114
+        },
+        {
+          "index": 12,
+          "name": "brick_wall_09_rough_68_88_1k_s256",
+          "mimeType": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "bytes": 61522
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_08",
+        "name": "Sandstone Blocks 08",
+        "url": "https://polyhaven.com/a/sandstone_blocks_08",
+        "license": "CC0",
+        "all_assets": [
+          {
+            "asset_id": "sandstone_blocks_08",
+            "name": "Sandstone Blocks 08",
+            "url": "https://polyhaven.com/a/sandstone_blocks_08"
+          },
+          {
+            "asset_id": "box_profile_metal_sheet",
+            "name": "Box Profile Metal Sheet",
+            "url": "https://polyhaven.com/a/box_profile_metal_sheet"
+          },
+          {
+            "asset_id": "metal_plate_02",
+            "name": "Metal Plate 02",
+            "url": "https://polyhaven.com/a/metal_plate_02"
+          },
+          {
+            "asset_id": "brick_wall_09",
+            "name": "Brick Wall 09",
+            "url": "https://polyhaven.com/a/brick_wall_09"
+          }
+        ]
+      },
+      "bake": {
+        "mask_path": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_block_south_mask.png",
+        "mask_image_name": "skyline_block_south_mask.png",
+        "resolution": 1024,
+        "bake_seconds": 1.618,
+        "area_m2": 17676.07,
+        "mode": "scene",
+        "gpu_backend": "OPTIX",
+        "wired_materials": [
+          "skyline_block_south_Limestone",
+          "skyline_block_south_ZincRoof",
+          "skyline_block_south_WroughtIron",
+          "skyline_block_south_Terracotta"
+        ],
+        "channel_stats": {
+          "R_ao": {
+            "min": 0.14000000059604645,
+            "mean": 0.3005284070968628,
+            "max": 1.0
+          },
+          "G_curvature": {
+            "min": 0.0,
+            "mean": 0.7879252433776855,
+            "max": 1.0
+          },
+          "B_dirt_weathering": {
+            "min": 0.0,
+            "mean": 0.5092146992683411,
+            "max": 0.9200000166893005
+          }
+        }
+      },
+      "impostor": null,
+      "colliders": [
+        "COL_skyline_block_south_E",
+        "COL_skyline_block_south_W"
+      ],
+      "worldBounds": {
+        "min": [
+          -64.35,
+          -2.6,
+          88.85
+        ],
+        "max": [
+          64.35,
+          23.74,
+          104.85
+        ],
+        "colliders": [
+          {
+            "name": "COL_skyline_block_south_W",
+            "min": [
+              -64.35,
+              -2.6,
+              88.85
+            ],
+            "max": [
+              -10.15,
+              23.63,
+              104.85
+            ]
+          },
+          {
+            "name": "COL_skyline_block_south_E",
+            "min": [
+              10.15,
+              -2.6,
+              88.85
+            ],
+            "max": [
+              64.35,
+              23.74,
+              104.85
+            ]
+          }
+        ]
+      },
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\haussmann_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\haussmann_district.blend",
+      "replacesProceduralIds": [
+        "skyline_00",
+        "skyline_01",
+        "skyline_02",
+        "skyline_03",
+        "skyline_04",
+        "skyline_05",
+        "skyline_06"
+      ],
+      "instancedManifestIds": [
+        "skyline_block_south"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 17966704,
+        "compressed_bytes": 5173892,
+        "ratio": 0.288
+      }
+    },
+    {
+      "id": "skyline_horizon_ring",
+      "zone": "skyline",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\skyline\\skyline_horizon_ring.glb",
+      "url": "./assets/models/build_v2/skyline/skyline_horizon_ring.glb",
+      "sizeBytes": 165204,
+      "sizeMB": 0.1576,
+      "triangles": {
+        "LOD0": 384,
+        "LOD1": 384,
+        "LOD2": 384
+      },
+      "lodRatiosActual": {
+        "LOD1": 1.0,
+        "LOD2": 1.0
+      },
+      "hasTexcoord1": false,
+      "maskRgbPreserved": false,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "materials": [
+        {
+          "name": "ParisHorizonSkylineRing_Mat",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "MASK"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "skyline_horizon_ring_pano",
+          "mimeType": "image/ktx2",
+          "width": 2048,
+          "height": 512,
+          "bytes": 155840
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "sandstone_blocks_08",
+        "name": "Sandstone Blocks 08 + Paris Ortho Skyline Panorama",
+        "url": "https://polyhaven.com/a/sandstone_blocks_08",
+        "license": "CC0"
+      },
+      "bake": {
+        "mode": "ortho_panorama",
+        "resolution": 2048,
+        "bake_seconds": 0.0,
+        "gpu_backend": "OPTIX",
+        "pano_png": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_horizon_ring_pano.png"
+      },
+      "impostor": {
+        "png": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_horizon_ring_pano.png",
+        "size": [
+          2048,
+          512
+        ]
+      },
+      "colliders": [],
+      "worldBounds": {
+        "min": [
+          -178.0,
+          -4.5,
+          -178.0
+        ],
+        "max": [
+          178.0,
+          38.5,
+          178.0
+        ],
+        "colliders": []
+      },
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_horizon_ring_pano.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\haussmann_district.blend",
+      "replacesProceduralIds": [],
+      "instancedManifestIds": [
+        "skyline_horizon_ring"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 1713824,
+        "compressed_bytes": 165204,
+        "ratio": 0.0964
+      }
+    },
+    {
+      "id": "skyline_eiffel_impostor",
+      "zone": "skyline",
+      "glbPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\assets\\models\\build_v2\\skyline\\skyline_eiffel_impostor.glb",
+      "url": "./assets/models/build_v2/skyline/skyline_eiffel_impostor.glb",
+      "sizeBytes": 43664,
+      "sizeMB": 0.0416,
+      "triangles": {
+        "LOD0": 2,
+        "LOD1": 2,
+        "LOD2": 2
+      },
+      "lodRatiosActual": {
+        "LOD1": 1.0,
+        "LOD2": 1.0
+      },
+      "hasTexcoord1": false,
+      "maskRgbPreserved": false,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "materials": [
+        {
+          "name": "EiffelTowerImpostor_Mat",
+          "hasBaseColor": true,
+          "hasMetallicRoughness": false,
+          "hasNormal": false,
+          "hasOcclusion": false,
+          "occlusionTexCoord": null,
+          "hasEmissive": false,
+          "alphaMode": "MASK"
+        }
+      ],
+      "textures": [
+        {
+          "index": 0,
+          "name": "skyline_eiffel_impostor_card",
+          "mimeType": "image/ktx2",
+          "width": 512,
+          "height": 1024,
+          "bytes": 40837
+        }
+      ],
+      "polyhaven": {
+        "asset_id": "metal_plate_02",
+        "name": "Procedural Eiffel Tower Silhouette Card (512x1024)",
+        "url": "https://polyhaven.com/a/metal_plate_02",
+        "license": "CC0"
+      },
+      "bake": {
+        "mode": "ortho_impostor",
+        "resolution": 1024,
+        "bake_seconds": 0.0,
+        "gpu_backend": "OPTIX",
+        "card_png": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_eiffel_impostor_card.png"
+      },
+      "impostor": {
+        "png": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\bakes\\skyline_eiffel_impostor_card.png",
+        "size": [
+          512,
+          1024
+        ]
+      },
+      "colliders": [],
+      "worldBounds": {
+        "min": [
+          -221.25,
+          -1.0,
+          108.75
+        ],
+        "max": [
+          -168.75,
+          104.0,
+          161.25
+        ],
+        "colliders": []
+      },
+      "layoutContract": null,
+      "previewPng": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\previews\\eiffel_impostor_preview.png",
+      "blendPath": "C:\\Users\\纸飞机\\Desktop\\游戏\\blender\\work\\haussmann_district.blend",
+      "replacesProceduralIds": [],
+      "instancedManifestIds": [
+        "skyline_eiffel_impostor"
+      ],
+      "compression": {
+        "compressed": true,
+        "gltf_transform": "C:\\Program Files\\nodejs\\node.EXE C:\\Users\\纸飞机\\AppData\\Roaming\\npm\\node_modules\\@gltf-transform\\cli\\bin\\cli.js",
+        "toktx": "C:\\Users\\纸飞机\\AppData\\Local\\KTX-Software\\bin\\toktx.exe",
+        "raw_bytes": 326184,
+        "compressed_bytes": 43664,
+        "ratio": 0.1339
+      }
+    }
+  ],
+  "totals": {
+    "glbCount": 11,
+    "manifestEntryCount": 20,
+    "totalGlbBytes": 40468300,
+    "totalGlbMB": 38.5936,
+    "maxSingleGlbMB": 5.9979,
+    "totalAssetsDirBytes": 71077472,
+    "totalAssetsDirMB": 67.7848,
+    "budgetSingleMB": 25.0,
+    "budgetTotalMB": 150.0,
+    "budgetPassed": true
+  }
+}
